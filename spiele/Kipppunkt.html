@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head>
+<head><script>try{var ok=0;for(var i=0;i<localStorage.length;i++)if(/^lk-/.test(localStorage.key(i)))ok=1;if(!ok)location.replace("../index.html");}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kipppunkt</title>
@@ -1425,5 +1425,5 @@ gsap.from(".hero > *,.setup",{y:16,opacity:0,duration:D(.6),stagger:D(.07),ease:
 })();
 </script>
 
-</body>
+<button type="button" onclick="try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(/^lk-/.test(k))localStorage.removeItem(k);}sessionStorage.clear();}catch(e){}location.href='../index.html'" style="position:fixed;left:8px;bottom:8px;z-index:9999;font:500 12px system-ui,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid rgba(128,128,128,.4);background:rgba(255,255,255,.85);color:#333;cursor:pointer">Abmelden</button></body>
 </html>
