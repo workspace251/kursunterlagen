@@ -1,4 +1,4 @@
-// Version 91860bc3a5
+// Version 6190d15054
 const C="stunden";
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","manifest.webmanifest","icon-180.png","icon-192.png"])).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(self.clients.claim());});
