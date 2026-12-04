@@ -41,7 +41,7 @@ main{position:relative;min-height:0}
 main iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 main iframe[hidden]{display:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
-@media (max-width:720px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media (max-width:720px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;min-width:0;max-width:calc(100vw - 32px);box-sizing:border-box;-webkit-overflow-scrolling:touch}nav button{flex:none}.bar>*{min-width:0}}
 @media print{.bar{display:none}}
 </style>
 </head>
