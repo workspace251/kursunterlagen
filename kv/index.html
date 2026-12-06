@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Klassenverwaltung</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14181F"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Klassen"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light}
+html,body{margin:0;background:#F4F6F9;color:#14181F;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:420px;margin:12vh auto 0;padding:0 20px}
+.logo{width:56px;height:56px;border-radius:14px;background:#14181F;display:grid;place-items:center;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+p{color:#4B5563;margin:0 0 18px}
+form{display:grid;gap:10px}
+input{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid #D9DEE5;background:#fff}
+button{font:inherit;font-weight:600;padding:12px 16px;border-radius:12px;border:0;background:#14181F;color:#fff;cursor:pointer}
+.msg{min-height:1.4em;color:#A3201A;font-size:14px}
+.small{font-size:13px;color:#667085;margin-top:18px}
+a{color:#14181F}
+</style></head><body><main>
+<div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="11" r="5" fill="#E3A72A"/><path d="M6 28c0-6 4.5-10 10-10s10 4 10 10" fill="#E3A72A"/></svg></div>
+<h1>Klassenverwaltung</h1>
+<p id="info">Lade …</p>
+<form id="f" hidden><input id="u" autocomplete="username" autocapitalize="none" placeholder="Benutzername" aria-label="Benutzername">
+<input id="p" type="password" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort">
+<button type="submit">Anmelden</button><div class="msg" id="msg" aria-live="polite"></div></form>
+<form id="d" hidden><input id="d1" type="password" autocomplete="off" placeholder="Daten-Passwort" aria-label="Daten-Passwort">
+<input id="d2" type="password" autocomplete="off" placeholder="Daten-Passwort wiederholen" aria-label="Daten-Passwort wiederholen" hidden>
+<button type="submit" id="dbtn">Entsperren</button><div class="msg" id="dmsg" aria-live="polite"></div></form>
+<p class="small">Nur für Lehrkräfte. Die Daten bleiben verschlüsselt auf diesem Gerät. <a href="../">Zu den Kursunterlagen</a></p>
+</main>
+<script>
+(function(){
+"use strict";
+var W=[{"s": "7w8LV6BS4A4OgXI9zbmnTw==", "i": "fuyX8UR5iWiqQjoW", "c": "3w/82+h6n/ke1auQ6Wr+sR5doSBJ6nAXqe8/NKyTSbtmgt25LUIra6AOvhWLuet+"}],G=["ggpb", "nw"],V="e0b21f3c51";
+var KEY="klassenverwaltung:v1", ENC="kv:daten", LOCK_MIN=15, ITER=600000;
+var $=function(i){return document.getElementById(i)};
+function b(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)});}
+function s64(u){var t="";for(var i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t);}
+var LS=window.localStorage, GI=Storage.prototype.getItem, SI=Storage.prototype.setItem, RI=Storage.prototype.removeItem;
+var get=function(k){try{return GI.call(LS,k)}catch(e){return null}};
+async function pbkdf(sec,salt,it){var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(sec),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:it,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
+async function unwrap(sec){for(var w of W){try{var k=await pbkdf(sec,b(w.s),310000);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(w.i)},k,b(w.c)));}catch(e){}}return null;}
+
+// ---------- 1. Programm entschlüsseln (Lehrer-Zugang) ----------
+var HTML=null;
+async function programm(sec){
+  var ck=await unwrap(sec); if(!ck) return false;
+  $("info").textContent="Lade das Programm …";
+  var r=await fetch("app.bin?v="+V,{cache:"no-cache"}).catch(function(){return null});
+  if(!r||!r.ok) r=await fetch("app.bin?v="+V).catch(function(){return null});
+  if(!r||!r.ok){$("info").textContent="Beim ersten Öffnen braucht es Internet.";return true;}
+  try{if("caches" in window){var c=await caches.open("stunden");await c.put(new URL("app.bin",location.href).href,r.clone());}}catch(e){}
+  var buf=new Uint8Array(await r.arrayBuffer());
+  var key=await crypto.subtle.importKey("raw",ck,"AES-GCM",false,["decrypt"]);
+  HTML=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12)));
+  datenSperre(); return true;
+}
+async function auto(){
+  var tried={};
+  for(var g of G){var s=get("lk-"+g); if(s&&!tried[s]){tried[s]=1; if(await programm(s)) return;}}
+  $("info").textContent="Bitte mit deinem Lehrer-Zugang anmelden."; $("f").hidden=false; $("u").focus();
+}
+$("f").addEventListener("submit",async function(e){
+  e.preventDefault(); $("msg").textContent="Prüfe …";
+  var sec=$("u").value.trim().toLowerCase()+":"+$("p").value.trim();
+  if(!(await unwrap(sec))){$("msg").textContent="Benutzername oder Passwort stimmt nicht.";return;}
+  try{G.forEach(function(g){LS.setItem("lk-"+g,sec)});}catch(e){}
+  $("msg").textContent=""; $("f").hidden=true; $("p").value=""; programm(sec);
+});
+
+// ---------- 2. Daten-Sperre (eigenes Passwort, nur im Kopf) ----------
+var DK=null, SALT=null, MEM=null;
+function datenSperre(){
+  var enc=get(ENC), neu=!enc;
+  $("info").textContent=neu?"Lege ein Daten-Passwort fest. Damit werden Namen, Noten und Notizen auf diesem Gerät verschlüsselt. Ohne dieses Passwort kann niemand die Daten lesen, auch wir nicht: bitte gut merken.":"Daten-Passwort eingeben, um deine Klassen zu entsperren.";
+  $("d").hidden=false; $("d2").hidden=!neu; $("dbtn").textContent=neu?"Festlegen":"Entsperren"; $("d1").focus();
+}
+var fehl=0;
+$("d").addEventListener("submit",async function(e){
+  e.preventDefault(); var m=$("dmsg"), p1=$("d1").value, enc=get(ENC);
+  if(!enc){
+    if(p1.length<10){m.textContent="Bitte mindestens 10 Zeichen, am besten ein kurzer Satz.";return;}
+    if(p1!==$("d2").value){m.textContent="Die beiden Eingaben sind nicht gleich.";return;}
+    m.textContent="Verschlüssele …"; SALT=crypto.getRandomValues(new Uint8Array(16)); DK=await pbkdf(p1,SALT,ITER);
+    MEM=get(KEY);                       // vorhandene Klartext-Daten übernehmen
+    await schreiben(true);
+    try{if(MEM!=null)RI.call(LS,KEY);}catch(x){}
+  }else{
+    if(fehl>=5){m.textContent="Zu viele Versuche. Bitte kurz warten.";await new Promise(function(r){setTimeout(r,30000)});fehl=3;}
+    m.textContent="Entsperre …";
+    try{var o=JSON.parse(enc);SALT=b(o.s);DK=await pbkdf(p1,SALT,o.it||ITER);
+      MEM=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(o.i)},DK,b(o.c)));
+      if(MEM==="")MEM=null;
+      if(get(KEY)!=null){try{RI.call(LS,KEY);}catch(x){}}
+    }catch(x){fehl++;DK=null;m.textContent="Daten-Passwort stimmt nicht.";return;}
+  }
+  $("d1").value="";$("d2").value=""; starten();
+});
+var pending=null, busy=false;
+async function schreiben(now){
+  if(!DK)return;
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},DK,new TextEncoder().encode(MEM==null?"":MEM)));
+  SI.call(LS,ENC,JSON.stringify({v:1,it:ITER,s:s64(SALT),i:s64(iv),c:s64(c)}));
+  try{window.dispatchEvent(new Event("kv-gespeichert"));}catch(e){}
+}
+function planen(){ if(pending)return; pending=setTimeout(async function(){pending=null;await schreiben();},150); }
+
+// ---------- 3. Programm starten, Speicherzugriff umleiten ----------
+function starten(){
+  var gi=GI, si=SI, ri=RI;
+  Storage.prototype.getItem=function(k){ if(this===LS&&k===KEY) return MEM; if(this===LS&&k===ENC) return null; return gi.call(this,k); };
+  Storage.prototype.setItem=function(k,v){ if(this===LS&&k===KEY){ MEM=String(v); planen(); return; } if(this===LS&&k===ENC) return; return si.call(this,k,v); };
+  Storage.prototype.removeItem=function(k){ if(this===LS&&k===KEY){ MEM=null; planen(); return; } return ri.call(this,k); };
+  window.__kvSperre={ schreiben:schreiben, sperren:sperren, roh:function(){return gi.call(LS,ENC)} };
+  var h=HTML; HTML=null;
+  document.open(); document.write(h); document.close();
+  // Automatisch sperren nach Untätigkeit und beim Verlassen
+  var last=Date.now(); ["pointerdown","keydown","touchstart","wheel"].forEach(function(ev){window.addEventListener(ev,function(){last=Date.now()},{capture:true,passive:true});});
+  setInterval(function(){ if(Date.now()-last>LOCK_MIN*60000) sperren(); },20000);
+  document.addEventListener("visibilitychange",function(){ if(document.hidden){ if(pending){clearTimeout(pending);pending=null;schreiben();} last=Math.min(last,Date.now()-(LOCK_MIN-2)*60000); } });
+}
+async function sperren(){ if(pending){clearTimeout(pending);pending=null;} await schreiben(); DK=null; MEM=null; location.replace(location.pathname); }
+
+if("serviceWorker" in navigator){navigator.serviceWorker.register("../sw.js").catch(function(){});}
+auto();
+})();
+</script></body></html>
