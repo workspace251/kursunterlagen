@@ -6,6 +6,7 @@
 <title>Klassenverwaltung</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14181F"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Klassen"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{color-scheme:light}
+[hidden]{display:none!important}
 html,body{margin:0;background:#F4F6F9;color:#14181F;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:420px;margin:12vh auto 0;padding:0 20px}
 .logo{width:56px;height:56px;border-radius:14px;background:#14181F;display:grid;place-items:center;margin-bottom:18px}
@@ -32,7 +33,7 @@ a{color:#14181F}
 <script>
 (function(){
 "use strict";
-var W=[{"s": "7w8LV6BS4A4OgXI9zbmnTw==", "i": "fuyX8UR5iWiqQjoW", "c": "3w/82+h6n/ke1auQ6Wr+sR5doSBJ6nAXqe8/NKyTSbtmgt25LUIra6AOvhWLuet+"}],G=["ggpb", "nw"],V="e0b21f3c51";
+var W=[{"s": "NjriEcxwySxa6URmO0Q74A==", "i": "boMz41Pq/nK+pGir", "c": "j0ie8c/vuKAksMAu3pjtjfmiYN6L18RG7fjDuS20OCeAR4PRE15zvHvpKaCixgnf"}],G=["ggpb", "nw"],V="e0b21f3c51";
 var KEY="klassenverwaltung:v1", ENC="kv:daten", LOCK_MIN=15, ITER=600000;
 var $=function(i){return document.getElementById(i)};
 function b(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)});}
@@ -74,7 +75,7 @@ $("f").addEventListener("submit",async function(e){
 var DK=null, SALT=null, MEM=null;
 function datenSperre(){
   var enc=get(ENC), neu=!enc;
-  $("info").textContent=neu?"Lege ein Daten-Passwort fest. Damit werden Namen, Noten und Notizen auf diesem Gerät verschlüsselt. Ohne dieses Passwort kann niemand die Daten lesen, auch wir nicht: bitte gut merken.":"Daten-Passwort eingeben, um deine Klassen zu entsperren.";
+  $("info").textContent=neu?"Lege ein Daten-Passwort fest. Damit werden Namen, Noten und Notizen auf diesem Gerät verschlüsselt. Ohne dieses Passwort kann niemand die Daten lesen. Bitte gut merken, es lässt sich nicht zurücksetzen.":"Daten-Passwort eingeben, um deine Klassen zu entsperren.";
   $("d").hidden=false; $("d2").hidden=!neu; $("dbtn").textContent=neu?"Festlegen":"Entsperren"; $("d1").focus();
 }
 var fehl=0;
