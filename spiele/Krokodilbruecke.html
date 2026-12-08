@@ -18,7 +18,7 @@
   --grass:#B7D58A;--grass2:#9DC36C;--earth:#8C6A43;--reed:#6F8F3A;
   --wood:#DDB37A;--wood2:#B8864B;--wood3:#9A6B34;--grain:#C29558;--ink:#4A2C10;
   --ghost:rgba(255,255,255,.42);--ghostline:rgba(255,255,255,.95);--gink:#2F5A45;
-  --croc:#3F7D3B;--croc2:#2E5F2C;--croc3:#7DAE5C;--eye:#F2CF3F;--tooth:#FFFFFF;--mouth:#9B2F2A;
+  --belly:#EEE9C4;--belly2:#CFC48E;--croc:#3F7D3B;--croc2:#2E5F2C;--croc3:#7DAE5C;--eye:#F2CF3F;--tooth:#FFFFFF;--mouth:#9B2F2A;
   --shadow:0 1px 2px rgba(29,29,31,.04),0 8px 24px rgba(29,29,31,.08);
   --font-display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -32,7 +32,7 @@
   --grass:#34512A;--grass2:#29421F;--earth:#3D2C1B;--reed:#55732E;
   --wood:#B48B57;--wood2:#86643A;--wood3:#6A4C27;--grain:#9C7848;--ink:#24150A;
   --ghost:rgba(255,255,255,.12);--ghostline:rgba(255,255,255,.5);--gink:#CFE8DA;
-  --croc:#4E9A49;--croc2:#376F33;--croc3:#7FB85E;--eye:#F2CF3F;--tooth:#F1F1F1;--mouth:#7A2420;
+  --belly:#D9D3A8;--belly2:#A99E68;--croc:#4E9A49;--croc2:#376F33;--croc3:#7FB85E;--eye:#F2CF3F;--tooth:#F1F1F1;--mouth:#7A2420;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
 /*__BRAND__*/
 *{box-sizing:border-box}
@@ -219,6 +219,7 @@ textarea{min-height:200px;resize:vertical;line-height:1.5;font-family:ui-monospa
 .pn.g{fill:var(--gink);opacity:.85}
 .selp{fill:none;stroke:var(--brand);stroke-linejoin:round;pointer-events:none}
 .selg{fill:var(--brand);opacity:.16;pointer-events:none}
+.cbe{fill:var(--belly)}.cbl{stroke:var(--belly2);stroke-linecap:round}
 .cb{fill:var(--croc)}.cb2{fill:var(--croc2)}.cb3{fill:var(--croc3)}
 .ce{fill:var(--eye);stroke:var(--croc2);stroke-width:.03}
 .cp{fill:#14210F}
@@ -283,7 +284,7 @@ textarea{min-height:200px;resize:vertical;line-height:1.5;font-family:ui-monospa
   <a class="chip" href="../index.html" title="Zur Übersicht" aria-label="Zur Übersicht" style="text-decoration:none;color:inherit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><button type="button" onclick="try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(/^lk-/.test(k))localStorage.removeItem(k);}sessionStorage.clear();}catch(e){}location.href='../index.html'" class="chip" title="Abmelden" aria-label="Abmelden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button><button class="chip setc" id="c-set" title="Begriffe wählen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span id="c-set-t">Begriffe</span></button>
   <span class="sp"></span>
   <span class="chip prog" id="c-prog" title="Gelöste Wörter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1"/><path d="M9 9v6M15 9v6"/></svg><b id="c-prog-n">0/0</b><span class="lbl">Wörter</span></span>
-  <span class="chip err zero" id="c-err" title="Krokodil-Bisse: so oft war ein Wort falsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l3-6 3 6 3-6 3 6 3-6 3 6"/><path d="M2 14h20"/></svg><b id="c-err-n">0</b></span>
+  <span class="chip err zero" id="c-err" title="Fehlversuche: so oft ist das Männchen ins Wasser gefallen. Beim letzten frisst es ein Krokodil."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l3-6 3 6 3-6 3 6 3-6 3 6"/><path d="M2 14h20"/></svg><b id="c-err-n">0</b></span>
   <button class="ib" id="b-new" title="Neues Rätsel aus denselben Begriffen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span class="lbl">Neu</span></button>
   <button class="ib" id="b-snd" title="Ton an/aus" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path id="snd-w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
   <button class="ib" id="b-theme" title="Hell/Dunkel" aria-label="Hell oder dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -321,12 +322,13 @@ textarea{min-height:200px;resize:vertical;line-height:1.5;font-family:ui-monospa
     <p class="lead">Zwischen den beiden Ufern liegt ein Sumpf voller Spengergassenkrokodile. Das Kreuzworträtsel ist die Brücke: Jedes gelöste Wort legt Planken, und das Männchen geht hinüber zu seinem Freund. Das Rätsel wird jedes Mal neu zusammengesetzt.</p>
     <div class="rules">
       <div class="rule"><div class="ic">1</div><b>Hinweis lösen</b><p>Begriff eintippen. Umlaute werden zu AE, OE, UE, Leerzeichen und Bindestriche fallen weg.</p></div>
-      <div class="rule"><div class="ic">2</div><b>Planken legen</b><p>Richtig: Die Felder werden zu Brückenplanken. Falsch: Ein Krokodil schnappt zu.</p></div>
+      <div class="rule"><div class="ic">2</div><b>Planken legen</b><p>Richtig: Die Felder werden zu Brückenplanken. Falsch: Die Planken werden trotzdem gelegt, das Brett schwankt und das Männchen fällt ins Wasser. Dreimal geht das gut, beim vierten Mal frisst es ein Krokodil.</p></div>
       <div class="rule"><div class="ic">3</div><b>Hinübergehen</b><p>Sobald ein Weg von links nach rechts frei ist, geht das Männchen zum anderen Ufer.</p></div>
     </div>
     <div class="settings">
       <div class="set"><span>Modus</span><div class="seg" id="s-mode"><button data-v="solo">Allein oder zu zweit<small>Hinweise frei wählen</small></button><button data-v="klasse">Klasse am Beamer<small>Hinweise der Reihe nach</small></button></div></div>
       <div class="set"><span>Anzahl Wörter</span><div class="seg" id="s-n"><button data-v="8">8</button><button data-v="12">12</button><button data-v="16">16</button><button data-v="alle">Alle</button></div></div>
+      <div class="set"><span>Bei welchem Fehlversuch frisst das Krokodil?</span><div class="seg" id="s-lives"><button data-v="4">Beim 4.<small>3 × ins Wasser</small></button><button data-v="6">Beim 6.<small>5 × ins Wasser</small></button><button data-v="0">Nie</button></div></div>
       <div class="set" id="set-time"><span>Denkzeit pro Hinweis, danach kommt ein Tipp-Buchstabe</span><div class="seg" id="s-time"><button data-v="0">Aus</button><button data-v="30">30 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button></div></div>
     </div>
     <div class="set"><span>Begriffe (mehrere Stunden kombinierbar)</span><div class="sets" id="sets"></div><div class="cnt-info" id="cnt-info"></div></div>
@@ -373,7 +375,7 @@ textarea{min-height:200px;resize:vertical;line-height:1.5;font-family:ui-monospa
     <p class="lead" id="e-lead"></p>
     <div class="stats" id="e-stats"></div>
     <div class="review" id="e-rev"></div>
-    <div class="prow"><button class="btn pri" id="b-rest">Restliche Wörter lösen</button><button class="btn" id="b-again">Neues Rätsel</button><button class="btn" id="b-tomenu">Andere Begriffe</button></div>
+    <div class="prow"><button class="btn pri" id="b-rest">Restliche Wörter lösen</button><button class="btn pri" id="b-same" hidden>Gleiches Rätsel noch einmal</button><button class="btn" id="b-again">Neues Rätsel</button><button class="btn" id="b-tomenu">Andere Begriffe</button></div>
   </div>
 </div>
 
@@ -394,6 +396,7 @@ textarea{min-height:200px;resize:vertical;line-height:1.5;font-family:ui-monospa
 <script>
 "use strict";
 const DATA="MAlNAgtGU0xJEQcOAkkaXUleT0kIRlNMSTEHDgINDEypxU85CgUCGAIdARgICAwFCBoaBQgBB0xNUjwfrNIKBAIdAg4bFgAJSV5PSQ1GU0xJEQcOAkZFTEkGTVFPRjpdS7DYSyYKDQkTUhoFC0QiAw4UCQIVDQwCH1BDS00cS1ZLKTRJJgoNCRNQQ0tNEAAJDRUKGBsBBQAfF08xDgwFTAMbAR8KFkkJAhwKBk83EAEJHQNLAAAMHksXBgUKFkknBxMCBgoWU0wqHBUKBwhJCA4ATyobCwQJSxsCSzsBAAAIGgoFTTlFTDBQJAQKAg8FERsKBRtGRUxJKA4DA0QfAxlSCgIBARtMLR0dBgoIU0wqHBUKBwhJCA4ATz8KDQUPAxcBSTJISTdJPwAHCg+q0AdQQ0tNMAwFBxEHDgFECBkYUgIOBxYMHg4cTx0KFgsZBRYKBQoKSSICEQcfAgEdDQceQiobCwQJBVAyR08/SyUEHE1HT0YMAA4ZGxkGFwoESxUKBw4ADAIOAU8/Cg0FDwMXAUkySEk3STQAGQIBBQkCHAcOBhBLQEtQBAcKDQcfHxdPLgYKAQkCBk8OBgoMH0shDgcVARpASwhBSy1KSSIKMQNJMkhJN0k5HQIcEAgABwUOGBwBG05HUk08DhcaCRleTw8OF0kFBVIKAgEBB0w4EwMRBBYAHx8TAwdPAQACDBcNChoQSQUYBk02Q0QyTi4eCgAbFgYCDhwfCg4WCwUFFhoFCEZFTEkwBgULEQcLSwgYAhwHAQkFUiECDAwdAQ4GDgcDSSgYBB8KBUNECwUHFgofTykGAA4ZrNcDAUsxR1I0SSYLBwkFEAYFCxEHC0leT0ktDQcIHhwISxUTAB8IGgoFTykMGAoeA0saCg1MJRsMAxsJDBgKHgNJMjkUQEsJTQILRlNMSREHDgJJGl5JXk9JCEZTTEkxBw4CDQxMqcVPOQoFAhgCHQEYCAgMBQgaGgUIAQdMTVI8H6zSCgQCHQIOGxYACUleT0kNRlNMSREHDgJGRUxJBk1RT0Y6Xkuw2Es5CwdMDxcdSzgLGxhGUhUeHUQvAxkfCgcICAwFCBoaBQhGRUxJCk1RTz8yTi4WGgAbAUtAS1AuHhwDCAIMARwfAAIPCUsXBgUKFkk+DhMEHwYLB0BLARsOBwEHTAcbAQAcRB8DBlI/DQoNBU42Xk8wTTQbAw8HBB8KRkVMSTcBDxwQBgoNF08OBgoMHksgCgoEEAADBV5PGBsBAQkFUh0ODAwdH0sEAAZPNA8JAh5NNkNEMk48HR0fCAgMBQgaGgUIRkVMSSAKCgQQAAMFAQgHCg0KBB4cCEsCDR1MOAYADQkKCAEOHE02Q0QyTi0dHQYKCA4ADhsMAxoKDk5HUk05CgUCGAIdARgICAwFCBoaBQhEBAUfUgwDCgkAHwgaCgVPIgYeBhcDBU05RUwwUAgOHAcBAAQBHA4BARpMOAscHwoJS0BLUAQOBgpJPx8dCQ1PDwgCBVIKBRsTDAUIGgoFTwsNCRlSBwIBHhwHBB8CDgFGNEBLKU0gDhAAAwVQQ0tNFAYfAgYGHU8DDAAKFgoFChdJJQQcTTZDRDJOKhwGBAFGRUxJHAoMDhAAGksVCgcOAAwCDgFPIgAKSzFHUjRJIwUNGQUVHAoaFw4ADhsMA01ISU4PGwpLPBEEAQ5SDgcDARtMJxMLHgEDDAJLGwFLCg0HCQZSPAoDHkkFGAZPBRoIBU42LxJHTx9LBQ9QVUtNBwEJBl8cWE1ISU4MUFVLTScBCQYbCkut00k+DhMEHwYLBx8MHgoCDAwcAgwXAUtJRDoYqMQMAwYLBAkfAAYOTUhJTglQVUtNBwEJBlBDS00QS1ZLUDxYT6beTCoHHAwDAQAPAxcBSwINHUwPFx1LJAoGDg4eAg4bDAYIDlBDS00cS1ZLKTRJLhAGAQkbAwoBHktAS1A7Cg0BBQAOXk8CAUQNCRlSAgoBRA0FDlIuHwAJDEwBFwsOHEQsAA4fCgUbF0kAAhwEGE8RBwhLAAoIBxAaTBGxywMDEEsxR1I0SSIFGh8OHAoZBwUFGB4cCElDREsAAhwEGE8RBwhLAAoIBxAaTBgGCgMKCkkLBxcGCAdEHwUOHgpLLhAGAQ5SBQ4LARpMLh4KBgoKHR9JL0NLNEYCCz1QQ0tNDwUJAhwcHwoXSQsOHwoCARcIAQ4BTz0GAQUKChEHDhxEExsOGwoZTz4IBAcXAUkySEk3STms1x0eDAJJXk9JDggFCUs5AA4JAgAWAhcBHwoKSQgeAAwDTwEAAg4cTwwKCQwFBQEOBgoKSTgOGwMOHUQNBR0bCwIKFgwCSS9DSzRGIgMOFAkCFQ0MAh9QQ0tNPggEB1IZBB1EDAUFFx1LKQsbAQ4eQ0sLBRsKSxAKAgJEKBkYFQMOBgcBCQVSGQ4dp80CDxcdH08TDB4PFwFJMkhJN0k7AQ8KHEtAS1AbAgoCDgkYBgoHAxAMTDETBwdDRAsADhsNH08GDAUGUi4eHAMFCQIRBw4BRA4ADhsMA005NBFHUhRJBgBLVktQDAMKCUQfX1BDS00DS1ZLUCwDCgkACUuw2Es9AQgHHxsABRwDBQkCEQceAQMMAktUTzgbp98PAxsABgoQGwUOUENLTQZLVktQDAMKCUtAS1AbSVVESz9fUq3cTyUcHwweCgIMDAwCSx8GH083HR4KBgoMBgFLQEtQF0lVRDI3STkAAwMBBxsKARwOHRcdAw0UTUdPRj8JGRAGBQsRBwtHUgsCCkQHGRlSDh4cRCIDAx4KBRwQBgoNUhoFC0Q+DRgBChkcEAYKDVINDhwQDAQfUDJHTz9LJwoGDgcWFwgYBABNR09GCwkYEQcHChEHBQwGTw4GCgxMORcOABsNBgJLBwEPTxMAHg9SCwoNAQBMBRsMAxtEHwkZEB0KGgcBGEkvQ0s0RiENCRcdRi0LGg8DXzkOHQIIBBkXAUlDREsLGR2s9BsBCgQFGxwIBwFJJA4AHB8KCAUZBRVPHQAKSS0GHwAFBgUCTAoHHEs8EAAPAAEbBAkCSRkFFk88DhcaCRkBGwQJAksxR1I0SSAXHRsKHgsdChYPDQMACgVNSElOIxcdGBsBBQAeHAhLGQsHTDgTAxsKEAweGLHLHh0BSQ0eAU8qAgkGAgITBEkySEk3SSEaBwkFHU5HUk0iAApJAQIGTw8KFkkqBAACDgNEOiM0RjFZQkY0QEspTSgOFgsDBRMbSUNESyUEHE8GBhBJCA4ATy0AFgQJB1IsJDBXN15GUDJHTz9LPAMdHBsHBR1OR1JNIgAKSQECBk8PChZJKgQAAg4DRDkjNEYxWEJGNEBLKU0jFgAbAxMbC0lDREslBBxPBgYQSQgOAE8tABYECQdSICMxSUsxNg9DSxRGAAhJSE9JDAwMAUYBWklDREsLSUhPSSwMDAECF0+p2EQ7CQoZGwIAChoLBxcGCAcRBwsOHE9NTzcdr90RBwIACQwYGRsKSUNESw5JSE9JDAwMAUleT0kbRlNMSSFaS63TSSgKAU8mAAhLQEtQF0lVRDI3ST8AB01ISU4uGwEDCg0dTA8XHUs8EAYKDR8KBQgBU0xdXl9ZXUSr20tDXzVdV0k4DhsDCAcBB042Xk8wTTcdAw0UAg4BAwxOR1JNLB2n36/0F08FQ0QNBQ5SOw4GCAoEDhxPAgFEOQ0AFxsOAUQTr88aAx9DRCwFBRoKAhtEBAMHUDJHTz9LOA4bAwgHAQcWChoDSUNESysZsdmo8AFJIlFSCwIKRBsJAhwKSy4KEw0DHk8PChZJOA4bAwgHAQdONl5PME0lHwMMEwsZAEkiAwUBGwoBEAxOR1JNJTAlSVFLRENbXVZJrtxSXlsxVlpMBh0DNUJVSzFHUjRJKxEdFg4cC0lDREs8ChkKH08FHB9LQ11LPBCq0AgZTTZDRDJOJx0cCAcJAAgfUENLTRcKBKjWGxEbAUldU0RaSwYKSTsCFwFLChYaGAYTAxhPAAAJSyYKAgMHAQkFCA4DA0QIDkkvMhZDRBJOAhZNUU9GCgQOH0IYWUZFTEkVTVFPRioEDh8GDk+m3kw5Fw4AGw0GAhgVAw4GBwEZBRUKBU9CST8fsdkIBw0GAQ4GHQIKRkVMSRBNUU9GCgQOH01HT0YdTlFSTThZRKvbSzMbBAIBSRao1gcHCgpJCqjOHUsLBRpMIBsDBAgWCAEGUENLTRxLVkspNEkkDQUDDAAOBgJGRUxJISZGKg0HBA4bG0sLARtMJhMcGApGNEBLKU0gCggfBQVQQ0tNNyBBLhsBAwoNHUwPFx1LOwEEHA4ADh8aFksxR1I0SSwFBwgOHg5JQ0RLPyJfKgIBDAwFH1ILDh1EJQUIGhsYG6fNHgAXTTZDRDJOKh8fDh0BS0BLUDwiQiEAAgMXBh9PAAweSyEbGQAJGhio1h0ACkY0QEspTSYACEtAS1A8IkIhAAIDFwYfTwAMHkshGwQJAgQJBRUKSTJISTdJNwYFBBYAHx8TAwdNSElOIAAGGBsFBQBLHwYfTwEAAg4fTw8aFgoEDBcHDgEADAJHUgkOBwgMHg0ACgIKCkktHx0CDAYQHQkZUDJHTz9LKQcXAg4BEAgeERcDBwpGRUxJGQMOBgoaGA5SHAIMDEkbAhcLDh0MBgAOHAsOTyEAAgMXBh9PAQACDgFPIB0NGhgKHgMMBhAdCRkBTTZDRDJOCgYABg4WDEwmExwYCgoMBQUaCgIbRkVMSQdDSwoNB0wxBazdAwIdCQdSCw4dRCQNGAEKSwoNBwkYUixGXlZELR8dAhhNOTQRR1IUSQYAS1ZLUAwDCglEH1xQQ0tNA0tWS1AsAwoJAAlLsNhLPQEIBx8bAAUcAwUJAhEHHgEDDAJLVE84G6ffDwMbAAYKEBsFDlBDS00GS1ZLUAwDCglLQEtQG0lVREs/XFKt3E8pBgAKAApLIgUaHw5QQ0tNHEtWSyk0SQILBQ0ZF08mDhcaCUleT0kiBRofDlIZBAFEWEwGHQNLCg0HCRhSPB8AAg8JGF5PLgYKAQkCBk8MQAkGAEkvQ0s0RiEVDwAOH01ISU44EwMRTwkAGEsXBgUIAQsNHgYKBk8vGwUYBg4HAxMIHxgXHUkySEk3SSIKGQYLDQkFARYYGwEETkdSTQcGAQ8JGQZPDwYBSQEEHg4ZCkQkDRgBCksLARtMLh4KBgoKHQlJL0NLNEYoAh8FABkbFwgYEVBDS00SBgAHARuoywoNBQwXHUs8BR0WSx8GH08hGwsOEAECHEQcAg9SKgIBDAwFH1AyR08/Sz8fHQkNAgEHCw5QQ0tNIxuv3bHwDk8KSQECBk8PChZJKQIcBw4GEEkBBB5NNkNEMk4mExwYCkZFTEk1HajZp/YJSx9PBgYQSQgOAE8uBgoBCQIGTwxNOTQRR1IUSQYAS1ZLUAwDCglEH1NQQ0tNA0tWS1AsAwoJAAlLsNhLPQEIBx8bAAUcAwUJAhEHHgEDDAJLVE84G6ffDwMbAAYKEBsFDlBDS00GS1ZLUAwDCglLQEtQG0lVREs/U1Kt3E83Ha/dEQcCAAkMGBkbCklDREsUSUhPMDRGOhioxAwDBgsECR8ABg5NSElOKRcdDgwMBxkFFU8dAApJIQoBHA4BSEk/Hx0JDQIBBwsOHE8eAQBJOgQeGgYGCghMCRcGSwwMDAECAQwDCgpJPg4TBB8GCwcJBVAyR08/SwEEHg4ZChdJOgQeGgYKCktAS1A5BAMRBAkFUhkEAURYTAYdA0sKDQcJGFIoChwBGkBLQF1HW0QlQwYdA0sNAQBMW1Kt2yxEHAIPUl5bXldJBDsTTTZDRDJOOAYADQkJDAIMFwEdChYBr88eGwUGF0tAS1A5Dh0MqsgHBgECHEQNCRlSPB8AAg8BDhwIDgFISQ0JFQoHChcMAksTAUsLAQdMIB0KDQkNEwUOHBsOAUY0QEspTSYOFxoJBQQKGQenzQAfHAYYTUhJTj0XHQOswAUYBRscSwsBG0wmExwYCgpFTAkXHQ4MDAcJH1Ks1w0BG0wPGwpLAgsFDRkXAUsiBRofDhxNNkNEMk4lHR0GDQENBQUVGgUIAQdOR1JNW0+m2S9LBwEPT1VZXVhSBzsORjRASylNOwMFHB8CEAYHBhCqyB9QQ0tNNBuv1xQaBQhISQMJUgsCCkQuHqjErPQKCgYeDxwaBQhEDAUFFxxLKhYOCQkcBhgcARpMGAYGBgIQSzE2D0NLFEYACElIT0kMDAwBRhMDAE1ISU4MUFVLTScBCQYbCkut00ktBxkAAwAIDE5HUk0JTV5JTggaCgZNSElOH1BVS00lBQcEGgAHCkZFTEkKTVFPPzJODQcBABsNBgIOHgMOTyMbGRsCCklDREstHx0CDB0RGRwOXk8PBgFJKQIVCgUcBwENDQYKBU8RBwhLIAoKBBAAAwUBGQ4dDAgAHxcBSwoNBwkZUjwfAAIPBwcTHBgKRAsJGAYGBgIQSzFHUjRJJx0NHgQKFgwdERkcDlBDS00AAAlLPSdGKBYcHBsXTw8KFkktBxkAAwAIDE42Xk8wTTccDhgGBh8aEAADBVBDS00lHB8fExoYDAxJCQIcChhPJR0DBgFPDAoDDAJLFwYFTwUHCA4AChhPJR0DBlIADwoWSQkCHApLLhAGAQwAGhsfAUsxR1I0SSsBGwUdExtJQ0RLLQkZrN0CCQUFBRVPDgYKDB9LIRsECQIMH0dSFUVPJkdMLgYHCgELBUwdHQJLKhABDQVQMkdPP0s/Hx0JDQQICB8YF01HT0Y/CRkQBgULEQcLDhxPBgYQSQsHFwYIBwEbTA0HAQAbDQYCDh4DDh1ELh4eAh8OTTlFTDBQOAocFwweGAYADQkGG6/XEQQOTUhJTiocFQIKDBwCDFIVHAYXCgQOHE8kJ0kuHh4CHw4BRAsJBRMMAw0FGxgOAE8mAAgMB6jOAw5NOUVMMFAHEgsWBhwDGwNJQ0RLGwoBHA4dCAAJCRcBD0NEHgUOUgsCCkQmJEY1HR4fFAxONl5PME0IABwEAgcCA0ZFTEkUCh8bCAAJCRcBD0NEHgUOUgsOHUQoAAALAxkKFx1ONl5PME0JDAQZBQoZGw0OTkdSTSoDDwYEBB5PBgYQSQEOGh0OHQEHTCQ6QiwdERkcDhxNNkNEMk47HRwCGw0GAhgIBg0JARtOR1JNMQ4MBUBLFgYOTwUHCwIQG0dPBQdMHBcDCAcBBEwoXy4fAAlJCAIXTyQnSS4eHgIfDk8XABgRBk02MhlFTBBQBg9NXklODBcARg0BH0EYQ01HT0YOTlFSTSwKCw4eCgIHAgpEq9tLMAodrNIFBw4AGgUIRkVMSRBNUU9GDgkEUENLTRBLVktQPFpPpt5MPBcDHw0BH6/dHgQOHREHC0sHAQ9PMwgPAwEbHgJGRUxJCk1RTz8yTiwXDR4dEAwCGRMbDk1ISU4nFw0OAQAOCQkdHQ4BAUkcGR1PWkFUWVxLNwYFGAsBAg4ATx4BAEkmChodSTJISTdJIRsOHQYMHgoGCklDREsrDgEbBB0GDAIOUh8ZAERYQltCX0sqDQcbBBoBDh1EHAIPUiUKBxZLMUdSNEkBBR2v1wADAgwMDB9LJQ4IBxcdGQZQQ0tNIwwOHgAbDgEWCBgOUgICAREaTDgGChkNARsNHxdNNkNEMk47AAAGBggFCUleT0kfFgZMPxMaGAoKDUBLKAoCDAwMAkuQ79tNOUVMMFA4CgwMGhgeHxwZDhAMTkdSTSkKEqraBxkKGRoKDh8RBwEKBwkMTAIcTzsdCxMJBQZPGx0LSSYKGh1JMkhJN0k0ChkbDQUFH7HLHxwWCBgOUENLTQAcHggaHAgHCgAYHx4GCAcBSTYKGgNLCwEbTCAbAQ8KFkkcGR1PLR0FHE42Xk8wTSkGAQ4cGx4CRkVMSRcGBQpEAxkFFQpLLQEfr90eBA4dEQcLSwWszwwMGhhLBQoCGwEbQEsTGggHRB4JBRxPDwYBSScCHAsOHR4IBAdSHAIBDx1ONl5PME1TWQkZXz0OCAEFTkdSTT0KFg0DGwIDHgEDGhYOGxtLje3hTFxCT1FPMwgPAwEbHgIXGw0fF08CAUQ5HgQICgUbRjQxFl5PEE0NDU5RUk0MCgtEDg4EQhhdRkVMSRVNUU9GLgkEFR0KHwwACUuw2EstAR+v3R4EDh0RBwtJXk9JDUZTTEkVCgRNSElOH1BVS003W0ypxU89ChYdCQIeGgUIRBwCD1IrAgwMHQlJXk9JF0ZTTDApTSkKEqraBxkKGRoKDh8PGwwDGwFLQEtQKgIBEwYEBRcdSx8WBkwAH63ZTTlFTDBQLhkKBQUFH7HLHxweAAoNFx1JQ0RLKgexywgHAUkcGR1PLgYKHgMDHAoZTw0HTAaw3UkySEk3SbH5ABoJDAIOUENLTQAIGQ4ABwoJEEkODgEGDgsBBRgOAE85DhEETjZeTzBNNxwOqMQEHgIBBwlJXk9JFQEAGBwXBhgKRAYIDgBPD6zYBwJLEAoYBgENCQcGChlPNggZBlAyR08/Sy0FsdkAGgkMAg5QQ0tNAAgZDgAHCgkQSRkFEAocAAwHDgoAChlPNggZBlAyR08/SyseHBwfCQUCGAQACgVNSElOPBMcGAoWRUwgHgYGDkhJLgQWCgVDRDsJBxsKDU8RBwhLPg4MCkhJCAIXTw4GCgxMKRccAgoABRkFFU8OHQgMBQgaGw4dCksxR1I0SR8MEB8CHQMECA0aDwMXTy8GBwEYDlBDS00hAAIcHQcFChZJHBkdTwACpttMKhEEDh0ICAIPUDJHTz9LPgoBGw4dDwgeHxdNR09GIg0ZBgpHTwAACUsWBg5PIAAPAwYKSwUBSSoOHgtLHBAIGB9SBQ5PNx0NCgZPEQoNDhhJLzIWQ0QSTgIWTVFPRg4JBF8NDhlJGl9JXk9JCEZTTEk1CgQIFggcAxsKS63TSS4OBKzdAw8MHh4cCElDREsOSUhPSQgBBk5HUk0fTV5JTjhBT6nYRDoYGQcEHxoWSRkFFk88DgoNCQdQQ0tNHEtWSyk0SS0BH6/dHgQOHREHCxgCFhkOCQAIDlBDS00gAA0MAA4GAkQNCRhSLgcbARsfCgcJCQ4RGkBLHgYFBBdJIajWAQUKFkVMGRcMAxsXSSoZExoOAUY0QEspTTsWFggBAhYKSUNESyoEAAJLCg0HCRlSBR4BAwwCR1IYCgwMGgkFFgoFTyYMGqjEAwAKFhwCDFAyR08/SysHHQwACkZFTEk0ABkCRAwFBRcdSxwQCA4CHgoFTyYMGqjEAwAKFhwCDFAyR08/SzkZHApJQ0RLKgQAAksKDQcJGVIOBxsBB0BLAQwDHREEHA0XAQ8KCkkuDgSs3QMPDB4eHAhJMkhJN0kWCgYAAxsNGxoGGAwMDB5LsfMJChYODQUVTUdPRiQDDxcDB0NEHgUOUigODREbGA4cQksaCg1MOAYKGQ0BGw0fF08CAUQPr9ccCUs/DAgfDhxPGAYKAgkFUDJHTz9LIQ4WBgoBBQUYDgBNR09GKAAfFx1HTwAIH0sWBg5PJgwaqMQDAAoWHAIMUgYFTx4eCQJSCAcKDQoESxUdBKz7DEwjscsHCRAMAksGCgIDEEsxR1I0SS4GAa/PHAgCCA8MBR8BHh4AEAAJBQZNR09GPwkZAQAZCBAMTBsAAEteVFlMLgAYDh0GGgqo1gcCCAFLMUdSNEkLAQQDDAAOGwcNGg8DF08vBhIACA4cCw5NSElOMRcGHwkBBx8fFx1LAg0dTB0bCgcKCkkpGQUKGQ0XD6/PGgYMCgpJGQUWTxwKCgALDhxPKg0MqsgFFQYMCgpLMTYPQ0sURgAISUhPSQgBBkEJFxlGHFBLQEtQCElVREsrDh0IGQ4UAQUOUq3cTyYMGqjEAwAKFhwCDFBDS00GS1ZLUAgOAEZFTEkGTVFPRjpYS7DYSyINDh4KBgYEAUZFTEkKTVFPPzJOKRsBBQoKBAUMAA4fBgsHTkdSTTwOCg0JGQcBDE8NBwIOAAcKAwZJCQIcChhPNx0NCgYKGE05RUwwUAYFGwEbAgoGBgQBBQUJSz8GDB0FHQUEHE1HT0Y+DQUWChkaCg5MqM4NDh1EOhgKExsYCBYMAhEXAUkySEk3SSIaGAdJLw0ABgAZCgpLQEtQKBms2AcIDl5PDwYBSSEOHBwIBwEHTAoHHEsKDQcJBlIoDg0NDBhLBQoMCxaqyAUVCgVNOUVMMFA/HgMIRCoKGRsEHQEHTkdSTSwdp9UCDxdDSwsNDEwmFwEYDAwMAksbAUsKDQdMLBcNAgoQSQ0FCAYOBwEHTjZeTzBNJhsNAhwLGQ4NB05HUk0qDRMIAg8XHR4BA0kLHgZPChoXDgkJGwMPChAMHks0DggHDxuvzxQbDk05RUwwUDgKAQAMHh4cCBgcBQUIBFBDS00+HBaozggOTwkAAh4BTzwKAxOv1xUKSTJISTdJIKzXDA+q0AkXHRwKDRoZBRUKBU1ISU4sFwMPQ0QNDRhSIgIIFggCHxcBSwYKSQUDAApLJwEbBx4cCR8cCKrIBRYKGU8XCgQCEQQOAUY0QEspTScKAUQhBBYKBwNGRUxJPwYMHQUdBQQcHAYAAAwAB1ICAhtEORkYGkJLGgoNTDsHAwdCIggHHx0dDgFEHAIPUgYFGwEbGg4cBg4dAQcIDhxPIwYKDQkZHAYYHAEHTjYvEkdPH0sFD1BVS00DDANGEAodQhdcTkdSTQxNXklOLBcADB0FGQQCF0+p2EQrCR2x2QcEARsZBRVNR09GC05RUk0MCgtLQEtQG0lVREs/XlKt3E8xGw4KHAYYBgEbGQUVTUdPRhFOUVI0ME0yDB4YBqzPCxAMHh4cCElDREs2HhwOAwIBSQgOAU8qARAMBQcBTw8KFkk/HxMLHw0BH6/dHgQOHREHC0kvQ0s0RjweCRMBAhwNDB4eHAhJQ0RLLR4BDRkKDR0ZBRVPDwoWSR8fscsPGw0aDwMXAUsjAQsJBQEYDgYXDE42Xk8wTSkMCwoBGwoLEEtAS1A8Hw4AHUwGGxtLrNgLCRlSXltPKQAABxsABQoKSSkCHBgEBwoMHgVQMkdPP0sgChwLDQMRCgQfUENLTSULGwocCw4dEQcLSwQABk8oCAIPUgYFTwAACUshGwoLEEsxR1I0SQYKDwMZHwoHAwFJPwIXCwcaCg5OR1JNHgEDDBwHEwEfChdJOwQaAQwKBgAJH15PBAkQSQMDHApLOAUaHw4ATx4BAEk/HwAABk05RUwwUD8ZBgkIGBgGDg8bRkVMSSEbCgsQRUwPGwpLDggFCUsTAQ8KFgwCSyEbqMsAHQlLFwYFChdJIAocCw4cRB4JAgZPqNMGDB4ZEwgfTTlFTDBQPwcOChoYChYbSUNESwIKEQdLCg0HCQZSKA4cBQQYGx4OBU8KDBlLFQoJDhEdCUshGwoLEEsxR1I0SSkIqsgIGgoFGQEbDhkTGggHRkVMSScCHA4KDQAeHAhLGQsHTCUTGx4dSUkZBRZPKgwPDB4HEwEPTw0HTDgbCg8DEQcLGF9PHgEASToOAAQOBxYaCgexywgHAUsxNg9DSxRGAAhJSE9JCAEGQQkXGUYcUktAS1AISVVESysOHQgZDhQBBQ5SrdxPJgwaqMQDAAoWHAIMUENLTQZLVktQCA4ARkVMSQZNUU9GOlpLsNhLLQUFAB4cCBgdp80ZBhdNR09GEU5RUjQwTSYIAAcHAQwcFggZBlBDS00jDA4CFxtLAg0dTAMdBw4dRC0FCBobDk8FB0wmFwEYDAwMAksHAQ9PJRsODhsbGB8IqsgfCAoFTTlFTDBQIg4bFgYcBB4dDggNBgJJXk9JJAEbAhgGDg8bRAQFH1IGAx0BBEw+HwMKAQBLMUdSNEkiAQ4NBx0fBAMNGk5HUk0GCgwbCRkXTxEaFwgBBhcBDAoTCA8DAQoFCkQrDQceGgUIFxuvzwcCDk05RUwwUAOoywoNAAIRBw4dRDsNHh9NR09GLgkJGwofTwkAGEsVChkGCg4JGVItDhmn3wAAFx0eAQMaCAIRBx8KRjRASylNKQMFHAlLMA4FDgoMTkdSTSkOCAUZBRUcCQ4KDUwdHQFLKgoOAAocC0sNDRpMJR0dDwYQCAACFwFJMkhJN0kzCAwDCwQJGRMbAgAKGhoEABsOBggMTkdSTT0AFh0JAh4KSwsRGw8DUgsCCkQnr88aCksZDQwADgBPKQoQGwUOEApLGgoNTCYXARgMDAwCSS9DSzRGKAsMHgAGChYIGAIdARgBBQoEHxcGBwpGRUxJPA4IBxAMBQcXTxwGAUkHBRMfGwoWSS4EFgoFQ0Q6GAoHTx4BAEkEBBoKSyINDBgOHE02Q0QyTjgHDR4dBggCAgEGDh0RBwtJXk9JLgYeDQUWChkaCg5MHR0BSy0BH6/dHgQOHREHC0sHAQ9PJgwYGRsKCQoKSQUFAU8+AggIAg9QMjYSSEkXSRsLSVVESwsOHUICGwVLQEtQCElVREsrDh0IGQ4UAQUOUq3cTy0dDQcbCgVNSElOCVBVS00DDANJXk9JG0ZTTEk7GwoDDQwCSwUGGQtEqsgHBgoZTxEHCEsFCgUGAwweSV5PSRdGU0wwKU0pChKq2gcZChkaCg4fGwsdCgINDQlJXk9JKw0ICxkTAgZPAAwfSzMDHwoWGg0eFA0KGhdTTCaxywUBARtMBxsBABxISSoZExoOAUQbCQgaGxhDRCgAHxcdGAgWHBwbFwFLHAEHBxkXDAMbRjRASylNPh0KDAINHR0GTUhJTjgRBwYOCAxMKRMcAhxISQ4ZFwYfCkQkBR8GClFPIAAJSzAKHazSBQcOABoFCEQIAB8XHR9PEQcISwEMAx0RBBwNBk8EBwoMTDEHGAoBAAweHhwISTJISTdJNAoZGw0FBR+xyx8cFggYDlBDS00gHB4IGhwIBwoAGB8eBggHAUk2ChoDSwsBG0wgGwEPChZJHBkdTy0dBRxONl5PME03HQkZEAqo0wYMHhgRBx4cF0tAS1AqGE8XHQkZEAoFTwkMBBlSIg4BFwoEDhxDSw4IGkwMFw0EHQEHTBwXHQ8KCksxR1I0STgFBwgOABoFCBcaDQcWAElDREs2Hgis1wgBSQECHBoYTyIGHh8IrNcIAUsxR1I0SS0NBwIOHBgKAQAMHh4cCElDREs5Bgis1wgBSQUFHAoZBwUFDksXBgUKF0kgChwLDhxISQUFUiYfDggACQVSGQQdRAgABxcCSxkLBEw4sdMPCgpJBQVSCw4BRCcDGRYKBU05RUwwUC4HGwEHHR4dGwIKCh1OR1JNJgoKGg8DFwFLDgZJWl5SBQ5PVVlcSz8KBRwHAQkFUhkEAURYWUsQBhhPUl1ONl5PME0hBxgdsdkHBAEbGQUVTUdPRiwFBVIoDg0NDBhLBAoZAw0MHh9SCwoaARsEChQbSyoNBxsEGgEOHUY0MRZeTxBNDQ1OUVJNBRhJAh4OEBxGHFVLQEtQCElVREsiPFKt3E8vGwkJAU1HT0YLTlFSTQUYRkVMSQZNUU9GOl1LsNhLOAUaTAIBG0skFgwOGE1NR09GEU5RUjQwTSoMAxseDhgGAUtAS1AhDhoGAAAPBwEMTxIGAks1ChwKBgxMDwcdCAdEHAIAHQEfHQsFAAIXHR8KRDMJBx4bDgYIHAIMUDJHTz9LDg4cBgwBAUtAS1AIHhsFGxgCFVVLGQEbCBmxywUIEEkrDgUKCQpISQ4CHgsOG0QCCQIcCksiAR0NGAYOGAoKSzFHUjRJAgUFBQwcCklDREsOqMQcCh0QAAtRUhioywcBHx9SBgUZBRoFHVIaBQtEAg0FHE8YGxYMGQ4cTTZDRDJOJhcbChwQCB8OUENLTTAGDwMGChkIARoPAwUaBxwQSQ0FUgoCAQEETAocCw4dAQdMJAAbSwYJSSeoxB0bChZLMUdSNEkkBRsWAhwABk1ISU4JsdkYDhYdBQwXHUs7EQQDGVIOHhxELQkIGQgOGAELCUtaKhsGEAEJB1tNNkNEMk44Ex0AAAlLQEtQDajZFwgeHxsIDh1EPRkGHR1LDhEaTCkbAQ8KSUkZBRZPOBun1RgRFQocCgYMTjZeTzBNLQcWAhYKBRVGRUxJKA4DA0QNCRlSIQ4aARsHGRMBABoKDgkFUh8ZAEQjDQMATTZDRDJOJh0dHw4IABio1htJQ0RLNgoaA0sLARtMOAYKGQ0BD6/PHgMOTxQbA0s4DgMdRjRASylNOx2nzRoKHgoFFUZFTEkoDgMDRA0JGVIiDgEXCgQOHENLCw0MTAYbG0sKDQcJGVIrAg4DBwMYF08HCgYMAkkvMhZDRBJOAhZNUU9GBxtGGR0ODRdEH1lQQ0tNA0tWS1AhPE+m3kwgAAoJHEZFTEkQTVFPRgcbSV5PSRtGU0xJIV1LrdNJOwIXTw4BEBoYDhobSyQWDA4YTU1HT0YRTlFSNDBNNBsDHx1CJAEPBgsOHE1HT0YuCQVeTw8OF0k2Dh4DHwoNBRkFFU8KARYMCx9ITw8OF0krCgEfDgsFBU42Xk8wTSsHBwQVCgVNSElOBgcbAgoWHQkYUj8ZABAGQSQcBAQIAQdWSxYOGE8jCB8bFwsKA0QCAA4fAh9NOUVMMFA7HgILGx8eAh8ZChcaAxkVCgVNSElOLBcBR08ACB9LFgYOTzAMBQcHAQxPFx0DGwIbSxoKDUwqAgAbGwsaCUsBGwodEAwYUVILAgpEKx4OHxwOTTlFTDBQLhsAFB0DGBdNR09GGR4EFR0KAgkACRkGChlPPgwABwYAD08LAQIOUioFGx6q0AUWGgUIRjRASylNJQoPGwMYF01HT0YcAgwXHwcOCh0JGVI1DgMIHQMPUgICG0QsAh8IrNcBABwCDFAyR08/SzwZHQMCCQEbDR8bAAVNSElOMRcDBxsBAAAeHAhLGgoNTDEXAwcYBQoEGAYaBk05RUwwUBwEAgUdBRgRBw5PKRwYCgYGBAFGRUxJPxofDhAAAwVSBgVPL6raGQIKGRUBBQAOHENLCw0MTAUbDAMbRB8JGRcdCRtEHgUZFk02Q0QyTi88LkY/CwUVBhcdChwBS0BLUCoFFR0EQEsWDhhPAAAJSzYhKk8PBhwCFx0fQ0QMGBwTTw4GCkkqDhoDDh1EGR4EUiICAwgADRkWCkstBRoJBVAyNhJISRdJGwtJVURLAhxfBBkKBhpBGEFNR09GDk5RUk0lOESr20s5HQ4NF0tAS1ANSVVESwIcUENLTRBLVktQPFhPpt5MPR0CSzsRBAMZUhUeHUQkCR8THB8OFwxOR1JNE01eSTcwUCsSHBQFDRgbCklDREs2Dh4DHQoWqsgFFgoZGgoOQEsQCgJPAAweSxYGDk8jDBsOEAoEHQAHGQUVTx0KFgUDGRcBSwgBARhJL0NLNEYrDRgTAwYKCQseChxNR09GLh4OHBUOTx4eBRgRBw4BRCwcAgYHDgNEHAIPUi0CAQAMCw4FCgkKRjRASylNKgEDAAMMFwEOHAFLQEtQLQIDABwCDFIBDhoBG0wpHhofCAEPr8+x8A5PAqrQGVILDgFEPRkGHR1JMkhJN0k/Ch8OFx0NGBsKGRoKDk5HUk04GxYMGR4cCEsZCwdMIAAKCRweDAAHFwFLGgoNTCkbAw8aCg5MHR0BSzsLCgQfFx0MChcKBByx0wccEAwCSS9DSzRGLx6ozgcOHQ8MAgUHAQxNSElOPwcCBB1EDwUFFgoFQ0QaAwcTAQwKRAweSxkDDgYKSQUYBk8eAQBJAgIRBx9PAwwfHwAKHhtEAQ0fUDJHTz9LHA4AHAIcEAAJGRcBDwpEIAINFwQfBgsHTkdSTQoBDAgAHxcBDwpEIAINFwQfBgsHQEskABkOERofDgYVHgEDSQqozh1LJzQ/QQkXCwIBAx0JBVIkGQoGGk42Xk8wTSEZBQwXAQQCRkVMSRYGDk+G6fI4HQkfGAUbCYny80sLARtMMRcDBwpISQgCF08YGwEcCRkGQ0sYAQUPAxdPLAoKDEwKGRsCGUQaBQUWTTZDRDJOKBMdCAYKBgEKUgYFTxcAGB5QQ0tNLxsJCQEZBB0XHRkNF08CAUQMBQUXHUs1AQUAGBEHAgwMHUwJFwZLAQsKBEsWBggHEAweSzAOGA4IBAkGEB0KAUY0MRZeTxBNDQ1OUVJNBR1JGl1JXk9JCEZTTEk8DggHEwgPAwEKBQsBST4EGhwfAAIPCUleT0kNRlNMSRwdSUNESxhJSE9JPFVJrtxSLQoaAQdMBhsbSwEFCgQcEwwDHAEHCA4cTzkADBoYBBQJDgFGRUxJCk1RTz8yTiUTDAMYBQoEGBcBDwpEOwMDARsECQIMTkdSTQcOCg1BSwcBD08CBh4YBhgCHRAaDwMTCR8DDQoEDlI9BAcXHQMNFApHTwoADwMGTw2s2BtMJRMHGRoKDkwEFgoZTyIcGB8XHUkySEk3STkOGAQFDQkFHBofFREHC0leT0kKFhoYSx8KAx0CCA8DUhwfAAIPAAIRB0dPAAgCBVIKBQoWDgkfGxwIB0QHGR8ICgVNOUVMMFA4qMsWBAkHFwYfCafNBAIVBA4GEEtAS1Ch0ENEAwlLGQMOBgoMHksWChgbC0kODgEcDh1EDa/PHwIfTwAMHkshGwQJAksxR1I0STinzR4GFwQKHwUTBR+xyx9NSElOCF5PDB0LqvNLGgoCrPsdTAwHGw4dRBoDBh8KGQMNCgQOAE88rMAbAQ4BDAMaEBNONl5PME0gAAoNBxwCAAoaGwIWChkcEAgCD1BDS02q1UBLGQMOBgpJBA4brPQbRA0FDRQaGAYLBx8EFAkOAUY0QEspTSMACBMeChoCDgEGCBlJXk9JDQEZAAocBB8KF0k+CgEbDh1ECBkYUieo2QgTCRkcQ0sHp80ZDRsIGBsBSSQEHhUJDhEeCQIBCkkyORRASwlNAgtGU0xJHB1GHFZLQEtQCElVREsiChEHHA4HAR8OHAsOTzYGBBgGAA0JAUtAS1ANSVVESwIZUENLTRBLVktQPFlPpt5MIhwBDgEWCBkGUhoFC0QiHg4bHAcOEQ9OR1JNE01eSTcwUCIKHBcAGgMdAxENCw0JBVBDS00AHB4IGggOBwEHCEsfDhgcDR8JGFInBAMeRUwGFwcZCQUKBEsACgUAEgAJGRAOGU05RUwwUCOo2RcMAQIGGw4DRkVMSQQKGQsRBx8fFxtLDQEAAUsmHQQMDwcJBV5PAA4KB0wKHhxLOSsqTA8bCks9BRwBBwcJH08GDAAKARsOAUY0QEspTSkGCwsNGBsKGRtGRUxJExoYTwoIDwMFDggHFwwCDxcBSz0LAR8fHQkNCgpJBA4ACA4cEAwABwZNNkNEMk4pGwAHAAMAHwgaTwoNBggZCRMdSUNESyECGR0EABYODQUbHAYKCkkHqMQBBQoKSQkYUhUOHRcMGBEXAUkySEk3SSAKRjoXDE5HUk0pDhEdCQIeTwIBRBoJAhwKGU8iBh4GUhgCCgAMHh0XHRwKCg0JBVAyR08/SysZExoOTyEHCRkVBg5NSElOLhwKGQgNDEBLFgYOTw0HTCMXHRgbAQUAHhwISxoKDUw/AA4FHBQGHh9SCgIBARpMKRMaGBsLDwoYUhwfCgcCGEkvMhYy";
+const LOGO={"k": "M3 9h4v1h-4zM14 9h6v1h-6zM26 9h9v1h-9zM39 9h1v1h-1zM47 9h2v1h-2zM55 9h5v1h-5zM67 9h9v1h-9zM79 9h6v1h-6zM95 9h5v1h-5zM110 9h1v1h-1zM121 9h5v1h-5zM134 9h5v1h-5zM145 9h9v1h-9zM1 10h8v1h-8zM13 10h8v1h-8zM26 10h9v1h-9zM38 10h3v1h-3zM47 10h2v1h-2zM54 10h8v1h-8zM66 10h10v1h-10zM79 10h8v1h-8zM93 10h8v1h-8zM109 10h3v1h-3zM120 10h7v1h-7zM133 10h7v1h-7zM145 10h9v1h-9zM0 11h3v1h-3zM7 11h3v1h-3zM13 11h3v1h-3zM19 11h3v1h-3zM26 11h2v1h-2zM38 11h3v1h-3zM47 11h2v1h-2zM53 11h3v1h-3zM60 11h3v1h-3zM66 11h3v1h-3zM79 11h2v1h-2zM85 11h3v1h-3zM92 11h3v1h-3zM99 11h3v1h-3zM109 11h3v1h-3zM119 11h3v1h-3zM125 11h3v1h-3zM132 11h3v1h-3zM138 11h3v1h-3zM145 11h2v1h-2zM0 12h2v1h-2zM8 12h1v1h-1zM13 12h2v1h-2zM20 12h3v1h-3zM26 12h2v1h-2zM38 12h4v1h-4zM47 12h2v1h-2zM53 12h2v1h-2zM61 12h1v1h-1zM66 12h3v1h-3zM79 12h2v1h-2zM86 12h2v1h-2zM92 12h2v1h-2zM100 12h1v1h-1zM109 12h3v1h-3zM119 12h2v1h-2zM126 12h2v1h-2zM132 12h2v1h-2zM139 12h2v1h-2zM145 12h2v1h-2zM0 13h2v1h-2zM13 13h2v1h-2zM21 13h2v1h-2zM26 13h2v1h-2zM38 13h5v1h-5zM47 13h2v1h-2zM52 13h2v1h-2zM66 13h3v1h-3zM79 13h2v1h-2zM87 13h2v1h-2zM92 13h2v1h-2zM108 13h5v1h-5zM119 13h2v1h-2zM131 13h3v1h-3zM145 13h2v1h-2zM0 14h3v1h-3zM13 14h2v1h-2zM21 14h2v1h-2zM26 14h2v1h-2zM38 14h5v1h-5zM47 14h2v1h-2zM52 14h2v1h-2zM66 14h3v1h-3zM79 14h2v1h-2zM87 14h2v1h-2zM91 14h2v1h-2zM108 14h2v1h-2zM111 14h2v1h-2zM119 14h2v1h-2zM132 14h2v1h-2zM145 14h2v1h-2zM1 15h3v1h-3zM13 15h2v1h-2zM21 15h2v1h-2zM26 15h2v1h-2zM38 15h2v1h-2zM41 15h3v1h-3zM47 15h2v1h-2zM52 15h2v1h-2zM66 15h3v1h-3zM79 15h2v1h-2zM87 15h2v1h-2zM91 15h2v1h-2zM108 15h2v1h-2zM111 15h2v1h-2zM119 15h3v1h-3zM132 15h3v1h-3zM145 15h2v1h-2zM2 16h4v1h-4zM13 16h2v1h-2zM21 16h2v1h-2zM26 16h9v1h-9zM38 16h2v1h-2zM42 16h2v1h-2zM47 16h2v1h-2zM52 16h2v1h-2zM58 16h5v1h-5zM66 16h9v1h-9zM79 16h2v1h-2zM86 16h2v1h-2zM91 16h2v1h-2zM97 16h5v1h-5zM107 16h2v1h-2zM111 16h3v1h-3zM120 16h5v1h-5zM133 16h5v1h-5zM145 16h8v1h-8zM3 17h5v1h-5zM13 17h2v1h-2zM19 17h3v1h-3zM26 17h9v1h-9zM38 17h2v1h-2zM43 17h2v1h-2zM47 17h2v1h-2zM52 17h2v1h-2zM57 17h6v1h-6zM66 17h9v1h-9zM79 17h2v1h-2zM85 17h3v1h-3zM91 17h2v1h-2zM96 17h7v1h-7zM107 17h2v1h-2zM112 17h2v1h-2zM122 17h5v1h-5zM135 17h5v1h-5zM145 17h8v1h-8zM6 18h3v1h-3zM13 18h9v1h-9zM26 18h2v1h-2zM38 18h2v1h-2zM43 18h3v1h-3zM47 18h2v1h-2zM52 18h2v1h-2zM58 18h5v1h-5zM66 18h3v1h-3zM79 18h8v1h-8zM91 18h2v1h-2zM97 18h6v1h-6zM107 18h2v1h-2zM112 18h2v1h-2zM124 18h4v1h-4zM137 18h4v1h-4zM145 18h2v1h-2zM7 19h3v1h-3zM13 19h7v1h-7zM26 19h2v1h-2zM38 19h2v1h-2zM44 19h2v1h-2zM47 19h2v1h-2zM52 19h2v1h-2zM61 19h2v1h-2zM66 19h3v1h-3zM79 19h7v1h-7zM91 19h2v1h-2zM101 19h2v1h-2zM106 19h9v1h-9zM126 19h2v1h-2zM139 19h2v1h-2zM145 19h2v1h-2zM8 20h2v1h-2zM13 20h2v1h-2zM26 20h2v1h-2zM38 20h2v1h-2zM44 20h5v1h-5zM52 20h2v1h-2zM61 20h2v1h-2zM66 20h3v1h-3zM79 20h2v1h-2zM84 20h3v1h-3zM91 20h2v1h-2zM100 20h3v1h-3zM106 20h9v1h-9zM126 20h3v1h-3zM139 20h2v1h-2zM145 20h2v1h-2zM8 21h2v1h-2zM13 21h2v1h-2zM26 21h2v1h-2zM38 21h2v1h-2zM45 21h4v1h-4zM52 21h3v1h-3zM61 21h2v1h-2zM66 21h3v1h-3zM79 21h2v1h-2zM85 21h2v1h-2zM92 21h2v1h-2zM100 21h2v1h-2zM106 21h2v1h-2zM113 21h2v1h-2zM127 21h2v1h-2zM139 21h3v1h-3zM145 21h2v1h-2zM0 22h2v1h-2zM8 22h2v1h-2zM13 22h2v1h-2zM26 22h2v1h-2zM38 22h2v1h-2zM46 22h3v1h-3zM53 22h2v1h-2zM60 22h3v1h-3zM66 22h3v1h-3zM79 22h2v1h-2zM85 22h3v1h-3zM92 22h2v1h-2zM100 22h2v1h-2zM105 22h2v1h-2zM113 22h3v1h-3zM119 22h1v1h-1zM126 22h2v1h-2zM132 22h1v1h-1zM139 22h2v1h-2zM145 22h2v1h-2zM0 23h3v1h-3zM6 23h3v1h-3zM13 23h2v1h-2zM26 23h3v1h-3zM38 23h2v1h-2zM46 23h3v1h-3zM53 23h4v1h-4zM59 23h3v1h-3zM66 23h3v1h-3zM79 23h2v1h-2zM86 23h2v1h-2zM92 23h4v1h-4zM98 23h3v1h-3zM105 23h2v1h-2zM114 23h2v1h-2zM119 23h3v1h-3zM125 23h3v1h-3zM131 23h4v1h-4zM138 23h3v1h-3zM145 23h2v1h-2zM1 24h8v1h-8zM13 24h2v1h-2zM26 24h9v1h-9zM38 24h2v1h-2zM47 24h2v1h-2zM54 24h7v1h-7zM66 24h10v1h-10zM79 24h2v1h-2zM87 24h2v1h-2zM93 24h8v1h-8zM105 24h2v1h-2zM114 24h2v1h-2zM119 24h8v1h-8zM132 24h8v1h-8zM145 24h9v1h-9zM3 25h4v1h-4zM14 25h1v1h-1zM27 25h8v1h-8zM39 25h1v1h-1zM48 25h1v1h-1zM56 25h4v1h-4zM67 25h8v1h-8zM95 25h4v1h-4zM105 25h1v1h-1zM115 25h1v1h-1zM121 25h4v1h-4zM134 25h4v1h-4zM145 25h8v1h-8z", "r": "M165 0h3v1h-3zM165 1h3v1h-3zM165 2h3v1h-3zM165 3h3v1h-3zM165 4h3v1h-3zM158 5h3v1h-3zM165 5h3v1h-3zM172 5h3v1h-3zM158 6h6v1h-6zM166 6h1v1h-1zM169 6h6v1h-6zM158 7h6v1h-6zM168 7h6v1h-6zM161 8h3v1h-3zM169 8h3v1h-3zM163 10h2v1h-2zM168 10h1v1h-1zM163 11h3v1h-3zM167 11h3v1h-3zM162 12h4v1h-4zM167 12h4v1h-4zM161 13h4v1h-4zM168 13h4v1h-4zM161 14h3v1h-3zM169 14h3v1h-3zM161 15h2v1h-2zM170 15h2v1h-2z"};
 const PRESET="";
 const $=s=>document.querySelector(s);
 const NS="http://www.w3.org/2000/svg";
@@ -430,7 +433,8 @@ function allSets(){return BUILTIN.concat(customs.map(c=>({id:c.id,g:"Eigene Begr
 const setById=id=>allSets().find(s=>s.id===id);
 
 /* ---------- Einstellungen ---------- */
-const cfg=Object.assign({mode:"solo",n:"12",time:"60",sets:[],sound:true},store.get("krokobruecke-cfg",{}));
+const cfg=Object.assign({mode:"solo",n:"12",time:"60",lives:"4",sets:[],sound:true},store.get("krokobruecke-cfg",{}));
+if(cfg.lives==="3")cfg.lives="4";if(cfg.lives==="5")cfg.lives="6";
 const saveCfg=()=>store.set("krokobruecke-cfg",cfg);
 (function urlPreset(){const q=new URLSearchParams(location.search);
   const want=(q.get("set")||PRESET||"").split(",").filter(Boolean);
@@ -447,7 +451,7 @@ const saveCfg=()=>store.set("krokobruecke-cfg",cfg);
 /* ---------- Ton ---------- */
 let ac=null;
 function tone(freqs,dur=.12,type="sine",vol=.06){if(!cfg.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;freqs.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02);t+=dur*.8})}catch(e){}}
-const sfx={plank:i=>tone([150+i*9],.07,"triangle",.07),ok:()=>tone([523,659,784],.11),snap:()=>tone([110,70],.09,"square",.05),tip:()=>tone([880],.08,"sine",.04),win:()=>tone([523,659,784,1047,1319,1568],.14,"triangle",.06)};
+const sfx={plank:i=>tone([150+i*9],.07,"triangle",.07),ok:()=>tone([523,659,784],.11),snap:()=>tone([110,70],.09,"square",.05),splash:()=>tone([300,180,120],.09,"sine",.06),creak:()=>tone([220,200,230,190],.12,"sawtooth",.02),crack:()=>tone([140,90,60],.07,"square",.06),tip:()=>tone([880],.08,"sine",.04),win:()=>tone([523,659,784,1047,1319,1568],.14,"triangle",.06)};
 
 /* ---------- Rätsel-Generator ---------- */
 function pickPool(){const seen=new Set(),pool=[];
@@ -549,8 +553,10 @@ function buildScene(){
   [...Z.cells.values()].sort((a,b)=>a.r-b.r||Math.abs(b.c+.5-P.cx)-Math.abs(a.c+.5-P.cx)).forEach(cl=>{
     const g=el("g",{"data-k":cl.k},L.cells),sg=el("g",{},L.shadow);cellEls.set(cl.k,{g,sg});drawCell(cl)});
   // Krokodile
-  const nS=Math.max(2,Math.min(4,Math.round(W/6)));
-  for(let i=0;i<nS;i++){crocs.push(makeCroc(L.near,-1.15-rnd(0,.5),i,nS));crocs.push(makeCroc(L.far,H+1.0+rnd(0,.6),i+.5,nS))}
+  // Krokodile über den ganzen Sumpf verteilt: sie schwimmen auch unter der Brücke durch
+  const nC=Math.max(5,Math.min(10,Math.round(W*(H+4)/34)+2)),cols=Math.ceil(Math.sqrt(nC*W/(H+4))),rowsN=Math.ceil(nC/cols);
+  const spots=[];for(let i=0;i<cols;i++)for(let j=0;j<rowsN;j++)spots.push([(i+.5)/cols,(j+.5)/rowsN]);shuffle(spots);
+  for(let i=0;i<nC;i++){const [a,b2]=spots[i];crocs.push(makeCroc(L.far,a*W+rnd(-.3,.3)*W/cols,-1.6+b2*(H+3)+rnd(-.3,.3),i===0))}
   const holes=[];for(let c=0;c<W;c++)for(let r=0;r<H;r++)if(!Z.cells.has(K(c,r)))holes.push([c,r]);
   for(let i=0;i<Math.min(4,Math.max(2,Math.round(holes.length/18)));i++)lurkers.push(makeLurker(holes));
   // Rahmen
@@ -566,7 +572,8 @@ function frame(){if(!BB)return;const b=$("#scene-box");
 const built=k=>{const c=Z&&Z.cells.get(k);return !!(c&&c.built)};
 function drawCell(cl){const E=cellEls.get(cl.k);if(!E)return;const {g,sg}=E;g.textContent="";sg.textContent="";const {c,r}=cl,zn=P.H-1-r,zf=zn+1,u=upx(c+.5,zn+.5);
   const sel=G&&G.sel!=null&&Z.words[G.sel].keys.includes(cl.k);
-  if(cl.built){const y=cl.lift,T=.24;
+  g.setAttribute("opacity",cl.op==null?1:cl.op);
+  if(cl.built||cl.fake){const y=cl.lift,T=.24;
     if(cl.lift<1.2)el("polygon",{points:pts([[c+.1,-.5,zn-.12],[c+1.1,-.5,zn-.12],[c+1.1,-.5,zf-.12],[c+.1,-.5,zf-.12]]),class:"sh",opacity:Math.max(0,1-cl.lift/1.2)},sg);
     if(!built(K(c,r+1))||cl.lift>0)el("polygon",{points:pts([[c,y,zn],[c+1,y,zn],[c+1,y-T,zn],[c,y-T,zn]]),class:"pf"},g);
     if(P.cx<c&&(!built(K(c-1,r))||cl.lift>0))el("polygon",{points:pts([[c,y,zn],[c,y,zf],[c,y-T,zf],[c,y-T,zn]]),class:"ps"},g);
@@ -574,7 +581,7 @@ function drawCell(cl){const E=cellEls.get(cl.k);if(!E)return;const {g,sg}=E;g.te
     const top=el("polygon",{points:pts([[c+.02,y,zn+.02],[c+.98,y,zn+.02],[c+.98,y,zf-.02],[c+.02,y,zf-.02]]),class:"pt"},g);top.onclick=()=>clickCell(cl);
     [.36,.68].forEach(t=>el("polyline",{points:pts([[c+.1,y,zn+t],[c+.9,y,zn+t+.02]]),class:"pg"},g));
     const [x,yy]=pr(c+.5,y,zn+.5),fs=u*.6;
-    const tx=el("text",{x:0,y:0,"font-size":fs.toFixed(2),class:"pl",transform:`translate(${x.toFixed(2)} ${(yy+fs*.3).toFixed(2)}) scale(1 .84)`},g);tx.textContent=cl.ch;
+    const tx=el("text",{x:0,y:0,"font-size":fs.toFixed(2),class:"pl",transform:`translate(${x.toFixed(2)} ${(yy+fs*.3).toFixed(2)}) scale(1 .84)`},g);tx.textContent=cl.fake||cl.ch;
   }else{
     const top=el("polygon",{points:pts([[c+.04,-.12,zn+.04],[c+.96,-.12,zn+.04],[c+.96,-.12,zf-.04],[c+.04,-.12,zf-.04]]),class:"gh","stroke-width":Math.max(.8,u*.035)},g);top.onclick=()=>clickCell(cl);
     const pv=G&&G.prev&&G.prev.get(cl.k),tip=G&&G.tips.has(cl.k);
@@ -588,21 +595,36 @@ function drawSel(){L.sel.textContent="";if(!G||G.sel==null)return;const w=Z.word
   if(!RM)gsap.fromTo(o,{opacity:1},{opacity:.45,duration:.9,yoyo:true,repeat:-1,ease:"sine.inOut"})}
 
 /* Krokodile */
-function crocBody(g){
-  const tail=el("g",{},g);
+function crocBody(g0,boss){
+  const rg=el("g",{},g0);
+  const tail=el("g",{},rg);
   el("path",{d:"M-0.38 -0.2 Q-0.95 -0.13 -1.6 0 Q-0.95 0.13 -0.38 0.2Z",class:"cb"},tail);
-  for(let i=0;i<5;i++)el("circle",{cx:-0.5-i*0.2,cy:0,r:0.045-i*0.005,class:"cb2"},tail);
-  [[0.3,0.27,30],[0.3,-0.27,-30],[-0.3,0.26,150],[-0.3,-0.26,-150]].forEach(([x,y,a])=>el("ellipse",{cx:x,cy:y,rx:0.14,ry:0.06,class:"cb2",transform:`rotate(${a} ${x} ${y})`},g));
+  const tb=el("g",{},tail);for(let i=0;i<5;i++)el("circle",{cx:-0.5-i*0.2,cy:0,r:0.045-i*0.005,class:"cb2"},tb);
+  [[0.3,0.27,30],[0.3,-0.27,-30],[-0.3,0.26,150],[-0.3,-0.26,-150]].forEach(([x,y,a])=>el("ellipse",{cx:x,cy:y,rx:0.14,ry:0.06,class:"cb2",transform:`rotate(${a} ${x} ${y})`},rg));
+  // Rücken
+  const g=el("g",{},rg);
   el("ellipse",{cx:0,cy:0,rx:0.62,ry:0.29,class:"cb"},g);
   el("path",{d:"M0.42 -0.21 Q0.72 -0.22 1.0 -0.12 L1.45 -0.075 Q1.56 0 1.45 0.075 L1.0 0.12 Q0.72 0.22 0.42 0.21Z",class:"cb"},g);
   for(let i=0;i<4;i++){el("circle",{cx:0.36-i*0.22,cy:-0.08,r:0.04,class:"cb2"},g);el("circle",{cx:0.36-i*0.22,cy:0.08,r:0.04,class:"cb2"},g)}
   [[0.72,0.14],[0.72,-0.14]].forEach(([x,y])=>{el("circle",{cx:x,cy:y,r:0.1,class:"cb3"},g);el("circle",{cx:x+0.02,cy:y,r:0.072,class:"ce"},g);el("ellipse",{cx:x+0.03,cy:y,rx:0.018,ry:0.055,class:"cp"},g)});
   [[1.42,0.035],[1.42,-0.035]].forEach(([x,y])=>el("circle",{cx:x,cy:y,r:0.022,class:"cp"},g));
-  return tail}
-function makeCroc(layer,Z0,i,n){const W=P.W,len=Math.min(1.5,Math.max(.75,W/12));
-  const g=el("g",{},layer),body=el("g",{},g),tail=crocBody(body);
-  const st={g,body,tail,Z0,X:1.4+(W-2.8)*((i+.3)/n)+rnd(-.5,.5),base:Math.random()<.5?0:Math.PI,sp:rnd(.18,.32),seed:rnd(0,9),turning:false,sc:len,lunge:0};
-  st.X=Math.max(1.6*len,Math.min(W-1.6*len,st.X));return st}
+  if(boss){// Bosskrokodil: nur eine Drahtbrille
+    [[0.74,0.15],[0.74,-0.15]].forEach(([x,y])=>el("rect",{x:x-0.12,y:y-0.1,width:0.25,height:0.2,rx:0.07,fill:"rgba(255,255,255,.22)",stroke:"#1F1F21","stroke-width":0.022},g));
+    el("line",{x1:0.79,y1:-0.05,x2:0.79,y2:0.05,stroke:"#1F1F21","stroke-width":0.022},g);
+    el("path",{d:"M0.63 -0.24 L0.5 -0.26 M0.63 0.24 L0.5 0.26",stroke:"#1F1F21","stroke-width":0.018},g)}
+  // Bauch mit dem Spengergasse-Logo (sichtbar, wenn sich das Krokodil umdreht)
+  const bl=el("g",{style:"display:none"},rg);
+  el("ellipse",{cx:0,cy:0,rx:0.62,ry:0.29,class:"cbe"},bl);
+  el("path",{d:"M0.42 -0.21 Q0.72 -0.22 1.0 -0.12 L1.45 -0.075 Q1.56 0 1.45 0.075 L1.0 0.12 Q0.72 0.22 0.42 0.21Z",class:"cbe"},bl);
+  for(let i=0;i<7;i++){const x=-0.5+i*0.16;el("line",{x1:x,y1:-0.24+Math.abs(i-3)*0.012,x2:x,y2:-0.16,class:"cbl","stroke-width":0.012},bl);el("line",{x1:x,y1:0.16,x2:x,y2:0.24-Math.abs(i-3)*0.012,class:"cbl","stroke-width":0.012},bl)}
+  for(let i=0;i<3;i++)el("line",{x1:0.6+i*0.15,y1:-0.12+i*0.015,x2:0.6+i*0.15,y2:0.12-i*0.015,class:"cbl","stroke-width":0.012},bl);
+  const lg=el("g",{},bl);
+  const li=el("g",{transform:"translate(-0.54 -0.078) scale(0.0058 0.0058)"},lg);el("path",{d:LOGO.k,fill:"#1d1d1f"},li);el("path",{d:LOGO.r,fill:"#e20038"},li);
+  return {tail,tb,lg,rg,back:g,belly:bl}}
+function makeCroc(layer,X,Zc,boss){const W=P.W,len=Math.min(1.5,Math.max(.8,W/13))*(boss?1.45:1);
+  const g=el("g",{},layer),body=el("g",{},g),cb=crocBody(body,boss);const T0=performance.now()/1000;
+  const m=1.5*len;
+  return {g,body,...cb,roll:0,nextRoll:T0+rnd(15,90),rolling:false,X:Math.max(m,Math.min(W-m,X)),Z:Math.max(-1.9,Math.min(P.H+1.7,Zc)),phi:Math.random()<.5?0:Math.PI,tgt:null,next:0,sp:rnd(.16,.3),seed:rnd(0,9),sc:len,boss:!!boss}}
 function makeLurker(holes){const g=el("g",{},L.lurk),inner=el("g",{},g);
   [[0,0.12],[0,-0.12]].forEach(([x,y])=>{el("ellipse",{cx:x,cy:y,rx:.13,ry:.1,class:"cb"},inner);el("circle",{cx:x+.03,cy:y,r:.065,class:"ce"},inner);el("ellipse",{cx:x+.04,cy:y,rx:.016,ry:.05,class:"cp"},inner)});
   el("ellipse",{cx:.62,cy:0,rx:.12,ry:.1,class:"cb"},inner);[[.66,.035],[.66,-.035]].forEach(([x,y])=>el("circle",{cx:x,cy:y,r:.02,class:"cp"},inner));
@@ -619,31 +641,29 @@ function makeLurker(holes){const g=el("g",{},L.lurk),inner=el("g",{},g);
   return lk}
 let tLast=0;
 function tick(){const t=performance.now()/1000,dt=Math.min(.05,t-(tLast||t));tLast=t;
-  crocs.forEach(c=>{if(!RM){const dir=Math.cos(c.base);
-      if(!c.turning){c.X+=dir*c.sp*dt;const lim=1.6*c.sc;if((dir>0&&c.X>P.W-lim)||(dir<0&&c.X<lim)){c.turning=true;gsap.to(c,{base:c.base+Math.PI,duration:2.6,ease:"sine.inOut",onComplete:()=>{c.base%=Math.PI*2;c.turning=false}})}}
-      else c.X+=Math.cos(c.base)*c.sp*.35*dt}
-    const phi=c.base+.1*Math.sin(t*.9+c.seed),Zc=c.Z0+.18*Math.sin(t*.45+c.seed)+(c.turning?.35*Math.sin(c.base%Math.PI):0);
-    c.g.setAttribute("transform",planeM(c.X,-.5,Zc,phi)+` scale(${c.sc})`);
+  crocs.forEach(c=>{if(!RM&&!c.hold){
+      if(c.tgt==null||t>c.next){c.tgt=c.phi+rnd(-1.3,1.3);c.next=t+rnd(3,7)}
+      const m=1.5*c.sc;let want=null;
+      if(c.X<m)want=0;else if(c.X>P.W-m)want=Math.PI;else if(c.Z<-1.9)want=Math.PI/2;else if(c.Z>P.H+1.7)want=-Math.PI/2;
+      if(want!=null){c.tgt=want;c.next=t+2}
+      let d=Math.atan2(Math.sin(c.tgt-c.phi),Math.cos(c.tgt-c.phi));c.phi+=Math.max(-.45*dt,Math.min(.45*dt,d));
+      const sp=c.sp*(1-.5*Math.min(1,Math.abs(d)));c.X+=Math.cos(c.phi)*sp*dt;c.Z+=Math.sin(c.phi)*sp*dt}
+    const phi=c.phi+.08*Math.sin(t*.9+c.seed);
+    c.g.setAttribute("transform",planeM(c.X,-.5,c.Z,phi)+` scale(${c.sc})`);
+    const up=Math.cos(phi)>=0;if(c.up!==up){c.up=up;c.lg.setAttribute("transform",up?"":"rotate(180 -0.04 0)")}
+    // ab und zu dreht sich ein Krokodil auf den Rücken und zeigt den Bauch
+    if(!RM&&!c.rolling&&t>c.nextRoll&&!crocs.some(o=>o.rolling)){c.rolling=true;gsap.timeline({onComplete:()=>{c.rolling=false;c.nextRoll=performance.now()/1000+rnd(60,150)}})
+      .to(c,{roll:1,duration:1.1,ease:"power1.inOut"}).to(c,{roll:0,duration:1.1,ease:"power1.inOut"},"+="+rnd(2.5,4))}
+    const sy=Math.cos(c.roll*Math.PI),bel=sy<0;c.rg.setAttribute("transform",`scale(1 ${Math.abs(sy)<.02?.02*Math.sign(sy||1):sy.toFixed(3)})`);
+    if(c.bel!==bel){c.bel=bel;c.back.style.display=bel?"none":"";c.belly.style.display=bel?"":"none";c.tb.style.display=bel?"none":""}
     c.tail.setAttribute("transform",`rotate(${(14*Math.sin(t*2.6+c.seed)).toFixed(1)} -0.38 0)`);
-    c.body.setAttribute("opacity",(.78+.18*Math.sin(t*.5+c.seed)).toFixed(2))});
+    c.body.setAttribute("opacity",c.boss?1:(.78+.18*Math.sin(t*.5+c.seed)).toFixed(2))});
   Object.values(figs).forEach(drawFig)}
 
 /* Zuschnappen bei falscher Antwort */
-function snap(w){if(!w)return;let k=w.keys[Math.floor(w.len/2)];if(w.d)k=w.keys[w.len-1];const [c,r]=UK(k);
-  const X=w.d?c+.5:c+.5,Zz=P.H-1-r-.45,[x,y]=pr(X,-.5,Zz),u=upx(X,Zz)*1.35,id="cl"+Math.random().toString(36).slice(2,7);
-  const g=el("g",{transform:`translate(${x} ${y}) scale(${u})`},L.fx);
-  const cp=el("clipPath",{id},g);el("rect",{x:-3,y:-4,width:6,height:4.05},cp);
-  const cg=el("g",{"clip-path":`url(#${id})`},g);const hd=el("g",{},cg);const flip=Math.random()<.5?-1:1;hd.setAttribute("transform",`scale(${flip} 1)`);
-  const inner=el("g",{},hd);
-  el("path",{d:"M-1.1 0.1 L1.0 -0.05 Q1.25 0 1.15 0.2 L-1.1 0.55Z",class:"cb"},inner);
-  for(let i=0;i<6;i++)el("path",{d:`M${-0.75+i*0.3} 0.06 l0.08 -0.18 l0.08 0.17Z`,class:"ct"},inner);
-  el("path",{d:"M-1.1 0.1 L1.0 -0.05 L1.0 0.08 L-1.1 0.3Z",class:"cm"},inner);
-  const up=el("g",{},inner);
-  el("path",{d:"M-1.1 0.1 L1.1 0.02 Q1.35 -0.08 1.2 -0.26 L0.0 -0.42 Q-0.35 -0.78 -0.75 -0.55 Q-1.2 -0.35 -1.1 0.1Z",class:"cb"},up);
-  for(let i=0;i<7;i++)el("path",{d:`M${-0.85+i*0.3} 0.06 l0.08 0.2 l0.08 -0.21Z`,class:"ct"},up);
-  el("circle",{cx:-0.45,cy:-0.52,r:0.17,class:"cb3"},up);el("circle",{cx:-0.42,cy:-0.54,r:0.12,class:"ce"},up);el("ellipse",{cx:-0.4,cy:-0.54,rx:0.03,ry:0.09,class:"cp"},up);
-  el("circle",{cx:1.05,cy:-0.18,r:0.04,class:"cp"},up);
-  const drops=[];for(let i=0;i<7;i++)drops.push(el("circle",{cx:rnd(-1,1),cy:0,r:rnd(.05,.1),class:"drop"},g));
+function snap(w){if(!w)return;let k=w.keys[Math.floor(w.len/2)];if(w.d)k=w.keys[w.len-1];const [c,r]=UK(k);snapAt(c+.5,P.H-1-r-.45,1.35,Math.random()<.5?-1:1)}
+function snapAt(X,Zz,sc,flip){
+  const {g,inner,up,drops}=crocHead(X,Zz,sc,flip);
   const tl=gsap.timeline({onComplete:()=>g.remove()});
   tl.fromTo(inner,{y:1.4},{y:0,duration:D(.28),ease:"back.out(1.6)"})
     .to(drops,{attr:{cy:()=>rnd(-1.1,-.5)},duration:D(.25),ease:"power2.out"},0).to(drops,{attr:{cy:.2},opacity:0,duration:D(.35),ease:"power2.in"},D(.25))
@@ -652,6 +672,77 @@ function snap(w){if(!w)return;let k=w.keys[Math.floor(w.len/2)];if(w.d)k=w.keys[
     .to(inner,{x:.06,duration:.05,yoyo:true,repeat:3})
     .to(up,{rotation:-26,svgOrigin:"-1.1 0.1",duration:D(.16)},"+=.1").to(up,{rotation:2,svgOrigin:"-1.1 0.1",duration:D(.07),onComplete:sfx.snap})
     .to(inner,{y:1.5,duration:D(.4),ease:"power2.in"},"+=.25")}
+function crocHead(X,Zz,k,flip,boss){const [x,y]=pr(X,-.5,Zz),u=upx(X,Zz)*k,id="cl"+Math.random().toString(36).slice(2,7);
+  const g=el("g",{transform:`translate(${x} ${y}) scale(${u})`},L.fx);
+  const cp=el("clipPath",{id},g);el("rect",{x:-3,y:-4,width:6,height:4.05},cp);
+  const cg=el("g",{"clip-path":`url(#${id})`},g);const hd=el("g",{},cg);hd.setAttribute("transform",`scale(${flip} 1)`);
+  const inner=el("g",{},hd);
+  el("path",{d:"M-1.1 0.1 L1.0 -0.05 Q1.25 0 1.15 0.2 L-1.1 0.55Z",class:"cb"},inner);
+  el("path",{d:"M-1.1 0.36 L1.05 0.12 Q1.12 0.17 1.1 0.2 L-1.1 0.55Z",class:"cbe"},inner);
+  for(let i=0;i<6;i++)el("path",{d:`M${-0.75+i*0.3} 0.06 l0.08 -0.18 l0.08 0.17Z`,class:"ct"},inner);
+  el("path",{d:"M-1.1 0.1 L1.0 -0.05 L1.0 0.08 L-1.1 0.3Z",class:"cm"},inner);
+  const up=el("g",{},inner);
+  el("path",{d:"M-1.1 0.1 L1.1 0.02 Q1.35 -0.08 1.2 -0.26 L0.0 -0.42 Q-0.35 -0.78 -0.75 -0.55 Q-1.2 -0.35 -1.1 0.1Z",class:"cb"},up);
+  for(let i=0;i<7;i++)el("path",{d:`M${-0.85+i*0.3} 0.06 l0.08 0.2 l0.08 -0.21Z`,class:"ct"},up);
+  el("circle",{cx:-0.45,cy:-0.52,r:0.17,class:"cb3"},up);el("circle",{cx:-0.42,cy:-0.54,r:0.12,class:"ce"},up);el("ellipse",{cx:-0.4,cy:-0.54,rx:0.03,ry:0.09,class:"cp"},up);
+  el("circle",{cx:1.05,cy:-0.18,r:0.04,class:"cp"},up);
+  if(boss){// Bosskrokodil: nur eine Drahtbrille
+    el("rect",{x:-0.68,y:-0.72,width:0.5,height:0.36,rx:0.12,fill:"rgba(255,255,255,.25)",stroke:"#1F1F21","stroke-width":0.04},up);
+    el("line",{x1:-0.68,y1:-0.58,x2:-1.05,y2:-0.48,stroke:"#1F1F21","stroke-width":0.035},up)}
+  const drops=[];for(let i=0;i<7;i++)drops.push(el("circle",{cx:rnd(-1,1),cy:0,r:rnd(.05,.1),class:"drop"},g));
+  return {g,inner,up,drops}}
+/* Gefressen: nach zu vielen Fehlversuchen */
+function eaten(){G.over=true;G.busy=false;stopTimer();$("#inp").disabled=true;$("#b-check").disabled=true;$("#b-tip").disabled=true;
+  const f=figs.p;const wait=f.walking?600:0;
+  setTimeout(()=>{if(!G||!G.over)return;gsap.killTweensOf(f);stopFx(f);f.walking=false;
+    if(G.inWater){gsap.set(f.wrap,{opacity:1});f.P.y=26;f.P.r=0;f.A.f=-150;f.A.b=150}
+    const X=f.X,Zz=f.Zw;const flip=X>P.W/2?1:-1;
+    say(f,"Hilfe!","var(--bad)");
+    // Das Bosskrokodil schwimmt von seiner Position zum Männchen
+    bossSwim(X-flip*1.7,Zz-.15,flip).then(()=>{if(!G||!G.over)return;
+    const {g,inner,up,drops}=crocHead(X-flip*.9,Zz-.15,2.4,flip,true);
+    const tl=gsap.timeline({onComplete:()=>g.remove()});
+    tl.fromTo(inner,{y:1.6},{y:0,duration:D(.4),ease:"back.out(1.4)"})
+      .to(drops,{attr:{cy:()=>rnd(-1.2,-.5)},duration:D(.3),ease:"power2.out"},0).to(drops,{attr:{cy:.2},opacity:0,duration:D(.4),ease:"power2.in"},D(.3))
+      .to(up,{rotation:-42,svgOrigin:"-1.1 0.1",duration:D(.3),ease:"power2.out"},D(.15))
+      .to(f.A,{f:-160,b:160,duration:D(.15)},D(.35)).to(f.P,{y:-30,r:-20,duration:D(.25),ease:"power2.out"},D(.4))
+      .to(f.P,{y:40,r:-90,duration:D(.35),ease:"power2.in"},D(.65)).to(f.wrap,{opacity:0,duration:D(.15)},D(.85))
+      .to(up,{rotation:2,svgOrigin:"-1.1 0.1",duration:D(.08),ease:"power3.in",onComplete:sfx.snap},D(.85))
+      .to(inner,{x:.05,duration:.05,yoyo:true,repeat:5})
+      .to(inner,{y:1.7,duration:D(.6),ease:"power2.in"},"+=.4");
+    setTimeout(()=>react(figs.q,BAD),D(1.2)*1000);
+    setTimeout(showLose,D(2.8)*1000)})},wait)}
+function crocSwim(c,tx,tz,flip,ease,dmax,onNear){let near=false;return new Promise(r=>{
+  gsap.killTweensOf(c);c.hold=true;c.rolling=true;if(c.roll)gsap.to(c,{roll:0,duration:D(.35)});
+  const x0=c.X,z0=c.Z,dist=Math.hypot(tx-x0,tz-z0),fx=flip>0?0:Math.PI;
+  // Kurve: Endrichtung zeigt auf das Männchen
+  const cx=tx-Math.cos(fx)*dist*.5,cz=tz-Math.sin(fx)*dist*.5,o={t:0};
+  gsap.to(o,{t:1,duration:D(Math.max(1,Math.min(dmax||2.4,dist*.32))),ease:ease||"power2.in",
+    onUpdate:()=>{const t=o.t,u=1-t;c.X=u*u*x0+2*u*t*cx+t*t*tx;c.Z=u*u*z0+2*u*t*cz+t*t*tz;
+      const dx=2*u*(cx-x0)+2*t*(tx-cx),dz=2*u*(cz-z0)+2*t*(tz-cz);if(Math.hypot(dx,dz)>1e-3)c.phi=Math.atan2(dz,dx);if(onNear&&!near&&t>.55){near=true;onNear()}},
+    onComplete:r})})}
+function bossSwim(tx,tz,flip){const c=crocs[0];if(!c)return Promise.resolve();
+  return crocSwim(c,tx,tz,flip).then(()=>new Promise(r=>{gsap.to(c.g,{opacity:0,duration:D(.25)});r()}))}
+/* Ein vorhandenes Krokodil schwimmt heran und schnappt knapp daneben */
+async function crocMiss(f,onNear){const X=f.X,Zz=f.Zw,flip=X>P.W/2?1:-1;
+  const pool=crocs.slice(1);if(!pool.length){onNear&&onNear();return}
+  const c=pool.sort((a,b)=>Math.hypot(a.X-X,a.Z-Zz)-Math.hypot(b.X-X,b.Z-Zz))[0];
+  const L0=1.45*c.sc;// Schnauze knapp vor dem Männchen
+  await crocSwim(c,X-flip*(L0+.25),Zz-.1,flip,"power1.in",1.6,onNear);
+  return c}
+function crocLunge(c,flip){const L0=1.45*c.sc,x1=c.X+flip*.55;sfx.snap();
+  return new Promise(r=>gsap.timeline({onComplete:()=>{c.hold=false;c.rolling=false;c.phi=flip>0?Math.PI:0;c.tgt=c.phi+rnd(-.8,.8);c.next=performance.now()/1000+rnd(3,6);r()}})
+    .to(c,{X:x1,duration:D(.14),ease:"power3.out",onStart:()=>{const [sx,sz]=[c.X+flip*L0,c.Z];splash(sx+flip*.4,sz)}})
+    .to(c,{X:x1-flip*.25,duration:D(.35),ease:"power2.inOut"},"+=.25"))}
+
+function showLose(){if(!G)return;const sol=G.solved.size-G.shown.size,total=Z.words.length;
+  $("#e-kick").textContent="Gefressen";$("#e-h").textContent="Das Krokodil war schneller!";
+  $("#e-lead").textContent=`${G.err} Fehlversuche: Ein Spengergassenkrokodil hat das Männchen geschnappt. ${sol} von ${total} Wörtern waren schon gelöst.`;
+  const min=Math.round((Date.now()-G.t0)/60000);
+  $("#e-stats").innerHTML=[[sol+" / "+total,"Wörter gelöst"],[G.err,"Fehlversuche"],[G.tipN,"Tipp-Buchstaben"],[(min<1?"< 1":min)+" min","Zeit"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  const bad=Z.words.filter(w=>G.errW[w.i]);
+  $("#e-rev").innerHTML=bad.length?`<h3>Hier hat das Krokodil zugeschnappt</h3><ol>${bad.map(w=>`<li>${fmt(w.c)}</li>`).join("")}</ol>`:"";
+  $("#b-rest").hidden=true;$("#b-same").hidden=false;$("#ov-end").hidden=false}
 
 /* ---------- Männchen (wie im Kipppunkt) ---------- */
 function Fig(col){
@@ -740,12 +831,14 @@ function arrive(){G.crossed=true;sfx.win();react(figs.p,GOOD);setTimeout(()=>rea
 
 /* ---------- Spielstand ---------- */
 let G=null,tm=null;
-function newGame(){
+function newGame(same){
+  if(same&&Z){Z.cells.forEach(c=>{c.built=false;c.lift=0})}else{
   const pool=pickPool(),N=cfg.n==="alle"?Math.min(30,pool.length):+cfg.n;
   const b=$("#scene-box"),A=b.clientWidth/Math.max(1,b.clientHeight);
   const aspect=Math.max(1.25,Math.min(2.8,A*.9));
   Z=makePuzzle(pool,Math.min(N,pool.length),aspect);
-  if(!Z){toast("Zu wenige Begriffe","bad");return false}
+  if(!Z){toast("Zu wenige Begriffe","bad");return false}}
+  $("#b-same").hidden=true;$("#b-check").disabled=false;$("#b-tip").disabled=false;
   setCam(Z.W,Z.H);
   if(G&&G.timerTl)G.timerTl.kill();
   G={sel:null,typed:{},tips:new Set(),solved:new Set(),gift:new Set(),shown:new Set(),err:0,errW:{},tipN:0,t0:Date.now(),pos:"L",prev:null,crossed:false,done:false};
@@ -791,27 +884,94 @@ function renderPanel(){if(!G||G.sel==null)return;const w=Z.words[G.sel],done=G.s
     else{const ch=t[n++];if(ch)d.textContent=ch;else if(!cur){d.classList.add("cur");cur=true}}
     bx.insertBefore(d,inp)}
   fitBoxes();
-  $("#b-check").disabled=done;$("#b-tip").disabled=done;
+  $("#b-check").disabled=done||G.over||G.busy;$("#b-tip").disabled=done||G.over||G.busy;
   msg(done?(G.shown.has(w.i)?"Aufgedeckt":G.gift.has(w.i)?"Durch Kreuzungen gelöst":"Gelöst"):"",done?"ok":"")}
 function fitBoxes(){if(!G||G.sel==null)return;const w=Z.words[G.sel],bx=$("#boxes"),W=bx.clientWidth,gap=w.len>16?3:5;
   const max=cfg.mode==="klasse"?Math.min(84,innerHeight*.085):Math.min(54,innerHeight*.07);
   let s=Math.floor((W-gap*(w.len-1))/w.len);s=Math.max(Math.min(s,max),26);
   bx.style.setProperty("--bs",s+"px");bx.style.setProperty("--gap",gap+"px")}
 function msg(t,c){const m=$("#msg");m.textContent=t||"";m.className="msg"+(c?" "+c:"")}
-function onInput(){if(!G||G.sel==null)return;const w=Z.words[G.sel];if(G.solved.has(w.i))return;const fi=freeIdx(w);
-  const v=norm($("#inp").value).slice(0,fi.length);$("#inp").value=v;G.typed[w.i]=v;
+function onInput(){if(!G||G.sel==null||G.over||G.busy)return;const w=Z.words[G.sel];if(G.solved.has(w.i))return;const fi=freeIdx(w);
+  // Bereits eingetragene Buchstaben dürfen mitgetippt werden: passt der Buchstabe, wird er übersprungen
+  const raw=norm($("#inp").value);let j=0,out="",used=0;
+  for(const ch of raw){if(j>=w.len)break;let eat=false;
+    while(j<w.len&&known(w,j)){if(ch===known(w,j)){j++;eat=true;break}j++}
+    used++;if(eat)continue;if(j>=w.len){used--;break}out+=ch;j++}
+  const v=out.slice(0,fi.length);$("#inp").value=raw.slice(0,used);G.typed[w.i]=v;
   G.prev=new Map();fi.forEach((j,n)=>{if(v[n])G.prev.set(w.keys[j],v[n])});
   renderPanel();w.keys.forEach(k=>drawCell(Z.cells.get(k)));msg("");
   if(v.length===fi.length&&fi.length)setTimeout(()=>{if(G&&G.sel===w.i&&(G.typed[w.i]||"").length===freeIdx(w).length)check()},D(.28)*1000)}
-function check(){if(!G||G.sel==null||G.done&&false)return;const w=Z.words[G.sel];if(G.solved.has(w.i))return;
+function check(){if(!G||G.sel==null||G.over||G.busy)return;const w=Z.words[G.sel];if(G.solved.has(w.i))return;
   const fi=freeIdx(w),t=G.typed[w.i]||"";if(t.length<fi.length){msg(`Noch ${fi.length-t.length} Buchstaben`,"");return}
   let s="";let n=0;for(let j=0;j<w.len;j++)s+=known(w,j)||t[n++];
-  if(s===w.a)solve(w,"ok");else wrong(w)}
-function wrong(w){G.err++;G.errW[w.i]=(G.errW[w.i]||0)+1;updHead();snap(w);
-  const bx=[...document.querySelectorAll("#boxes .bx")];bx.forEach(b=>{if(!b.classList.contains("fx"))b.classList.add("no")});
-  if(!RM)gsap.fromTo("#boxes",{x:-8},{x:0,duration:.45,ease:"elastic.out(1,.3)"});
-  msg("Leider falsch. Das Krokodil schnappt zu!","bad");setTimeout(()=>react(figs.p,BAD),D(.35)*1000);
-  setTimeout(()=>{if(!G||G.sel!==w.i)return;G.typed[w.i]="";$("#inp").value="";G.prev=new Map();renderPanel();w.keys.forEach(k=>drawCell(Z.cells.get(k)));msg("Leider falsch. Noch einmal!","bad")},D(.9)*1000)}
+  if(s===w.a)solve(w,"ok");else wrong(w,s)}
+const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,60):ms));
+const walkP=(f,path)=>new Promise(r=>walk(f,path,r));
+function jumpP(f,X,Zw){return new Promise(r=>{stopFx(f);f.walking=true;const X0=f.X,Z0=f.Zw,o={t:0},dir=X>=X0?1:-1;
+  gsap.to(o,{t:1,duration:D(.7),ease:"power1.inOut",onUpdate:()=>{placeFig(f,X0+(X-X0)*o.t,Z0+(Zw-Z0)*o.t,dir);f.P.y=-Math.sin(Math.PI*o.t)*36;f.L.f=-35;f.L.b=25;f.A.f=-150;f.A.b=150},
+    onComplete:()=>{f.walking=false;f.P.y=0;f.L.f=0;f.L.b=0;f.A.f=0;f.A.b=0;r()}})})}
+function posPt(){if(G.pos==="L")return startPt();if(G.pos==="R")return goalPt();const [c,r]=UK(G.pos);return [c+.5,zOf(r)]}
+function splash(X,Zz){const [x,y]=pr(X,-.5,Zz),u=upx(X,Zz);const g=el("g",{},L.fx);sfx.splash();
+  for(let i=0;i<3;i++){const e=el("ellipse",{cx:x,cy:y,rx:u*.1,ry:u*.05,class:"rip","stroke-width":Math.max(1.5,u*.05)},g);gsap.to(e,{attr:{rx:u*(.9+i*.4),ry:u*(.45+i*.2)},opacity:0,duration:D(1.1),delay:D(i*.15),ease:"power2.out"})}
+  for(let i=0;i<9;i++){const d=el("circle",{cx:x,cy:y,r:u*rnd(.04,.08),class:"drop"},g);gsap.timeline().to(d,{attr:{cx:x+u*rnd(-.8,.8),cy:y-u*rnd(.6,1.4)},duration:D(.3),ease:"power2.out"}).to(d,{attr:{cy:y},opacity:0,duration:D(.35),ease:"power2.in"})}
+  setTimeout(()=>g.remove(),1600)}
+function climbBack(f){return new Promise(r=>{const [sx,sz]=posPt(),X0=f.X,Z0=f.Zw,dir=sx>=X0?1:-1;
+  gsap.killTweensOf(f.P);gsap.killTweensOf(f.A);stopFx(f);f.walking=true;
+  placeFig(f,X0,Z0,dir);f.P.r=0;f.P.y=26;f.A.f=-150;f.A.b=150;gsap.to(f.wrap,{opacity:1,duration:D(.12)});
+  const o={t:0};let ph=0;
+  gsap.timeline({onComplete:()=>{f.walking=false;placeFig(f,sx,sz,dir);f.P.y=0;f.P.r=0;f.L.f=0;f.L.b=0;f.A.f=0;f.A.b=0;G.inWater=false;r()}})
+    // kurz paddeln
+    .to(o,{t:.25,duration:D(.3),ease:"none",onUpdate:()=>{ph+=.6;f.A.f=-150+Math.sin(ph)*25;f.A.b=150-Math.sin(ph)*25;f.P.y=26-Math.sin(ph*.5)*2}})
+    // hochziehen und hinaufschwingen
+    .to(o,{t:1,duration:D(.45),ease:"power2.out",onUpdate:()=>{const t=(o.t-.25)/.75;
+      placeFig(f,X0+(sx-X0)*t,Z0+(sz-Z0)*t,dir);f.P.y=26*(1-t)-Math.sin(Math.PI*t)*22;f.P.r=-18*Math.sin(Math.PI*t)*dir;
+      f.A.f=-160+150*t;f.A.b=160-150*t;f.L.f=-40*Math.sin(Math.PI*t);f.L.b=30*Math.sin(Math.PI*t)}})})}
+/* Falsches Wort: die Brücke wird trotzdem gelegt, trägt aber nicht */
+async function wrong(w,word){if(!G)return;G.busy=true;G.err++;G.errW[w.i]=(G.errW[w.i]||0)+1;updHead();stopTimer();
+  const lim=+cfg.lives,fatal=lim&&G.err>=lim,f=figs.p;
+  document.querySelectorAll("#boxes .bx").forEach(b=>{if(!b.classList.contains("fx"))b.classList.add("no")});
+  $("#inp").disabled=true;$("#b-check").disabled=true;$("#b-tip").disabled=true;msg("Die Planken werden gelegt …","");
+  const fk=[];w.keys.forEach((k,j)=>{const cl=Z.cells.get(k);if(!cl.built){cl.fake=word[j];cl.lift=RM?0:3;cl.op=1;fk.push(cl)}});
+  fk.forEach((cl,j)=>{drawCell(cl);if(!RM)gsap.to(cl,{lift:0,duration:.5,delay:j*.06,ease:"bounce.out",onUpdate:()=>drawCell(cl),onStart:()=>sfx.plank(j)})});
+  await wait(fk.length*60+650);
+  // Männchen geht hin (oder springt, wenn kein Weg hinführt)
+  let target=null,via=null,best=1e9;
+  if(G.pos!=="R"){const {dist,prev}=reach(G.pos);if(G.pos!=="L")dist.set(G.pos,0);
+    fk.forEach(cl=>{[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dc,dr])=>{const nk=K(cl.c+dc,cl.r+dr);if(dist.has(nk)&&dist.get(nk)<best){best=dist.get(nk);target=cl;via=nk}});
+      if(cl.c===0&&G.pos==="L"&&best>0){best=0;target=cl;via="L"}});
+    if(target){const path=[];
+      if(via==="L")path.push([-.45,zOf(target.r)]);
+      else{const chain=[];let k=via;while(k&&k!==G.pos&&k!=="L"){chain.unshift(k);k=prev.get(k)}
+        if(G.pos==="L"&&chain.length){path.push([-.45,zOf(UK(chain[0])[1])])}
+        chain.forEach(k=>{const [c,r]=UK(k);path.push([c+.5,zOf(r)])})}
+      path.push([target.c+.5,zOf(target.r)]);msg("Das Männchen betritt die Brücke …","");await walkP(f,path)}}
+  if(!target){target=fk.slice().sort((a,b)=>Math.hypot(a.c+.5-f.X,zOf(a.r)-f.Zw)-Math.hypot(b.c+.5-f.X,zOf(b.r)-f.Zw))[0];msg("Das Männchen springt auf die Brücke …","");await jumpP(f,target.c+.5,zOf(target.r))}
+  // Brett schwankt
+  stopFx(f);msg("Das Brett schwankt …","bad");sfx.creak();
+  fk.forEach(cl=>gsap.to(cl,{lift:.14,duration:D(.13),yoyo:true,repeat:5,ease:"sine.inOut",onUpdate:()=>drawCell(cl)}));
+  gsap.to(f.A,{f:-110,b:110,duration:D(.15)});gsap.fromTo(f.P,{r:-20},{r:24,duration:D(.14),yoyo:true,repeat:5,ease:"sine.inOut"});
+  say(f,"Hoppla!","var(--bad)");
+  await wait(D(.95)*1000);
+  // Brücke zerbricht, Männchen fällt ins Wasser
+  sfx.crack();
+  fk.forEach((cl,j)=>gsap.to(cl,{lift:-1.5,op:0,duration:D(.7),delay:D(j*.05),ease:"power2.in",onUpdate:()=>drawCell(cl)}));
+  gsap.killTweensOf(f.P);
+  await new Promise(r=>gsap.timeline({onComplete:r}).to(f.P,{y:-14,r:-30,duration:D(.18),ease:"power2.out"}).to(f.A,{f:-170,b:170,duration:D(.18)},"<").to(f.P,{y:46,r:-80,duration:D(.4),ease:"power2.in"}).to(f.wrap,{opacity:0,duration:D(.12)},"-=.12"));
+  splash(f.X,f.Zw);G.inWater=true;
+  await wait(D(.75)*1000);
+  fk.forEach(cl=>{cl.fake=null;cl.lift=0;cl.op=1;drawCell(cl)});
+  delete G.typed[w.i];$("#inp").value="";G.prev=new Map();
+  if(fatal){msg("Das Krokodil hat Hunger …","bad");eaten();return}
+  // Das Krokodil schnappt daneben, das Männchen klettert zurück
+  // Ein Krokodil aus dem Sumpf schwimmt heran, das Männchen klettert gerade noch rechtzeitig hinaus
+  gsap.set(f.wrap,{opacity:1});f.P.y=26;f.P.r=0;f.A.f=-150;f.A.b=150;say(f,"Hilfe!","var(--bad)");
+  const flip=f.X>P.W/2?1:-1;let cl=null;const cm=crocMiss(f,()=>{cl=climbBack(f)});
+  const c=await cm;if(!cl)cl=climbBack(f);await cl;if(c)await crocLunge(c,flip);
+  setTimeout(()=>say(f,"Puh!"),D(.1)*1000);setTimeout(()=>react(figs.q,BAD),D(.2)*1000);
+  G.busy=false;$("#inp").disabled=false;renderPanel();Z.cells.forEach(drawCell);drawSel();
+  const left=lim?lim-G.err:0;
+  msg("Ins Wasser gefallen!"+(left?(left===1?" Beim nächsten Fehler frisst das Krokodil.":` Noch ${left-1} Mal geht das gut.`):""),"bad");
+  if(cfg.mode==="klasse")startTimer();if(!coarse)focusInp()}
 function solve(w,how,quiet){if(G.solved.has(w.i))return;G.solved.add(w.i);if(how==="show")G.shown.add(w.i);if(how==="gift")G.gift.add(w.i);delete G.typed[w.i];
   const nb=w.keys.filter(k=>!built(k));
   nb.forEach((k,j)=>{const cl=Z.cells.get(k);cl.built=true;cl.lift=RM?0:4;drawCell(cl);
@@ -827,7 +987,7 @@ function solve(w,how,quiet){if(G.solved.has(w.i))return;G.solved.add(w.i);if(how
 function afterSolve(){if(!G)return;
   if(!unsolved().length){G.done=true;Z.cells.forEach(drawCell);drawSel();if(G.crossed){toast("Die Brücke ist komplett!","ok");setTimeout(showEnd,D(1.6)*1000)}return}
   if(G.pos!=="R"||G.crossed)select(nextWord(),coarse)}
-function tip(auto){if(!G||G.sel==null)return;const w=Z.words[G.sel];if(G.solved.has(w.i))return;const fi=freeIdx(w);if(!fi.length)return;
+function tip(auto){if(!G||G.sel==null||G.over||G.busy)return;const w=Z.words[G.sel];if(G.solved.has(w.i))return;const fi=freeIdx(w);if(!fi.length)return;
   const j=fi[Math.floor(Math.random()*fi.length)];G.tips.add(w.keys[j]);G.tipN++;sfx.tip();
   const t=G.typed[w.i]||"";const n=fi.indexOf(j);G.typed[w.i]=(t.slice(0,n)+t.slice(n+1)).slice(0,fi.length-1);$("#inp").value=G.typed[w.i];
   if(freeIdx(w).length===0){solve(w,"gift");return}
@@ -837,7 +997,7 @@ function tip(auto){if(!G||G.sel==null)return;const w=Z.words[G.sel];if(G.solved.
 function revealAll(){if(!G)return;stopTimer();let d=0;const ws=unsolved().sort((a,b)=>a.x-b.x);
   ws.forEach((w,i)=>setTimeout(()=>{if(G&&!G.solved.has(w.i)){solve(w,"show",true);renderList()}},i*D(.35)*1000));
   setTimeout(()=>{if(!G)return;G.done=true;movePlayer();renderPanel();if(G.pos==="R"&&!figs.p.walking)showEnd()},ws.length*D(.35)*1000+D(.7)*1000)}
-function updHead(){if(!G)return;$("#c-prog-n").textContent=G.solved.size+"/"+Z.words.length;$("#c-err-n").textContent=G.err;$("#c-err").classList.toggle("zero",!G.err)}
+function updHead(){if(!G)return;$("#c-prog-n").textContent=G.solved.size+"/"+Z.words.length;$("#c-err-n").textContent=G.err+(+cfg.lives?"/"+cfg.lives:"");$("#c-err").classList.toggle("zero",!G.err)}
 function renderList(){const mk=d=>Z.words.filter(w=>w.d===d).map(w=>`<li data-i="${w.i}" class="${G.solved.has(w.i)?"done":""}${G.sel===w.i?" on":""}"><button><b>${w.n}</b><span>${fmt(w.c)} <small>(${w.len})</small>${G.solved.has(w.i)?`<span class="ans">${w.a}</span>`:""}</span></button></li>`).join("");
   $("#l-a").innerHTML=mk(0);$("#l-d").innerHTML=mk(1);
   document.querySelectorAll("#list li").forEach(li=>li.onclick=()=>{select(+li.dataset.i);closeList()})}
@@ -863,7 +1023,7 @@ function showEnd(){if(!G)return;const total=Z.words.length,sol=G.solved.size,sho
   $("#e-kick").textContent=full?(shown?"Lösung gezeigt":"Brücke komplett"):"Geschafft";
   $("#e-h").textContent=shown&&!G.crossedBySelf?"Die Lösung liegt als Brücke da.":full?"Die ganze Brücke steht!":"Ihr seid über den Sumpf!";
   $("#e-lead").textContent=full?`Alle ${total} Wörter sind gelöst. Die Spengergassenkrokodile gehen leer aus.`:`Der Weg ans andere Ufer ist frei. ${total-sol} von ${total} Wörtern sind noch offen: Wollt ihr die Brücke fertig bauen?`;
-  const st=[[sol-shown+" / "+total,"Wörter gelöst"],[G.err,"Krokodil-Bisse"],[G.tipN,"Tipp-Buchstaben"],[(min<1?"< 1":min)+" min","Zeit"]];
+  const st=[[sol-shown+" / "+total,"Wörter gelöst"],[G.err,"Fehlversuche"],[G.tipN,"Tipp-Buchstaben"],[(min<1?"< 1":min)+" min","Zeit"]];
   $("#e-stats").innerHTML=st.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
   const bad=Z.words.filter(w=>G.errW[w.i]||G.shown.has(w.i));
   $("#e-rev").innerHTML=bad.length?`<h3>Diese Begriffe noch einmal ansehen</h3><ol>${bad.map(w=>`<li><b>${esc(w.t)}</b>: ${fmt(w.c)}</li>`).join("")}</ol>`:"";
@@ -872,7 +1032,7 @@ function showEnd(){if(!G)return;const total=Z.words.length,sol=G.solved.size,sho
 /* ---------- Bedienung ---------- */
 function segInit(id,key){const s=$(id);const upd=()=>s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(cfg[key]))));
   s.querySelectorAll("button").forEach(b=>b.onclick=()=>{cfg[key]=b.dataset.v;saveCfg();upd();showTime()});upd()}
-segInit("#s-mode","mode");segInit("#s-n","n");segInit("#s-time","time");
+segInit("#s-mode","mode");segInit("#s-lives","lives");segInit("#s-n","n");segInit("#s-time","time");
 function showTime(){$("#set-time").hidden=cfg.mode!=="klasse";document.body.classList.toggle("klasse",cfg.mode==="klasse");layout()}
 function renderSets(){const all=allSets(),groups=[];all.forEach(s=>{let g=groups.find(g=>g.n===s.g);if(!g)groups.push(g={n:s.g,b:s.b,s:[]});g.s.push(s)});
   if(!groups.some(g=>g.n==="Eigene Begriffe"))groups.push({n:"Eigene Begriffe",b:"chem",s:[]});
@@ -889,6 +1049,7 @@ $("#b-menu").onclick=()=>$("#ov-start").hidden?openMenu():G&&closeMenu();
 $("#c-set").onclick=openMenu;
 $("#b-new").onclick=()=>{$("#ov-end").hidden=true;newGame()};
 $("#b-again").onclick=()=>{$("#ov-end").hidden=true;newGame()};
+$("#b-same").onclick=()=>{$("#ov-end").hidden=true;newGame(true)};
 $("#b-tomenu").onclick=()=>{$("#ov-end").hidden=true;openMenu()};
 $("#b-rest").onclick=()=>{$("#ov-end").hidden=true;select(nextWord())};
 $("#b-check").onclick=check;$("#b-tip").onclick=()=>tip(false);$("#b-next").onclick=()=>step(1);$("#b-prev").onclick=()=>step(-1);
