@@ -52,7 +52,8 @@ kbd{font-family:var(--font-display);font-weight:700;display:inline-grid;place-it
 .sp{flex:1}
 .chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:var(--surface-2);font-size:14px;font-weight:600;white-space:nowrap}
 .chip b{font-family:var(--font-display);font-weight:750}
-.chip.wx.warn{background:var(--bad-tint);color:var(--bad)}
+.chip.wx{cursor:pointer}
+.chip.wx.warn{background:var(--p2-tint);color:var(--p2)}
 .chip svg{width:16px;height:16px}
 .ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:550;white-space:nowrap;text-decoration:none;color:inherit}
 .ib:hover{border-color:var(--muted)}
@@ -84,6 +85,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) min
 .ans:disabled{cursor:default}
 .tipbox{font-size:max(13px,calc(var(--qs)*.5));background:var(--task-tint);border-radius:var(--r-sm);padding:.5em .8em;color:var(--fg)}
 .tipbox b{color:var(--task)}
+.tipbox.night{background:var(--p2-tint)}.tipbox.night b{color:var(--p2)}
 .expl{margin-top:auto;font-size:max(13px,calc(var(--qs)*.52));border-radius:var(--r-md);padding:.7em .9em;background:var(--surface-2);display:grid;gap:.25em}
 .expl .h{font-family:var(--font-display);font-weight:800;font-size:1.15em}
 .expl.ok .h{color:var(--ok)}
@@ -119,7 +121,7 @@ a.btn{text-decoration:none;color:var(--brand)}
 .rule .ic svg{width:20px;height:20px}
 .rule b{font-family:var(--font-display);font-size:16px}
 .rule p{font-size:14px;color:var(--muted)}
-.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .set{display:grid;gap:6px}
 .set>span{font-size:13px;font-weight:650;color:var(--muted)}
 .seg{display:flex;border:1px solid var(--line);border-radius:14px;padding:3px;background:var(--surface-2);gap:2px;flex-wrap:wrap}
@@ -183,6 +185,7 @@ a.btn{text-decoration:none;color:var(--brand)}
     <div class="vote" id="q-vote">Kurz beraten, dann zeigen alle mit den Fingern: <span class="hands"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span></div>
     <div class="answers" id="answers"></div>
     <div class="tipbox" id="tipbox" hidden></div>
+    <div class="tipbox night" id="lastq" hidden><b>Die Sonne geht unter.</b> Das ist die letzte Frage.</div>
     <div class="expl" id="expl" hidden></div>
     <div class="foot" id="foot-ask">
       <button class="timer" id="timer" title="Denkzeit anhalten oder fortsetzen (P)"><span class="tr"><i id="t-bar"></i></span><span class="tl" id="t-lbl" aria-live="off"></span></button>
@@ -205,14 +208,15 @@ a.btn{text-decoration:none;color:var(--brand)}
       <div class="rule"><div class="ic">1</div><b>Beraten</b><p>Frage lesen, kurz in der Klasse besprechen.</p></div>
       <div class="rule"><div class="ic">2</div><b>Abstimmen</b><p>Alle zeigen mit den Fingern 1 bis 4. Die Mehrheit gilt.</p></div>
       <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div><b>Steigen</b><p>Richtig: eine Stufe hinauf. Falsch: eine Stufe zurück. Hütten sichern euch.</p></div>
-      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 3.5 3.5 0 0 1 18 17z"/><path d="M11 17l-2 4M15 17l-2 4"/></svg></div><b>Wetter</b><p>Erreicht den Gipfel, bevor das Wetter umschlägt.</p></div>
+      <div class="rule"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><b>Zeit</b><p>Die Sonne wandert über den Himmel. Erreicht den Gipfel vor Sonnenuntergang.</p></div>
     </div>
     <div class="settings">
       <div class="set"><span>Tour</span><div class="seg" id="s-tour"><button data-v="kurz">Kurze Tour<small>Stunde 5 · 6 Stufen</small></button><button data-v="ganz">Ganze Tour<small>Stunde 5 und 7 · 12 Stufen</small></button></div></div>
-      <div class="set"><span>Wetter</span><div class="seg" id="s-wx"><button data-v="knapp">Knapp<small>wenig Fehler</small></button><button data-v="normal">Normal</button><button data-v="aus">Ohne<small>kein Zeitlimit</small></button></div></div>
+      <div class="set"><span>Zeitlimit</span><div class="seg" id="s-lim"><button data-v="sonne">Sonnenpfad<small>Gesamtzeit</small></button><button data-v="wetter">Wetter<small>Anzahl Fragen</small></button><button data-v="aus">Ohne</button></div></div>
+      <div class="set" id="set-min"><span>Gesamtzeit bis Sonnenuntergang</span><div class="seg" id="s-min"><button data-v="10">10 min</button><button data-v="15">15 min</button><button data-v="20">20 min</button><button data-v="30">30 min</button></div></div>
       <div class="set"><span>Denkzeit pro Frage</span><div class="seg" id="s-think"><button data-v="0">Aus</button><button data-v="30">30 s<small>Rechnen 60 s</small></button><button data-v="60">60 s<small>Rechnen 90 s</small></button></div></div>
     </div>
-    <div class="keys"><span><kbd>1</kbd>–<kbd>4</kbd> Antwort der Klasse</span><span><kbd>␣</kbd> weiter</span><span><kbd>J</kbd> 50 : 50</span><span><kbd>H</kbd> Tipp</span><span><kbd>Z</kbd> rückgängig</span><span><kbd>P</kbd> Denkzeit Pause</span><span><kbd>F</kbd> Vollbild</span></div>
+    <div class="keys"><span><kbd>1</kbd>–<kbd>4</kbd> Antwort der Klasse</span><span><kbd>␣</kbd> weiter</span><span><kbd>J</kbd> 50 : 50</span><span><kbd>H</kbd> Tipp</span><span><kbd>Z</kbd> rückgängig</span><span><kbd>P</kbd> Pause</span><span><kbd>F</kbd> Vollbild</span></div>
     <div class="prow"><button class="btn pri" id="b-start">Seilschaft starten <kbd>␣</kbd></button><button class="btn" id="b-resume" hidden>Weiterspielen</button></div>
   </div>
 </div>
@@ -379,7 +383,7 @@ const TOURS={
     {n:"Großglockner",h:3798,f:""}]}
 };
 const PER=3; // Stufen je Etappe
-const cfg=Object.assign({tour:TOUR_DEFAULT,wx:"normal",think:30,sound:true},store.get("molgipfel-cfg",{}));
+const cfg=Object.assign({tour:TOUR_DEFAULT,lim:"sonne",min:15,think:30,sound:true},store.get("molgipfel-cfg",{}));
 cfg.tour=TOUR_DEFAULT; // jede Stunde startet mit ihrer Tour
 const saveCfg=()=>store.set("molgipfel-cfg",cfg);
 
@@ -400,6 +404,8 @@ function buildScene(){
   el("stop",{offset:0,"stop-color":"var(--sky1)",style:"stop-color:var(--sky1)"},lg);el("stop",{offset:1,"stop-color":"var(--sky2)",style:"stop-color:var(--sky2)"},lg);
   el("rect",{x:-1400,y:-1400,width:3800,height:2400,fill:"url(#gsky)"},svg);
   [[330,40,1],[620,-60,.8],[60,-40,.7],[880,10,.9]].forEach(([x,y,k])=>{const c=el("g",{transform:`translate(${x} ${y}) scale(${k})`,opacity:.7},svg);[[0,0,26],[30,-12,32],[64,0,24],[30,8,26]].forEach(([a,b,r])=>el("circle",{cx:a,cy:b,r,style:"fill:var(--sky2)"},c))});
+  weather.path=el("path",{fill:"none",stroke:"#E0A23A","stroke-width":2.5,"stroke-dasharray":"2 10","stroke-linecap":"round",opacity:0},svg);
+  weather.glow=el("circle",{cx:170,cy:150,r:58,fill:"#F5B83D",opacity:0},svg);
   const sun=el("circle",{cx:170,cy:150,r:34,style:"fill:#F5B83D",opacity:.55},svg);weather.sun=sun;
   // Bergkette im Hintergrund
   el("path",{d:"M-1400 760 L-1400 470 L-120 330 L60 420 L230 300 L380 390 L470 330 L520 360 L1000 330 L1120 250 L2400 400 L2400 760Z",style:"fill:var(--mtb2)"},svg);
@@ -421,6 +427,8 @@ function buildScene(){
   layers.steps=el("g",{},svg);layers.huts=el("g",{},svg);layers.rope=el("path",{fill:"none",style:"stroke:var(--p2)","stroke-width":2.6,"stroke-linecap":"round"},svg);
   layers.figs=el("g",{},svg);layers.fx=el("g",{},svg);
   // Wetter
+  weather.dusk=el("rect",{x:-1400,y:-1400,width:3800,height:2400,fill:"#F0813A",opacity:0,"pointer-events":"none"},svg);
+  weather.night=el("rect",{x:-1400,y:-1400,width:3800,height:2400,fill:"#0B1530",opacity:0,"pointer-events":"none"},svg);
   weather.dark=el("rect",{x:-1400,y:-1400,width:3800,height:2400,style:"fill:var(--storm)",opacity:0,"pointer-events":"none"},svg);
   weather.cloud=el("g",{opacity:0},svg);
   [[0,0,70],[80,-30,90],[180,0,75],[100,30,80],[-60,25,55],[250,30,60]].forEach(([x,y,r])=>el("circle",{cx:x,cy:y,r,style:"fill:var(--storm)"},weather.cloud));
@@ -558,12 +566,12 @@ function allReact(list,who){const order=shuffle(figs.map((f,i)=>i)).slice(0,who|
 let G=null,snap=null,timer=null;
 function newGame(){
   const T=TOURS[cfg.tour];const N=T.et.length*PER;
-  G={T,N,step:0,floor:0,asked:0,total:cfg.wx==="knapp"?N+4:cfg.wx==="normal"?N+8:Infinity,right:0,wrong:0,j50:1,jtip:2,
+  G={T,N,step:0,floor:0,asked:0,total:cfg.lim==="wetter"?N+8:Infinity,sun:cfg.lim==="sonne",dur:cfg.min*60,el:0,paused:false,night:false,right:0,wrong:0,j50:1,jtip:2,
      pools:T.et.map(i=>shuffle(POOLS[i].qs.map((q,k)=>k))),wrongs:[],q:null,phase:"ask",done:null};
   buildScene();makeFigs();drawSteps();
   seil.S=stepLen(0);seil.prev=seil.S;seil.walk=false;seil.slide=0;
   figs.forEach(f=>{stopFx(f);Object.assign(f.P,{x:0,y:0,r:0,sx:1});Object.assign(f.L,{f:0,b:0});Object.assign(f.A,{f:0,b:0});f.H.r=0});
-  placeFigs();paintSteps();updateWeather(true);
+  placeFigs();paintSteps();updateWeather(true);drawSun();
   // Einzug: Seilschaft geht vom Parkplatz zum Start
   seil.S=40;seil.prev=40;seil.walk=true;placeFigs();
   gsap.to(seil,{S:stepLen(0),duration:D(1.6),ease:"power1.inOut",onComplete:()=>{seil.walk=false;figs.forEach(f=>{const tl=gsap.timeline();home(tl,f,.2)})}});
@@ -589,7 +597,7 @@ function renderQ(){
     if(q.gone.includes(pos))b.classList.add("gone");
     b.onclick=()=>choose(pos);A.appendChild(b)});
   $("#tipbox").hidden=!q.tip;if(q.tip)$("#tipbox").innerHTML="<b>Tipp vom Bergführer:</b> "+fmt(q.src.tip);
-  $("#expl").hidden=true;$("#q-vote").hidden=false;
+  $("#expl").hidden=true;$("#q-vote").hidden=false;$("#lastq").hidden=!G.night;
   $("#foot-ask").hidden=false;$("#foot-next").hidden=true;
   updJokers();updHead();fit();
 }
@@ -604,7 +612,8 @@ function updHead(){
   $("#c-et").textContent=`Etappe ${etIdx()+1}/${G.T.et.length}`;
   $("#c-alt b").textContent=nf(altAt(G.step))+" m";
   const w=$("#c-wx");
-  if(G.total===Infinity){w.innerHTML="☀ Schönwetter";w.classList.remove("warn")}
+  if(G.sun){lastChip="";sunChip()}
+  else if(G.total===Infinity){w.innerHTML="☀ Schönwetter";w.classList.remove("warn")}
   else{const left=G.total-G.asked;w.innerHTML=(left<=3?"⛈":left<=Math.ceil(G.total*.45)?"☁":"☀")+` noch <b>${left}</b> ${left===1?"Frage":"Fragen"}`;w.classList.toggle("warn",left<=3)}
 }
 function updateWeather(inst){
@@ -612,7 +621,7 @@ function updateWeather(inst){
   const d=inst?0:D(1.2);
   gsap.to(weather.dark,{opacity:k*.45,duration:d});
   gsap.to(weather.cloud,{opacity:Math.min(1,k*1.6),x:1250-k*640,duration:d});
-  gsap.to(weather.sun,{opacity:.55*(1-k),duration:d});
+  if(!G.sun)gsap.to(weather.sun,{opacity:.55*(1-k),duration:d});
   gsap.to(weather.snow,{opacity:k>.5?(k-.5)*2:0,duration:d});
 }
 // Schnee fällt
@@ -621,7 +630,7 @@ gsap.ticker.add(()=>{if(figs.length)placeFigs()});
 
 /* ---------- Denkzeit ---------- */
 function startTimer(){
-  stopTimer();const tb=$("#timer");
+  stopTimer();if(G&&G.paused){G.paused=false;sunChip()}const tb=$("#timer");
   if(!+cfg.think){tb.hidden=true;return}
   tb.hidden=false;tb.classList.remove("over");
   const sec=+cfg.think+(G.q.src.tip?30:0);
@@ -659,8 +668,9 @@ function reveal(pos){
   let hutMsg="",slid=false,held=false,newHut=null;
   if(ok){G.right++;G.step++;if(G.step%PER===0){G.floor=G.step;newHut=G.T.huts[G.step/PER-1]}}
   else{G.wrong++;G.wrongs.push(q.src);if(G.step>G.floor){G.step--;slid=true}else held=G.step>0}
-  const summit=G.step===G.N,storm=!summit&&G.asked>=G.total;
-  G.done=summit?"summit":storm?"storm":null;
+  const summit=G.step===G.N,night=!summit&&G.night,storm=!summit&&!night&&G.asked>=G.total;
+  G.done=summit?"summit":storm?"storm":night?"night":null;
+  if(summit&&G.sun)G.sunWin=G.el;
   // Text
   const ex=$("#expl");ex.className="expl "+(ok?"ok":"bad");
   let h=ok?"Richtig! Eine Stufe hinauf.":slid?"Leider falsch. Eine Stufe zurück.":held?"Leider falsch. Die Hütte sichert euch.":"Leider falsch.";
@@ -669,9 +679,10 @@ function reveal(pos){
   if(q.src.ex)html+=`<div>${fmt(q.src.ex)}</div>`;
   if(newHut&&!summit)html+=`<div class="hut"><b>${newHut.n} erreicht · ${nf(newHut.h)} m.</b> ${fmt(newHut.f)}</div>`;
   if(storm)html+=`<div class="hut"><b>Das Wetter schlägt um.</b> Die Seilschaft muss umkehren.</div>`;
+  if(night)html+=`<div class="hut"><b>Die Sonne ist untergegangen.</b> Die Seilschaft steigt mit Stirnlampen ab.</div>`;
   ex.innerHTML=html;ex.hidden=false;$("#q-vote").hidden=true;
   $("#foot-ask").hidden=true;$("#foot-next").hidden=false;
-  $("#b-next").innerHTML=(summit?"Zum Gipfelfest":storm?"Zur Auswertung":"Nächste Frage")+" <kbd>␣</kbd>";
+  $("#b-next").innerHTML=(summit?"Zum Gipfelfest":storm||night?"Zur Auswertung":"Nächste Frage")+" <kbd>␣</kbd>";
   updHead();updJokers();fit();
   gsap.from(ex,{y:10,opacity:0,duration:D(.35),ease:"power2.out"});
   // Animation
@@ -684,6 +695,7 @@ function reveal(pos){
   updateWeather();
   if(storm)gsap.delayedCall(D(1.8),()=>{sfx.storm();figs.forEach((f,i)=>gsap.to(f.P,{x:1.5,duration:.06,repeat:21,yoyo:true,delay:i*.05}))});
   if(summit)store.set("molgipfel-best-"+cfg.tour,Math.min(store.get("molgipfel-best-"+cfg.tour,999),G.asked));
+  if(summit&&G.sun)store.set("molgipfel-zeit-"+cfg.tour,Math.min(store.get("molgipfel-zeit-"+cfg.tour,1e9),Math.round(G.el)));
 }
 function climb(to,cb){seil.walk=true;figs.forEach(f=>gsap.killTweensOf([f.P,f.L,f.A]));
   gsap.to(seil,{S:stepLen(to),duration:D(1.1),ease:"power1.inOut",onComplete:()=>{seil.walk=false;figs.forEach(f=>{const tl=gsap.timeline();home(tl,f,.15)});cb&&cb()}})}
@@ -720,6 +732,7 @@ function undo(){
 }
 function next(){
   if(G.phase!=="reveal")return;
+  if(!G.done&&G.night)G.done="night";
   if(G.done){showEnd();return}
   snap=null;nextQuestion();
 }
@@ -728,19 +741,64 @@ function next(){
 function showEnd(){
   stopTimer();G.phase="end";
   const sum=G.done==="summit";
-  $("#e-kick").textContent=sum?"Gipfel erreicht":"Wetterumschwung";
-  $("#e-h").textContent=sum?"Ihr steht auf dem Großglockner!":"Umkehren! Das Wetter schlägt um.";
+  const nt=G.done==="night";
+  $("#e-kick").textContent=sum?"Gipfel erreicht":nt?"Sonnenuntergang":"Wetterumschwung";
+  $("#e-h").textContent=sum?"Ihr steht auf dem Großglockner!":nt?"Die Sonne ist untergegangen.":"Umkehren! Das Wetter schlägt um.";
   const hut=G.floor>0?G.T.huts[G.floor/PER-1]:G.T.start;
   $("#e-lead").textContent=sum?`Die ganze Seilschaft hat es auf 3 798 m geschafft. Gemeinsam habt ihr ${G.right} Fragen richtig beantwortet.`
+    :nt?`Ihr seid bis auf ${nf(altAt(G.step))} m gekommen. Im Dunkeln steigt die Seilschaft sicher ab, Stützpunkt: ${hut.n}. Beim nächsten Mal etwas zügiger entscheiden.`
     :`Ihr seid bis auf ${nf(altAt(G.step))} m gekommen. Die Seilschaft steigt sicher ab, Stützpunkt: ${hut.n}. Mit ein paar Fehlern weniger klappt es beim nächsten Mal.`;
   const best=store.get("molgipfel-best-"+cfg.tour,0);
-  const st=[[G.right,"richtig"],[G.wrong,"falsch"],[G.asked,"Fragen gebraucht"],[best&&best<999?best:"–","Rekord: Fragen bis zum Gipfel"]];
+  const bz=store.get("molgipfel-zeit-"+cfg.tour,0);
+  const st=G.sun?[[G.right,"richtig"],[G.wrong,"falsch"],[mmss(G.el),sum?"Zeit bis zum Gipfel":"Zeit unterwegs"],[bz&&bz<1e9?mmss(bz):"–","Rekord: Zeit bis zum Gipfel"]]
+    :[[G.right,"richtig"],[G.wrong,"falsch"],[G.asked,"Fragen gebraucht"],[best&&best<999?best:"–","Rekord: Fragen bis zum Gipfel"]];
   $("#e-stats").innerHTML=st.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
   const seen=new Set(),w=G.wrongs.filter(q=>!seen.has(q)&&seen.add(q));
   $("#e-rev").innerHTML=w.length?`<h3>Das schauen wir uns noch einmal an</h3><ol>${w.map(q=>`<li>${fmt(q.q)} <span>${fmt(q.a[0])}</span></li>`).join("")}</ol>`
-    :`<div class="fact"><b>Keine einzige falsche Antwort.</b> Das ist eine perfekte Tour.</div>`;
+    :`<div class="fact"><b>Keine einzige falsche Antwort.</b> ${sum?"Das ist eine perfekte Tour.":"Nur die Zeit hat nicht gereicht."}</div>`;
   $("#ov-end").hidden=false;gsap.from("#ov-end .panel",{y:20,opacity:0,duration:D(.4),ease:"power2.out"});
 }
+
+/* ---------- Sonnenpfad ---------- */
+let VB={x:20,y:-200,w:960,h:960};
+const HOR=440;
+function sunAt(t){const x=VB.x+70+(VB.w-140)*t,top=Math.max(VB.y+70,-150),hz=HOR-235*t;return {x,y:hz-(hz-top)*Math.sin(Math.PI*t)}}
+function drawSun(){
+  if(!weather.sun)return;
+  const on=G&&G.sun;
+  if(!on){weather.path.setAttribute("opacity",0);weather.glow.setAttribute("opacity",0);weather.sun.setAttribute("cx",170);weather.sun.setAttribute("cy",150);weather.sun.setAttribute("r",34);weather.sun.style.fill="#F5B83D";
+    weather.dusk.setAttribute("opacity",0);weather.night.setAttribute("opacity",0);return}
+  let d="";for(let i=0;i<=40;i++){const p=sunAt(i/40);d+=(i?" L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)}
+  weather.path.setAttribute("d",d);weather.path.setAttribute("opacity",.55);
+  const t=Math.min(1,G.el/G.dur),p=sunAt(t);
+  const col=gsap.utils.interpolate("#F5B83D","#E5512A",Math.max(0,(t-.6)/.4));
+  weather.sun.setAttribute("cx",p.x);weather.sun.setAttribute("cy",p.y);weather.sun.setAttribute("r",30);weather.sun.style.fill=col;
+  weather.sun.style.opacity=t>=1?0:.95;
+  weather.glow.setAttribute("cx",p.x);weather.glow.setAttribute("cy",p.y);weather.glow.setAttribute("fill",col);weather.glow.setAttribute("opacity",t>=1?0:.18+.12*Math.max(0,(t-.6)/.4));
+  weather.dusk.setAttribute("opacity",Math.max(0,Math.min(1,(t-.6)/.35))*.28*(t>=1?.5:1));
+  weather.night.setAttribute("opacity",Math.max(0,(t-.94)/.06)*.45);
+}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+let lastChip="";
+function sunChip(){if(!G||!G.sun)return;const w=$("#c-wx");const left=G.dur-G.el;
+  let html=G.night?"🌙 Sonnenuntergang":G.paused?`⏸ Pause · ${mmss(left)}`:`☀ noch <b>${mmss(left)}</b>`;
+  if(html!==lastChip){w.innerHTML=html;lastChip=html;w.classList.toggle("warn",G.night||left<=120)}}
+gsap.ticker.add((time,dt)=>{
+  if(!G||!G.sun||G.phase==="end"||G.phase==="preview")return;
+  const run=!G.paused&&$("#ov-start").hidden&&!G.night;
+  if(run){G.el+=Math.min(dt,250)/1000;if(G.el>=G.dur){G.el=G.dur;sunset()}}
+  drawSun();sunChip();
+});
+function sunset(){
+  G.night=true;sfx.storm();
+  if(G.phase==="ask"||G.phase==="lock"){const n=$("#lastq");n.hidden=false;gsap.from(n,{y:8,opacity:0,duration:D(.3)});fit()}
+  else if(G.phase==="reveal"&&!G.done){G.done="night";
+    const ex=$("#expl");const d=document.createElement("div");d.className="hut";d.innerHTML="<b>Die Sonne ist untergegangen.</b> Die Seilschaft steigt mit Stirnlampen ab.";ex.appendChild(d);
+    $("#b-next").innerHTML="Zur Auswertung <kbd>␣</kbd>";fit()}
+}
+function togglePause(){if(!G||G.phase==="end"||G.phase==="preview")return;
+  if(G.sun){G.paused=!G.paused;if(timer&&G.phase==="ask")timer.paused(G.paused);sunChip()}
+  else toggleTimer()}
 
 /* ---------- Text einpassen ---------- */
 function fit(){
@@ -753,22 +811,23 @@ function fit(){
 }
 function frame(){const b=$("#scene-box");const A=b.clientWidth/Math.max(1,b.clientHeight);const cw=960,ch=770;let x,y,w,h;
   if(A<cw/ch){w=cw;h=cw/A;x=20;y=760-h}else{h=ch;w=ch*A;y=-10;x=500-w/2}
-  svg.setAttribute("viewBox",`${x} ${y} ${w} ${h}`)}
+  svg.setAttribute("viewBox",`${x} ${y} ${w} ${h}`);VB={x,y,w,h};drawSun()}
 addEventListener("resize",()=>{frame();if(G)fit()});frame();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(G)fit()});
 
 /* ---------- Bedienung ---------- */
 function segInit(id,key){const s=$(id);const upd=()=>s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(cfg[key]))));
-  s.querySelectorAll("button").forEach(b=>b.onclick=()=>{cfg[key]=key==="think"?+b.dataset.v:b.dataset.v;saveCfg();upd()});upd()}
-segInit("#s-tour","tour");segInit("#s-wx","wx");segInit("#s-think","think");
+  s.querySelectorAll("button").forEach(b=>b.onclick=()=>{cfg[key]=key==="think"||key==="min"?+b.dataset.v:b.dataset.v;saveCfg();upd()});upd()}
+segInit("#s-tour","tour");segInit("#s-lim","lim");segInit("#s-min","min");segInit("#s-think","think");
+function showMin(){$("#set-min").hidden=cfg.lim!=="sonne"}showMin();$("#s-lim").addEventListener("click",showMin);
 function start(){$("#ov-start").hidden=true;$("#ov-end").hidden=true;newGame()}
 $("#b-start").onclick=start;
 $("#b-again").onclick=()=>{$("#ov-end").hidden=true;$("#ov-start").hidden=false;$("#b-resume").hidden=true;$("#b-start").innerHTML="Seilschaft starten <kbd>␣</kbd>"};
-$("#b-resume").onclick=()=>{$("#ov-start").hidden=true;if(timer&&G.phase==="ask")timer.paused(false)};
+$("#b-resume").onclick=()=>{$("#ov-start").hidden=true;if(timer&&G.phase==="ask"&&!G.paused)timer.paused(false)};
 function menu(){if(!G||G.phase==="end")return;const o=$("#ov-start");if(!o.hidden){o.hidden=true;if(timer&&G.phase==="ask")timer.paused(false);return}
   o.hidden=false;$("#b-resume").hidden=false;$("#b-start").innerHTML="Neu starten";if(timer)timer.paused(true)}
 $("#b-menu").onclick=menu;
-$("#b-next").onclick=next;$("#b-undo").onclick=undo;$("#j-50").onclick=joker50;$("#j-tip").onclick=jokerTip;$("#timer").onclick=toggleTimer;
+$("#b-next").onclick=next;$("#b-undo").onclick=undo;$("#j-50").onclick=joker50;$("#j-tip").onclick=jokerTip;$("#timer").onclick=togglePause;$("#c-wx").onclick=togglePause;
 function sndIcon(){$("#snd-w").style.opacity=cfg.sound?1:.15}
 $("#b-snd").onclick=()=>{cfg.sound=!cfg.sound;saveCfg();sndIcon()};sndIcon();
 $("#b-theme").onclick=()=>{const r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("chem-theme",n)}catch(e){}};
@@ -783,12 +842,12 @@ addEventListener("keydown",e=>{
   if(!$("#ov-start").hidden){if(k===" "||k==="enter"){e.preventDefault();($("#b-resume").hidden?start:()=>$("#b-resume").click())()}return}
   if(!$("#ov-end").hidden||!G)return;
   if(G.phase==="ask"){const m={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[k];if(m!==undefined){choose(m);return}
-    if(k==="j")joker50();if(k==="h")jokerTip();if(k==="p"){e.preventDefault();toggleTimer()}}
-  else if(G.phase==="reveal"){if(k===" "||k==="enter"||k==="arrowright"){e.preventDefault();next()}if(k==="z"||k==="backspace"){e.preventDefault();undo()}}
+    if(k==="j")joker50();if(k==="h")jokerTip();if(k==="p"){e.preventDefault();togglePause()}}
+  else if(G.phase==="reveal"){if(k==="p"){e.preventDefault();togglePause();return}if(k===" "||k==="enter"||k==="arrowright"){e.preventDefault();next()}if(k==="z"||k==="backspace"){e.preventDefault();undo()}}
 });
 /* Vorschau hinter dem Startfenster */
-(function preview(){const T=TOURS[cfg.tour];G={T,N:T.et.length*PER,step:0,floor:0,asked:0,total:Infinity,q:{src:POOLS[0].qs[0],order:[0,1,2,3],correct:0,gone:[],tip:false,e:0},phase:"preview",j50:1,jtip:2,wrongs:[]};
-  buildScene();makeFigs();drawSteps();seil.S=stepLen(0);seil.prev=seil.S;placeFigs();paintSteps();renderQ();G.phase="preview";updJokers();$("#timer").hidden=true;
+(function preview(){const T=TOURS[cfg.tour];G={sun:cfg.lim==="sonne",dur:900,el:0,T,N:T.et.length*PER,step:0,floor:0,asked:0,total:Infinity,q:{src:POOLS[0].qs[0],order:[0,1,2,3],correct:0,gone:[],tip:false,e:0},phase:"preview",j50:1,jtip:2,wrongs:[]};
+  buildScene();makeFigs();drawSteps();seil.S=stepLen(0);seil.prev=seil.S;placeFigs();paintSteps();drawSun();renderQ();G.phase="preview";updJokers();$("#timer").hidden=true;
   G=null;})();
 </script>
 </body>
