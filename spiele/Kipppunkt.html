@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><script>try{var ok=0;for(var i=0;i<localStorage.length;i++)if(/^lk-/.test(localStorage.key(i)))ok=1;if(!ok)location.replace("../index.html");}catch(e){}</script>
+<head><script>try{var ok=0;for(var i=0;i<localStorage.length;i++){var k_=localStorage.key(i);if(/^lk-/.test(k_)&&k_!=="lk-class")ok=1;}if(!ok)location.replace("../index.html");}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kipppunkt</title>
@@ -269,7 +269,7 @@ kbd,.kc{font-family:var(--font-display);font-weight:700;display:inline-grid;plac
   #scr-game .pl>*:not(.who):not(.score){grid-column:1/-1}
   #scr-game .state{font-size:12px;padding:3px 9px}
   #scr-game .pads{gap:6px}
-  #scr-game .pads .pad{height:44px;font-size:18px;border-radius:10px}
+  #scr-game .pads .pad{height:42px;font-size:18px;border-radius:10px}
   #scr-game .joker{padding:6px 8px;font-size:12.5px;gap:6px}
   #scr-game .joker small{display:none}
   #scr-game .joker .w{width:18px;height:18px}
@@ -309,7 +309,7 @@ kbd,.kc{font-family:var(--font-display);font-weight:700;display:inline-grid;plac
 }
 
 /* Handy quer: Spieler links und rechts, Mitte Waage und Frage, kein Scrollen */
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px),(orientation:landscape) and (min-width:641px) and (max-width:900px){
   .top .in{min-height:40px;gap:8px}
   .top .ib{height:30px}.top .ib.only{width:30px}
   .mark{font-size:16px}.mark small{display:none}.mark svg{width:22px;height:22px}
@@ -357,6 +357,50 @@ kbd,.kc{font-family:var(--font-display);font-weight:700;display:inline-grid;plac
   #scr-game .gbar{display:none}
   .qquit{display:inline-grid!important}
 }
+/* Tablet hochkant und kleine Fenster: Spielfeld füllt den Bildschirm ohne Scrollen */
+@media (min-width:641px) and (max-width:900px) and (min-height:521px) and (orientation:portrait){
+  #scr-game{height:calc(100dvh - 57px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-block:10px 12px;overflow:hidden}
+  #scr-game .game{height:100%;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+  #scr-game .stage{display:flex;flex-direction:column;gap:10px;min-height:0}
+  #scr-game .balwrap{flex:1 1 0;min-height:64px;display:grid;place-items:center}
+  #scr-game .balwrap svg{height:100%;max-height:340px;width:auto;max-width:100%}
+  #scr-game .qcard{flex:0 1 auto;min-height:0;max-height:none;overflow:auto}
+  #scr-game .gbar{display:none}
+  #scr-game .pl{padding:12px 14px;gap:10px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  #scr-game .pl .who{grid-column:1;grid-row:1}
+  #scr-game .pl .score{grid-column:2;grid-row:1}
+  #scr-game .pl .score .n{font-size:34px}
+  #scr-game .pl .score .l{display:none}
+  #scr-game .pl>*:not(.who):not(.score){grid-column:1/-1}
+  #scr-game .pads .pad{height:56px}
+  #scr-game[data-phase="reveal"] .opt.dim{display:none}
+  #scr-game[data-phase="reveal"] .pads,#scr-game[data-phase="reveal"] .joker,#scr-game[data-phase="final"] .pads,#scr-game[data-phase="final"] .joker{display:none}
+  .qquit{display:inline-grid!important}
+}
+/* sehr niedrige Handys quer (z. B. iPhone SE) */
+@media (orientation:landscape) and (max-height:380px){
+  #scr-game .balwrap svg{height:clamp(40px,14dvh,64px)}
+  #scr-game .qcard{padding:7px 10px;gap:5px}
+  #scr-game .qmeta .tag{display:none}
+  #scr-game .opts{gap:5px}
+  #scr-game .opt{padding:4px 6px}
+}
+/* Bühne immer auf die Rasterzeile begrenzen, damit die Fragekarte nie über die Spielerfelder ragt */
+@media (max-width:900px),(orientation:landscape) and (max-height:520px){#scr-game .stage{align-self:stretch;height:100%;min-height:0}}
+@media (min-width:641px) and (max-width:900px) and (min-height:521px) and (orientation:portrait){#scr-game .balwrap{position:relative;display:block}#scr-game .balwrap svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}}
+/* Handy: Antworttexte trennen statt mitten im Wort brechen, Startseite kompakt */
+.opt .ot{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:640px),(orientation:landscape) and (max-height:520px){
+  #scr-start .hero .bal,#scr-start .how{display:none}
+  #scr-start .hero{gap:10px}
+  #scr-start .hero h1{font-size:clamp(32px,8.5vw,46px)}
+  #scr-start .hero .lead{font-size:16px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #scr-start .start{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
+  #scr-start .hero{position:sticky;top:12px}
+}
+@media (pointer:coarse){.name .keys{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -384,7 +428,7 @@ kbd,.kc{font-family:var(--font-display);font-weight:700;display:inline-grid;plac
       <p class="lead">Ihr seht dieselbe Frage und antwortet gleichzeitig über eure Tastaturhälfte. Jede richtige Antwort ist ein Gewicht auf eurer Waagschale.</p>
       <svg class="bal" id="bal-start" viewBox="0 -50 600 350" role="img" aria-label="Balkenwaage mit zwei Figuren"></svg>
       <div class="how">
-        <div><b>Verdeckt antworten</b>Links A S D F, rechts J K L Ö. Aufgedeckt wird erst, wenn beide gewählt haben.</div>
+        <div><b>Verdeckt antworten</b>Links W E / S D, rechts P Ü / Ö Ä – die Tasten liegen wie die Antworten am Bildschirm. Aufgedeckt wird erst, wenn beide gewählt haben.</div>
         <div><b>Gewichte sammeln</b>Richtig gibt ein Gewicht. Die schnellste richtige Antwort bekommt eines dazu.</div>
         <div><b>Kipppunkt</b>Wer 6 Gewichte Vorsprung hat, kippt die Waage und gewinnt sofort.</div>
       </div>
@@ -401,8 +445,8 @@ kbd,.kc{font-family:var(--font-display);font-weight:700;display:inline-grid;plac
       <div class="fld">
         <span class="lab">Wer spielt?</span>
         <div class="names">
-          <div class="name pA"><div class="row"><span class="dot"></span>Links an der Tastatur</div><input id="nA" maxlength="18" aria-label="Name links" value="Links"><div class="keys"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><span class="hint" id="jhA">· Joker <kbd>Q</kbd></span></div></div>
-          <div class="name pB"><div class="row"><span class="dot"></span>Rechts an der Tastatur</div><input id="nB" maxlength="18" aria-label="Name rechts" value="Rechts"><div class="keys"><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>Ö</kbd><span class="hint" id="jhB">· Joker <kbd>P</kbd></span></div></div>
+          <div class="name pA"><div class="row"><span class="dot"></span>Links an der Tastatur</div><input id="nA" maxlength="18" aria-label="Name links" value="Links"><div class="keys"><kbd>W</kbd><kbd>E</kbd><kbd>S</kbd><kbd>D</kbd><span class="hint" id="jhA">· Joker <kbd>Q</kbd></span></div></div>
+          <div class="name pB"><div class="row"><span class="dot"></span>Rechts an der Tastatur</div><input id="nB" maxlength="18" aria-label="Name rechts" value="Rechts"><div class="keys"><kbd>P</kbd><kbd>Ü</kbd><kbd>Ö</kbd><kbd>Ä</kbd><span class="hint" id="jhB">· Joker <kbd>+</kbd></span></div></div>
         </div>
       </div>
       <div class="fld">
@@ -494,7 +538,7 @@ kbd,.kc{font-family:var(--font-display);font-weight:700;display:inline-grid;plac
 <script>
 (()=>{
 "use strict";
-const DEMO=`# Stunde 1: Index und Koeffizient
+const DEMO=`# Stöchiometrie (NW 2.) · Stunde 1: Index und Koeffizient
 Wie viele Wasserstoffatome stecken in 3 H_2O? | 6 | 3 | 2 | 5
 > 3 Moleküle mit je 2 H-Atomen: 3 · 2 = 6 H-Atome.
 Was gibt der Index 2 in H_2O an? | Anzahl der H-Atome im Molekül | Anzahl der Wassermoleküle | Ladung des Wasserstoffs | Masse des Wasserstoffs
@@ -526,15 +570,15 @@ Kristallwasser = Wasser, das in einen Salzkristall eingebaut ist
 Elektronenpaarbindung = Bindung zwischen Nichtmetall-Atomen, bildet Moleküle
 Ionenbindung = Bindung zwischen Metall und Nichtmetall
 
-# Stunde 2: Von der Wort- zur Formelgleichung
+# Stöchiometrie (NW 2.) · Stunde 2: Von der Wort- zur Formelgleichung
 Wie nennt man die Ausgangsstoffe einer Reaktion? | Edukte | Produkte | Katalysatoren | Indizes
 > Edukte stehen links vom Reaktionspfeil, Produkte rechts.
 Was bedeutet der Reaktionspfeil „→“? | reagiert zu | ist gleich | ist größer als | wird gemischt mit
 > Deshalb schreibt man in Reaktionsgleichungen nie ein Gleichheitszeichen.
 Wer formulierte 1789 das Gesetz von der Erhaltung der Masse? | Lavoisier | Avogadro | Loschmidt | Haber
 > Antoine Lavoisier zeigte durch genaues Wiegen: Bei Reaktionen geht keine Masse verloren.
-Warum wird glühende Holzkohle in einer offenen Schale leichter? | Das entstehende CO_2 entweicht als Gas | Atome werden vernichtet | Masse wird zu Wärme | Kohlenstoff verschwindet einfach
-> Im offenen System entweicht das Gas. Im geschlossenen System bleibt die Masse gleich.
+Was stellte man sich unter Phlogiston vor? | einen Feuerstoff, der beim Verbrennen entweicht | den Sauerstoff der Luft | ein rotes Quecksilberoxid | ein besonders schweres Metall
+> Die Phlogistontheorie ist heute widerlegt. Lavoisier zeigte im geschlossenen Gefäß: Die Gesamtmasse bleibt gleich.
 Wie schreibt man Wasserstoff in einer Formelgleichung? | H_2 | H | 2H | H_2O
 > Wasserstoff kommt als zweiatomiges Elementmolekül vor.
 Welche Formel hat Aluminiumoxid (Al^3+, O^2-)? | Al_2O_3 | AlO | Al_3O_2 | AlO_3
@@ -558,7 +602,7 @@ Kation = positiv geladenes Ion
 Anion = negativ geladenes Ion
 Ladungsausgleich = die Summe aller Ladungen in einem Salz ist null
 
-# Stunde 3: Ausgleichen mit der Knobelmethode
+# Stöchiometrie (NW 2.) · Stunde 3: Ausgleichen mit der Knobelmethode
 Was darfst du beim Ausgleichen verändern? | nur die Koeffizienten | nur die Indizes | Koeffizienten und Indizes | die Elementsymbole
 > Indizes legen den Stoff fest und bleiben gleich.
 Welche Gleichung beschreibt die Bildung von Wasser richtig? | 2 H_2 + O_2 → 2 H_2O | H_2 + O_2 → H_2O | H_2 + O → H_2O | H_2 + O_2 → H_2O_2
@@ -586,7 +630,7 @@ Kürzen = alle Koeffizienten durch einen gemeinsamen Teiler dividieren
 Koeffizient = Zahl vor einer Formel, darf beim Ausgleichen verändert werden
 Index = tiefgestellte Zahl, bleibt beim Ausgleichen gleich
 
-# Stunde 4: Ausgleichen mit Strategie
+# Stöchiometrie (NW 2.) · Stunde 4: Ausgleichen mit Strategie
 Welche Formel hat das Sulfat-Ion? | SO_4^2- | SO_3^2- | S^2- | SO_4^-
 > SO_3^2- ist Sulfit, S^2- ist Sulfid.
 Welche Formel hat das Nitrat-Ion? | NO_3^- | NO_2^- | NH_4^+ | N^3-
@@ -597,8 +641,8 @@ In welcher Reihenfolge gleicht man die Verbrennung eines Kohlenwasserstoffs aus?
 > Sauerstoff steht als O_2 allein und kommt deshalb zuletzt.
 Was entsteht bei der vollständigen Verbrennung eines Kohlenwasserstoffs? | Kohlenstoffdioxid und Wasser | Kohlenstoff und Wasserstoff | Methan und Sauerstoff | nur Wasser
 > Der Kohlenstoff wird zu CO_2, der Wasserstoff zu H_2O.
-Ergänze: 2 C_2H_6 + __ O_2 → 4 CO_2 + 6 H_2O | 7 | 3,5 | 6 | 14
-> Rechts 8 + 6 = 14 O-Atome, also 7 O_2. Mit nur einem C_2H_6 käme 3,5 heraus, darum verdoppelt man.
+Ergänze: C_6H_12O_6 + __ O_2 → 6 CO_2 + 6 H_2O | 6 | 3 | 12 | 9
+> Rechts stehen 12 + 6 = 18 O-Atome. Die Glucose bringt 6 mit, also fehlen 12 O-Atome, das sind 6 O_2.
 Haber-Bosch-Verfahren: N_2 + __ H_2 → 2 NH_3 | 3 | 2 | 6 | 1
 > Rechts 2 · 3 = 6 H-Atome, also 3 H_2.
 Was macht ein Katalysator? | Er beschleunigt die Reaktion und wird nicht verbraucht | Er wird bei der Reaktion verbraucht | Er verändert die Produkte | Er erhöht die Masse der Produkte
@@ -618,7 +662,7 @@ Carbonat = Ion mit der Formel CO_3^2-
 Phosphat = Ion mit der Formel PO_4^3-
 Hydroxid = Ion mit der Formel OH^-
 
-# Stunde 5: Das Mol
+# Stöchiometrie (NW 2.) · Stunde 5: Das Mol
 Wie viele Teilchen sind 1 mol? | 6,022 · 10^23 | 6,022 · 10^-23 | 1000 | 12
 > Diese Zahl heißt Avogadro-Konstante.
 Welche Einheit hat die Stoffmenge n? | mol | g | g/mol | L
@@ -646,14 +690,14 @@ Avogadro-Konstante = N_A = 6,022 · 10^23 mol^-1
 Dutzend = Paket aus 12 Stück
 Loschmidt = schätzte 1865 in Wien erstmals die Teilchenzahl ab
 
-# Stunde 6: Atome zählen für das Kilogramm
+# Stöchiometrie (NW 2.) · Stunde 6: Atome zählen für das Kilogramm
 Welche ist eine SI-Basiseinheit? | Mol | Liter | Gramm pro Mol | Grad Celsius
 > Die sieben Basiseinheiten: s, m, kg, A, K, mol, cd.
-Woraus bestand das Ur-Kilogramm? | Platin-Iridium | Gold | Silicium | Stahl
+Woraus bestand das Urkilogramm? | Platin-Iridium | Gold | Silicium | Stahl
 > Ein Zylinder aus einer Platin-Iridium-Legierung.
-Wo wurde das Ur-Kilogramm aufbewahrt? | in Sèvres bei Paris | in Braunschweig | in Wien | in London
+Wo wurde das Urkilogramm aufbewahrt? | in Sèvres bei Paris | in Braunschweig | in Wien | in London
 > Im Internationalen Büro für Maß und Gewicht.
-Warum wurde das Ur-Kilogramm 2019 abgelöst? | Seine Masse wich um etwa 50 µg von den Kopien ab | Es wurde gestohlen | Es war zu schwer zum Transport | Es war radioaktiv
+Warum wurde das Urkilogramm 2019 abgelöst? | Seine Masse wich um etwa 50 µg von den Kopien ab | Es wurde gestohlen | Es war zu schwer zum Transport | Es war radioaktiv
 > Ein Gegenstand kann sich verändern. Eine Naturkonstante nicht.
 Aus welchem Material war die Kugel, deren Atome gezählt wurden? | Silicium-28 | Platin | Kohlenstoff-12 | Eisen
 > Angereichert auf 99,99 % und als perfekter Einkristall gezüchtet.
@@ -676,7 +720,7 @@ Einkristall = Kristall mit einem durchgehenden, fehlerfreien Atomgitter
 Elementarzelle = kleinste sich wiederholende Einheit eines Kristallgitters
 atomare Masseneinheit = u, ein Zwölftel der Masse eines C-12-Atoms
 
-# Stunde 7: Molare Masse
+# Stöchiometrie (NW 2.) · Stunde 7: Molare Masse
 Was ist die molare Masse M? | die Masse von 1 mol eines Stoffes | die Masse eines Atoms in Gramm | die Anzahl der Teilchen | das Volumen von 1 mol
 > Man liest sie für Elemente im Periodensystem ab.
 Welche Einheit hat die molare Masse? | g/mol | mol/g | g | mol
@@ -706,7 +750,7 @@ Antwortsatz = vollständiger Satz mit Ergebnis und Einheit
 Stoffmenge = Größe n mit der Einheit mol
 Masse = Größe m mit der Einheit g
 
-# Stunde 8: Stöchiometrie
+# Stöchiometrie (NW 2.) · Stunde 8: Stöchiometrie
 Womit beginnt jede stöchiometrische Rechnung? | mit der ausgeglichenen Reaktionsgleichung | mit dem Antwortsatz | mit dem Gasvolumen | mit der Massenbilanz
 > Nur aus ihr kann man das Stoffmengenverhältnis ablesen.
 Welcher Rechenweg führt von der Masse von Stoff A zur Masse von Stoff B? | m → n → n → m | m → m → n | n → m → m | m → V → m
@@ -735,6 +779,452 @@ Stoffmengenverhältnis = Verhältnis der Stoffmengen, abgelesen an den Koeffizie
 Massenverhältnis = Verhältnis der Massen, berechnet über die molaren Massen
 Normbedingungen = 0 °C und 1013 hPa
 Plausibilität = Prüfung, ob die Größenordnung eines Ergebnisses stimmt
+
+# Alkohole (NW 3.) · Stunde 1: Alkohole
+Welche funktionelle Gruppe haben alle Alkohole? | die Hydroxygruppe –OH | die Carboxygruppe –COOH | die Aminogruppe –NH_2 | die Doppelbindung C=C
+> Die Hydroxygruppe bestimmt die Eigenschaften der Alkohole.
+Auf welche Endung enden die Namen der Alkohole? | -ol | -an | -en | -al
+> Beispiele: Methanol, Ethanol, Propan-2-ol.
+Warum ist Ethanol bei Raumtemperatur flüssig, Ethan aber ein Gas? | Zwischen den OH-Gruppen bilden sich Wasserstoffbrücken | Ethanol-Moleküle sind viel größer | Ethan enthält mehr Wasserstoff | Ethanol hat eine Doppelbindung
+> Die Wasserstoffbrücken müssen beim Sieden überwunden werden. Darum siedet Ethanol erst bei 78 °C, Ethan schon bei −89 °C.
+Wie nennt man den Austausch eines H-Atoms gegen eine OH-Gruppe? | Substitution | Addition | Hydrierung | Kondensation
+> Das Produkt ist ein Derivat (Abkömmling) des Kohlenwasserstoffs.
+Wie heißt der Alkohol CH_3–CH(OH)–CH_2–CH_3? | Butan-2-ol | Butan-3-ol | Butan-1-ol | Pentan-2-ol
+> Man nummeriert von dem Ende, das der OH-Gruppe am nächsten ist.
+Ein C-Atom mit OH-Gruppe hat zwei C-Nachbarn. Welcher Alkohol liegt vor? | ein sekundärer Alkohol | ein primärer Alkohol | ein tertiärer Alkohol | ein mehrwertiger Alkohol
+> Ein C-Nachbar: primär. Zwei: sekundär. Drei: tertiär.
+Warum löst sich Hexadecan-1-ol nicht in Wasser, Methanol aber in jedem Verhältnis? | Der lange Alkylrest ist lipophil und überwiegt | Hexadecanol hat keine OH-Gruppe | Methanol ist ein Salz | Hexadecanol ist ein Gas
+> Die OH-Gruppe ist hydrophil, der Alkylrest lipophil. Je länger die Kette, desto schlechter die Wasserlöslichkeit.
+Welcher Alkohol ist dreiwertig? | Glycerin (Propan-1,2,3-triol) | Ethanol | Methanol | Propan-2-ol
+> Mehrwertige Alkohole haben mehrere OH-Gruppen.
+Welcher Alkohol kann schon in wenigen Millilitern zur Erblindung führen? | Methanol | Ethanol | Glycerin | Xylit
+> Methanol ist giftig. Es wird als Lösungsmittel und Treibstoff verwendet.
+Wofür wird Ethan-1,2-diol („Glycol“) verwendet? | als Frostschutzmittel im Autokühler | als Süßstoff | als Trinkalkohol | als Flächendesinfektion
+> Für die Flächendesinfektion nimmt man Propan-2-ol (Isopropanol).
+Warum gibt es Ethan-1,1-diol nicht als beständigen Stoff? | Zwei OH-Gruppen an einem C-Atom sind nicht beständig | Ethan hat nur ein C-Atom | Die Endung muss -al heißen | Diole gibt es nicht
+> Das besagt die Erlenmeyer-Regel.
+Für wen ist der Zuckeralkohol Xylit gefährlich? | für Hunde | für Menschen mit Diabetes | für Kinder | für Pflanzen
+> Xylit erhöht den Blutzucker kaum, ist für Hunde aber giftig.
+funktionelle Gruppe = Atomgruppe, die Eigenschaften und Reaktionsverhalten einer Stoffklasse bestimmt
+Hydroxygruppe = die OH-Gruppe der Alkohole
+Substitution = Austausch eines Atoms gegen ein anderes Atom oder eine Atomgruppe
+Derivat = Abkömmling eines Stoffes, z. B. Ethanol vom Ethan
+Stoffklasse = Verbindungen mit gleicher funktioneller Gruppe
+Wasserstoffbrücke = Anziehung zwischen OH-Gruppen benachbarter Moleküle
+hydrophil = wasserliebend, wie die OH-Gruppe
+lipophil = fettliebend, wie der Alkylrest
+mehrwertig = Alkohol mit mehreren OH-Gruppen
+Positionsziffer = Zahl, die angibt, an welchem C-Atom die OH-Gruppe sitzt
+
+# Krebs (NW 4.) · Stunde 1: Was ist Krebs?
+Was bedeutet das Wort „Tumor“ ursprünglich? | Schwellung: jede Zunahme von Gewebevolumen | bösartige Krankheit | offene Wunde | Tochtergeschwulst
+> Ein Tumor muss nicht bösartig sein.
+Was ist der Unterschied zwischen Geschwulst und Geschwür? | Eine Geschwulst ist eine Gewebezunahme, ein Geschwür ein Gewebedefekt | Beides ist dasselbe | Ein Geschwür ist immer Krebs | Eine Geschwulst ist immer gutartig
+> Das Geschwür heißt in der Fachsprache Ulkus.
+Welches Merkmal hat ein benigner Tumor? | Er drückt Gewebe zur Seite und bildet keine Metastasen | Er wächst invasiv ins Gewebe | Er streut über das Blut | Seine Zellen sind entdifferenziert
+> Benigne heißt gutartig, maligne heißt bösartig.
+Was bedeutet „invasiv“? | Der Tumor wächst in umliegendes Gewebe hinein und zerstört es | Der Tumor ist von einer Kapsel umgeben | Der Tumor wächst nur nach außen | Der Tumor schrumpft
+> Invasives Wachstum ist ein Kennzeichen bösartiger Tumoren.
+Aus welchem Gewebe entsteht ein Karzinom? | aus Deckgewebe (Epithel) | aus Binde- und Stützgewebe | aus blutbildenden Zellen | aus Fettgewebe
+> Karzinome machen rund 80 bis 90 % aller Krebserkrankungen aus.
+Welche Krebsart bildet keinen festen Tumor? | Leukämie | Sarkom | Karzinom | Melanom
+> Bei Leukämie sind die blutbildenden Zellen betroffen.
+Was ist ein Lipom? | ein gutartiger Fettgewebstumor | schwarzer Hautkrebs | Krebs des Lymphsystems | ein Knochentumor
+> Das Melanom ist dagegen bösartiger schwarzer Hautkrebs.
+Was gibt die Inzidenz an? | die Zahl der Neuerkrankungen pro Jahr | die Zahl der Sterbefälle pro Jahr | die Zahl der Menschen, die mit der Diagnose leben | die Heilungsrate
+> Sterbefälle: Mortalität. Menschen mit Diagnose: Prävalenz.
+Wie viele Menschen erkrankten 2024 in Österreich neu an Krebs? | rund 48.000 | rund 4.800 | rund 480.000 | rund 21.000
+> Rund 21.000 Menschen starben an Krebs.
+Warum heißt eine Statistik „altersstandardisiert“? | Der Effekt des Alters ist herausgerechnet | Es wurden nur Ältere befragt | Sie gilt nur für Kinder | Sie zeigt das Durchschnittsalter
+> Krebs ist eine Alterskrankheit. Ohne Standardisierung würde eine ältere Bevölkerung mehr Fälle zeigen.
+Neoplasie = Neubildung von Gewebe durch unkontrollierte Zellteilung
+benigne = gutartig: verdrängt Gewebe, bildet keine Metastasen
+maligne = bösartig: wächst invasiv und kann streuen
+Metastase = Tochtergeschwulst an einem anderen Ort im Körper
+Karzinom = bösartiger Tumor aus Deckgewebe (Epithel)
+Sarkom = bösartiger Tumor aus Binde- und Stützgewebe
+Inzidenz = Zahl der Neuerkrankungen pro Jahr
+Mortalität = Zahl der Sterbefälle pro Jahr
+Prävalenz = Zahl der Menschen, die mit einer Diagnose leben
+
+# Krebs (NW 4.) · Stunde 2: Wie entsteht Krebs?
+Welcher Faktor gehört zum Lebensstil? | Rauchen | UV-Strahlung der Sonne | Radon im Boden | eine BRCA-Mutation
+> UV-Strahlung, Radon und Asbest zählen zu den Umweltfaktoren.
+Welcher Krankheitserreger kann Krebs auslösen? | das humane Papillomvirus (HPV) | das Grippevirus | der Masernvirus | der Tetanus-Erreger
+> Weitere Beispiele: Hepatitis B und C sowie Helicobacter pylori.
+Welcher Anteil der Krebsfälle ist ungefähr erblich bedingt? | 5–10 % | 50 % | 90 % | 0 %
+> Bekannte Beispiele sind Mutationen in BRCA1 und BRCA2.
+Was ist eine Punktmutation? | Eine einzelne Base wird ausgetauscht | Ein ganzes Chromosom fehlt | Stücke von Chromosomen werden vertauscht | Mehrere Basen kommen hinzu
+> Fehlen Basen oder kommen welche dazu, spricht man von Deletion oder Insertion.
+Welchen DNA-Schaden verursacht UV-B-Strahlung? | Thymin-Dimere | Brüche in Knochen | Verlust der Zellmembran | doppelte Chromosomen
+> Zwei benachbarte Thymin-Basen verbinden sich fehlerhaft.
+Was macht ein Proto-Onkogen in einer gesunden Zelle? | Es gibt das Signal „Teilen!“ wie ein Gaspedal | Es bremst die Zellteilung | Es startet den Zelltod | Es repariert die Zellmembran
+> Mutiert es zum Onkogen, klemmt das Gaspedal.
+Warum heißt p53 „Wächter des Genoms“? | Es stoppt die Teilung geschädigter Zellen und kann die Apoptose starten | Es kopiert die DNA | Es beschleunigt die Zellteilung | Es bildet neue Blutgefäße
+> p53 ist in rund 50 % aller Tumoren mutiert.
+Was besagt die Zwei-Treffer-Hypothese? | Beide Kopien eines Tumorsuppressorgens müssen ausfallen | Zwei Tumoren entstehen gleichzeitig | Zwei Zellen verschmelzen | Man braucht zwei Viren für Krebs
+> Eine intakte Kopie der Bremse reicht meist noch aus.
+Was unterscheidet Apoptose von Nekrose? | Apoptose ist programmierter Zelltod ohne Entzündung | Apoptose ist ungeplanter Zelltod mit Entzündung | Beides ist Zellteilung | Nekrose kommt nur bei Krebs vor
+> Nekrose ist ungeplant und löst eine Entzündung aus.
+Was ermöglicht das Enzym Telomerase einer Krebszelle? | unbegrenzte Teilung | eine schnellere Atmung | die Bildung von Blutgefäßen | das Abtöten von Viren
+> Normale Zellen können sich nur begrenzt oft teilen.
+Proto-Onkogen = Gen, das Zellteilung anregt: das Gaspedal
+Onkogen = mutiertes Proto-Onkogen: das Gaspedal klemmt
+Tumorsuppressorgen = Gen, das die Teilung stoppt und Apoptose startet: die Bremse
+Apoptose = programmierter Zelltod ohne Entzündung
+Nekrose = ungeplanter Zelltod mit Entzündung
+Proliferation = Zellteilung und Zellwachstum
+somatische Mutation = Mutation in Körperzellen, die nicht vererbt wird
+DNA-Polymerase = Enzym, das die DNA kopiert, etwa ein Fehler pro Milliarde Basen
+
+# Krebs (NW 4.) · Stunde 3: Vom Tumor zur Metastase
+Was ist eine Dysplasie? | Zellen sind verändert, die Gewebeordnung geht verloren | ein bereits gestreuter Tumor | eine neue Blutgefäßbildung | eine Impfung
+> Sie ist eine Vorstufe, die sich zurückbilden oder weiterentwickeln kann.
+Was kennzeichnet ein Carcinoma in situ? | Die ganze Zellschicht ist betroffen, die Basalmembran ist aber noch dicht | Der Tumor hat schon Metastasen gebildet | Die Zellen sind völlig normal | Der Tumor sitzt im Knochen
+> Erst wenn die Basalmembran durchbrochen ist, wächst der Tumor invasiv.
+Ab welcher Größe braucht ein Tumor eigene Blutgefäße? | ab etwa 1–2 mm | ab etwa 1 cm | ab etwa 10 cm | nie
+> Bis dahin reicht die Diffusion von Nährstoffen und Sauerstoff.
+Mit welchem Signal lockt ein Tumor neue Blutgefäße an? | VEGF | p53 | HPV | DNA-Polymerase
+> Diesen Vorgang nennt man Angiogenese.
+Über welche Wege streuen Krebszellen? | über Lymphe und Blut | über die Atemluft | über die Haut nach außen | über die Nerven allein
+> Über die Pfortader gelangen Zellen aus dem Darm in die Leber.
+Was besagt die „seed and soil“-Hypothese? | Krebszellen wachsen nur auf passendem Boden in bestimmten Organen | Tumoren wachsen nur im Garten | Metastasen entstehen überall gleich | Samenzellen verursachen Krebs
+> Darum bilden bestimmte Tumoren bevorzugt Metastasen in bestimmten Organen.
+Nach etwa wie vielen Verdopplungen ist ein Tumor rund 1 cm³ groß und tastbar? | etwa 30 | etwa 3 | etwa 300 | etwa 3000
+> 2^30 ≈ 10^9 Zellen.
+Welche HPV-Typen findet man in 7 von 10 Zervixkarzinomen? | HPV 16 und 18 | HPV 1 und 2 | HPV 6 und 11 | HPV 99 und 100
+> Gefährlich wird erst eine persistierende, also anhaltende Infektion.
+Was gilt als wichtigster vermeidbarer Krebsrisikofaktor? | Rauchen | zu wenig Schlaf | Kaffee | Handystrahlung
+> Weitere Vorbeugung: UV-Schutz, HPV-Impfung, Bewegung und Vorsorgeuntersuchungen.
+Für wen wird die HPV-Impfung empfohlen? | für alle Geschlechter ab 9 Jahren | nur für Frauen über 50 | nur für Raucher | nur für Krebskranke
+> Am besten wirkt sie vor dem ersten Kontakt mit dem Virus.
+Dysplasie = Zellveränderung, bei der die Gewebeordnung verloren geht
+Basalmembran = Grenze zwischen Epithel und Bindegewebe
+Angiogenese = Bildung neuer Blutgefäße für den Tumor
+Metastasierung = Streuung von Krebszellen und Bildung von Tochtergeschwülsten
+Früherkennung = Tumor finden, solange er klein ist und nicht gestreut hat
+persistierende Infektion = anhaltende Infektion, Voraussetzung für HPV-bedingten Krebs
+Epigenom = die „Software“ der Zelle, die steuert, welche Gene aktiv sind
+Carcinoma in situ = Krebsvorstufe in einer Zellschicht bei noch dichter Basalmembran
+
+# Bevölkerung (GGPB 1.) · Stunde 1: Weltbevölkerung und Wachstum
+Wie viele Menschen lebten 2025 ungefähr auf der Erde? | 8,2 Milliarden | 6,2 Milliarden | 10,3 Milliarden | 820 Millionen
+> Die Acht-Milliarden-Marke wurde 2022 überschritten.
+Wann lebte erstmals eine Milliarde Menschen auf der Erde? | 1804 | 1650 | 1927 | 1960
+> Bis zur zweiten Milliarde (1927) dauerte es danach nur noch 123 Jahre.
+Wie berechnet man das natürliche Wachstum in Prozent? | (Geburtenrate − Sterberate) : 10 | Geburtenrate + Sterberate | Geburtenrate · Sterberate | Sterberate − Geburtenrate
+> Beide Raten sind in Promille angegeben. Durch 10 geteilt ergibt sich der Wert in Prozent.
+Was bedeutet eine Geburtenrate von 15 ‰? | 15 Geborene pro 1.000 Einwohner und Jahr | 15 Kinder pro Frau | 15 % mehr Geburten als Todesfälle | 15 Geborene pro Tag
+> 15 ‰ entsprechen 1,5 %.
+Warum wuchs die Weltbevölkerung im 20. Jahrhundert so stark? | Die Sterberate sank vor der Geburtenrate | Die Geburtenrate stieg stark an | Die Lebenserwartung sank | Es gab mehr Zuwanderung
+> Medizin, Hygiene und bessere Ernährung senkten die Sterberate. Die Geburtenrate blieb noch lange hoch: Es entstand eine Lücke.
+Wann war die jährliche Wachstumsrate der Weltbevölkerung am höchsten? | 1963 mit rund 2,3 % | 1804 mit rund 5 % | 2022 mit rund 1,5 % | 1927 mit rund 3 %
+> Heute liegt sie unter 1 %.
+Wie lange dauert die Verdopplung bei einem Wachstum von 3,5 % pro Jahr? | etwa 20 Jahre | etwa 35 Jahre | etwa 70 Jahre | etwa 7 Jahre
+> 70er-Regel: 70 : 3,5 = 20 Jahre.
+Was gibt die Fertilitätsrate an? | die durchschnittliche Zahl der Kinder pro Frau | die Geborenen pro 1.000 Einwohner | die Zahl der Schwangerschaften pro Jahr | den Anteil der Frauen
+> Sie ist die wichtigste Größe für Bevölkerungsprognosen.
+Warum wächst eine Bevölkerung weiter, obwohl die Fertilitätsrate schon sinkt? | Viele junge Menschen kommen erst ins Elternalter | Die Sterberate steigt | Es wandern alle Menschen ein | Die Statistik ist falsch
+> Diesen Nachlaufeffekt nennt man Momentum.
+Wie viele Menschen sagt die mittlere UN-Variante für etwa 2084 voraus? | rund 10,3 Milliarden | rund 15 Milliarden | rund 8 Milliarden | rund 20 Milliarden
+> Danach soll die Weltbevölkerung langsam zurückgehen.
+Geburtenrate = Lebendgeborene pro 1.000 Einwohner und Jahr
+Sterberate = Gestorbene pro 1.000 Einwohner und Jahr
+natürliches Wachstum = Geburtenrate minus Sterberate
+Promille = pro Tausend, Zeichen ‰
+Wachstumsrate = Bevölkerungszunahme in Prozent pro Jahr
+Fertilitätsrate = durchschnittliche Zahl der Kinder pro Frau
+Momentum = eine junge Bevölkerung wächst weiter, auch wenn die Kinderzahl sinkt
+70er-Regel = Verdopplungszeit ≈ 70 : Wachstumsrate in Prozent
+
+# Bevölkerung (GGPB 1.) · Stunde 2: Verteilung und Dichte
+Wie berechnet man die Bevölkerungsdichte? | Einwohner : Fläche in km² | Fläche : Einwohner | Einwohner · Fläche | Geburten : Fläche
+> Die Einheit ist EW/km².
+Was gibt die Arealitätsziffer an? | die Fläche pro Einwohner in m² | die Einwohner pro km² | den Anteil der Stadtbevölkerung | die Höhe über dem Meer
+> Sie ist der Kehrwert der Bevölkerungsdichte.
+Wie nennt man den dauerhaft besiedelten Teil der Erde? | Ökumene | Anökumene | Subökumene | Megalopolis
+> Subökumene: nur zeitweise oder dünn besiedelt. Anökumene: unbewohnbar.
+Welcher Raum gehört zur Anökumene? | das vereiste Landesinnere Grönlands | das Nildelta | das Wiener Becken | die Gangesebene
+> Die Anökumene ist unbewohnbar, etwa Wüste, Eis oder Hochgebirge. In Grönland wohnen die Menschen nur an der Küste.
+Welches Land hat mit rund 18.000 EW/km² eine besonders hohe Dichte? | Monaco | Mongolei | Kanada | Australien
+> Die Mongolei hat dagegen nur rund 2 EW/km².
+Wo leben rund 95 % der Menschen Ägyptens? | entlang des Nils | an der Küste des Roten Meeres | in der Sahara | im Sinai-Gebirge
+> Der Nil liefert Wasser und fruchtbaren Boden. Die Wüste ist fast menschenleer.
+Was ist kein Gunstfaktor für eine dichte Besiedlung? | Hochgebirge mit steilem Relief | fruchtbarer Boden | gemäßigtes Klima | Lage an Küste oder Fluss
+> Gunstfaktoren sind Wasser, mildes Klima, fruchtbarer Boden, flaches Relief und günstige Lage.
+Was misst die physiologische Dichte? | Einwohner pro km² Ackerland | Einwohner pro km² Gesamtfläche | Ärzte pro 1.000 Einwohner | Fläche pro Einwohner
+> Sie zeigt, wie viele Menschen von einer Ackerfläche leben müssen.
+Was zeigt die Heihe-Tengchong-Linie in China? | Rund 94 % der Menschen leben östlich der Linie | Sie trennt Nord- und Südchina klimatisch | Sie ist die Grenze zur Mongolei | Westlich davon leben die meisten Menschen
+> Der Westen ist trocken und gebirgig, der Osten feucht und flach.
+Warum zeigt eine Rasterkarte die Verteilung genauer als eine Staatenkarte? | Sie gibt die Dichte für jedes kleine Feld an statt für ganze Staaten | Sie ist farbiger | Sie zeigt nur Städte | Sie verwendet Satellitenfotos
+> Große Staaten wie Ägypten wirken in der Staatenkarte dünn besiedelt, obwohl das Niltal sehr dicht ist.
+Bevölkerungsdichte = Einwohner pro km²
+Arealitätsziffer = Fläche pro Einwohner in m²
+Ökumene = dauerhaft besiedelter Raum
+Subökumene = zeitweise oder dünn besiedelter Raum
+Anökumene = dauerhaft unbewohnbarer Raum
+Gunstfaktoren = Wasser, Klima, Boden, Relief und Lage, die eine Besiedlung erleichtern
+physiologische Dichte = Einwohner pro km² Ackerland
+Rasterkarte = Karte, die die Dichte je Feld statt je Staat zeigt
+
+# Bevölkerung (GGPB 1.) · Stunde 3: Struktur und Wandel
+Was wird bei einer Bevölkerungspyramide senkrecht aufgetragen? | die Altersgruppen in 5-Jahres-Schritten | der Anteil in Prozent | die Jahreszahlen | die Einwohnerzahl der Städte
+> Waagrecht steht der Anteil in Prozent, links die Männer, rechts die Frauen.
+Welche Form hat die Altersstruktur einer jungen, wachsenden Bevölkerung wie in Niger? | Pyramide | Urne | Glocke | Rechteck mit Spitze
+> Breite Basis: viele Kinder und Jugendliche.
+Welche Form deutet auf eine alte, schrumpfende Bevölkerung wie in Japan hin? | Urne | Pyramide | Glocke | Dreieck
+> Die Basis ist schmaler als die mittleren Altersgruppen.
+Was passiert in Phase 2 des demographischen Übergangs? | Die Sterberate fällt, die Geburtenrate bleibt hoch | Beide Raten sind niedrig | Die Geburtenrate fällt zuerst | Die Sterberate steigt über die Geburtenrate
+> In Phase 2 wächst die Bevölkerung am schnellsten.
+In welcher Phase ist die Sterberate höher als die Geburtenrate? | Phase 5 | Phase 1 | Phase 2 | Phase 3
+> Die Bevölkerung schrumpft dann ohne Zuwanderung.
+Was gibt das Medianalter an? | Die Hälfte der Bevölkerung ist jünger, die Hälfte älter | das Durchschnittsalter der Eltern | das Alter beim Pensionsantritt | die Lebenserwartung bei Geburt
+> Niger: rund 15 Jahre. Japan: rund 49 Jahre.
+Wie viele Kinder bekommt eine Frau in Österreich durchschnittlich? | rund 1,3 | rund 2,1 | rund 6,1 | rund 0,5
+> In Niger sind es rund 6,1.
+Was misst der Abhängigkeitsquotient? | Kinder und Ältere pro 100 Erwerbsfähige | Arbeitslose pro 100 Einwohner | Pensionen pro Jahr | Zuwanderer pro 1.000 Einwohner
+> Je höher der Wert, desto mehr Menschen müssen von den Erwerbsfähigen versorgt werden.
+Was ist die demographische Dividende? | ein Zeitfenster, in dem viele Erwerbsfähige wenige Abhängige versorgen | eine Steuer für Familien | eine Prämie für Geburten | ein Gewinn aus Zuwanderung
+> Wird es genutzt, kann die Wirtschaft stark wachsen.
+Welche Folge hat die Alterung der Bevölkerung? | höhere Kosten für Pensionen und Pflege | mehr Schulen werden gebraucht | die Geburtenrate steigt | die Bevölkerungsdichte sinkt automatisch
+> Weniger Erwerbsfähige müssen mehr Ältere versorgen.
+Bevölkerungspyramide = Diagramm des Altersaufbaus, links Männer, rechts Frauen
+Pyramide = Form einer jungen, wachsenden Bevölkerung
+Glocke = Form einer stabilen Bevölkerung
+Urne = Form einer alten, schrumpfenden Bevölkerung
+demographischer Übergang = Modell, wie Geburten- und Sterberate in fünf Phasen sinken
+Medianalter = Alter, das die Bevölkerung in zwei gleich große Hälften teilt
+Abhängigkeitsquotient = Versorgte pro 100 Erwerbsfähige
+demographische Dividende = Zeitfenster mit vielen Erwerbsfähigen und wenigen Abhängigen
+
+# Bevölkerung (GGPB 1.) · Stunde 4: Migration
+Was ist Binnenmigration? | Wanderung innerhalb eines Staates | Wanderung über Staatsgrenzen | tägliches Pendeln | Urlaubsreisen
+> Ein Beispiel ist die Abwanderung aus dem Waldviertel nach Wien.
+Warum zählt Pendeln nicht als Migration? | Der Wohnsitz wird nicht dauerhaft verlegt | Pendler fahren mit dem Auto | Pendeln ist verboten | Pendler bleiben im selben Haus
+> Migration bedeutet eine dauerhafte Verlegung des Wohnortes.
+Welcher Faktor ist ein Push-Faktor? | Krieg im Herkunftsland | gut bezahlte Jobs im Zielland | sichere Lebensbedingungen im Zielland | gute Universitäten im Zielland
+> Push-Faktoren drängen weg, Pull-Faktoren ziehen an.
+Welcher Faktor ist ein Pull-Faktor? | Arbeitsplätze im Zielgebiet | Dürre im Herkunftsland | Armut im Herkunftsland | Verfolgung im Herkunftsland
+> Weitere Pull-Faktoren: Sicherheit und Bildung.
+Was ergänzt das Lee-Modell zu Push- und Pull-Faktoren? | intervenierende Hindernisse wie Kosten oder Grenzen | die Geburtenrate | die Bevölkerungsdichte | das Klima im Zielland
+> Hindernisse zwischen Herkunft und Ziel können Migration erschweren oder verhindern.
+Was versteht man unter Braindrain? | Abwanderung gut ausgebildeter Fachkräfte | Zuwanderung von Studierenden | Rückkehr von Pensionisten | Flucht vor Naturkatastrophen
+> Dem Herkunftsland fehlen dann Ärztinnen, Ingenieure und Lehrkräfte.
+Wie berechnet man den Wanderungssaldo? | Zuzüge minus Wegzüge | Geburten minus Sterbefälle | Zuzüge plus Wegzüge | Einwohner durch Fläche
+> Ist er positiv, wächst die Bevölkerung durch Wanderung.
+Wie viele Einwohner Dubais sind zugewandert? | etwa 9 von 10 | etwa 1 von 10 | etwa die Hälfte | niemand
+> Arbeitsmigration hat Dubai in wenigen Jahrzehnten wachsen lassen.
+Welche Folge hat starke Abwanderung für das Herkunftsgebiet? | Es schrumpft und altert | Es wird dichter besiedelt | Die Mieten steigen stark | Es entstehen neue Schulen
+> Im Zielgebiet wachsen dagegen Bevölkerung und Flächenverbrauch.
+Was sind Rücküberweisungen? | Geld, das Migrantinnen und Migranten an ihre Familien in der Heimat schicken | Rückzahlungen von Krediten | Steuerrückzahlungen | Abschiebungskosten
+> 2024 waren es weltweit rund 685 Milliarden US-Dollar.
+Binnenmigration = Wanderung innerhalb eines Staates
+internationale Migration = Wanderung über Staatsgrenzen
+Push-Faktoren = Gründe, die Menschen aus einem Gebiet wegdrängen
+Pull-Faktoren = Gründe, die Menschen in ein Gebiet anziehen
+Braindrain = Abwanderung gut ausgebildeter Fachkräfte
+Wanderungssaldo = Zuzüge minus Wegzüge
+Rücküberweisungen = Geld, das Migranten in ihre Herkunftsländer schicken
+Lee-Modell = Migrationsmodell mit Push- und Pull-Faktoren und intervenierenden Hindernissen
+
+# Bevölkerung (GGPB 1.) · Stunde 5: Urbanisierung
+Was bedeutet Verstädterung? | Der Anteil der Stadtbevölkerung steigt | Die städtische Lebensweise breitet sich aus | Städte werden abgerissen | Dörfer wachsen schneller als Städte
+> Urbanisierung meint dagegen, dass sich die städtische Lebensweise ausbreitet.
+Ab wie vielen Einwohnern spricht man von einer Megastadt? | über 10 Millionen | über 1 Million | über 100.000 | über 50 Millionen
+> 2018 gab es weltweit 33 Megastädte.
+Seit wann lebt mehr als die Hälfte der Menschheit in Städten? | seit etwa 2007 | seit etwa 1950 | seit etwa 1900 | seit etwa 2050
+> 1950 waren es erst rund 30 %.
+Welcher Anteil der Weltbevölkerung wird 2050 voraussichtlich in Städten leben? | rund 68 % | rund 30 % | rund 50 % | rund 95 %
+> Das Wachstum findet vor allem in Asien und Afrika statt.
+Welche zwei Ursachen lassen Städte wachsen? | Landflucht und natürliches Wachstum | Kriege und Seuchen | Suburbanisierung und Pendeln | Tourismus und Ernte
+> Junge Stadtbevölkerungen haben viele Kinder.
+Wie viele Menschen leben weltweit in informellen Siedlungen? | rund 1,1 Milliarden | rund 10 Millionen | rund 100 Millionen | rund 5 Milliarden
+> Informelle Siedlungen entstehen ohne Planung und oft ohne Wasser- und Stromanschluss.
+Was ist eine Primatstadt? | eine Stadt, die alle anderen Städte des Landes weit überragt | die älteste Stadt eines Landes | eine Stadt mit Zoo | eine Hafenstadt
+> Beispiele sind Wien und Kairo.
+Was ist eine Planstadt? | eine Stadt, die nach einem Gesamtplan neu gebaut wird | eine Stadt ohne Verkehr | eine Stadt auf einer Insel | eine Stadt mit Stadtmauer
+> Beispiele sind Brasília und die neue Hauptstadt Ägyptens.
+Wie erscheinen Pflanzen auf einem Falschfarben-Satellitenbild? | rot | grün | blau | schwarz
+> So lassen sich Ackerland und bebaute Flächen gut unterscheiden.
+Welche Folge hat schnelles Stadtwachstum für das Umland? | Ackerland geht durch Flächenverbrauch verloren | Das Umland wird zur Anökumene | Die Böden werden fruchtbarer | Die Flüsse führen mehr Wasser
+> Dazu kommen Stau und schlechte Luft.
+Verstädterung = Zunahme des Anteils der Stadtbevölkerung
+Urbanisierung = Ausbreitung der städtischen Lebensweise
+Megastadt = Stadt mit über 10 Millionen Einwohnern
+Landflucht = Abwanderung vom Land in die Stadt
+informelle Siedlung = ungeplantes Wohngebiet, oft ohne Wasser und Strom
+Primatstadt = Stadt, die alle anderen Städte eines Landes weit überragt
+Planstadt = nach einem Gesamtplan neu gebaute Stadt
+Flächenverbrauch = Umwandlung von Natur- und Ackerland in Siedlungs- und Verkehrsfläche
+
+# Bevölkerung (GGPB 1.) · Stunde 6: Ballungsräume
+Was ist ein Ballungsraum? | ein Gebiet mit hoher Dichte an Menschen und Arbeitsplätzen | ein dünn besiedelter Raum | ein Naturschutzgebiet | ein Gebirgsraum
+> Das Gegenstück ist der ländliche Raum mit geringer Dichte.
+Was gehört zu einer Metropolregion? | die Kernstadt und ihr Umland | nur die Innenstadt | nur die Vororte | mehrere Staaten
+> Viele Menschen wohnen im Umland und arbeiten in der Kernstadt.
+Wie nennt man zusammengewachsene Ballungsräume? | Megalopolis | Primatstadt | Planstadt | Subökumene
+> Ein Beispiel ist die Kette von Boston bis Washington.
+Wie viele Menschen leben ungefähr in der „Blauen Banane“? | rund 110 Millionen | rund 11 Millionen | rund 1 Milliarde | rund 2,9 Millionen
+> Sie reicht von England über das Rheintal bis Norditalien.
+Welcher Ballungsraum hat rund 235 Millionen Einwohner? | das Jangtse-Delta | das Perlflussdelta | Tokio | Wien
+> Das Perlflussdelta hat rund 74 Millionen, Tokio rund 37 Millionen.
+Warum liegen viele Ballungsräume an Küsten und Flussmündungen? | Häfen, Handel, Wasser und fruchtbares Schwemmland | Dort ist es am kältesten | Dort gibt es keine Überschwemmungen | Dort sind die Mieten am niedrigsten
+> Auch große Verkehrsachsen wie Bahn und Autobahn ziehen Siedlungen an.
+Was sind Agglomerationsvorteile? | Vorteile durch die Nähe vieler Betriebe und Menschen | Nachteile durch hohe Mieten | Vorteile des ländlichen Raums | Förderungen für Bauern
+> Man spricht auch von Fühlungsvorteilen.
+Was ist ein Agglomerationsnachteil? | knapper und teurer Boden | kurze Wege zu Kunden | viele Fachkräfte | gute Verkehrsanbindung
+> Weitere Nachteile: Stau und Versiegelung.
+Was bedeutet Suburbanisierung? | Bevölkerung und Betriebe ziehen ins Umland der Stadt | Menschen ziehen in die Innenstadt | Dörfer werden abgerissen | Städte werden zu Planstädten
+> Dadurch wachsen Pendlerströme und Flächenverbrauch im Umland.
+Wie viele Menschen leben in der Stadtregion Wien? | rund 2,9 Millionen | rund 0,9 Millionen | rund 5 Millionen | rund 9 Millionen
+> Das ist etwa ein Drittel der Bevölkerung Österreichs.
+Ballungsraum = Gebiet mit hoher Dichte an Menschen und Arbeitsplätzen
+Metropolregion = Kernstadt mit ihrem Umland
+Megalopolis = mehrere zusammengewachsene Ballungsräume
+ländlicher Raum = Gebiet mit geringer Bevölkerungsdichte
+Blaue Banane = Ballungsband von England bis Norditalien
+Agglomerationsvorteile = Vorteile durch die Nähe vieler Betriebe und Menschen
+Agglomerationsnachteile = Nachteile wie knapper Boden, Stau und hohe Mieten
+Suburbanisierung = Abwanderung von Bevölkerung und Betrieben ins Umland
+
+# Italien (Geographie) · Stunde 1: Italien wird älter und weniger
+Welche Form hat Italiens Bevölkerungspyramide 2025? | Urne: schmale Basis, breite Mitte | Pyramide: breite Basis, spitze Spitze | Glocke: unten überall gleich breit | Tannenbaum: viele Stufen
+> Wenige Kinder, viele Menschen zwischen 50 und 64: Die Pyramide ist zur Urne geworden.
+Wie viele Kinder bekam eine Frau in Italien 2025 im Durchschnitt? | 1,14 | 2,1 | 1,8 | 0,5
+> Für die Bestandserhaltung wären rund 2,1 Kinder pro Frau nötig.
+Was bedeutet Bestandserhaltungsniveau? | Rund 2,1 Kinder pro Frau: Jede Generation ersetzt ihre Eltern | Die Bevölkerung wächst jedes Jahr um 2,1 % | Es sterben genau so viele, wie zuwandern | Jede Familie hat genau zwei Kinder
+> Gemeint ist der Fall ohne Zu- und Abwanderung.
+In welchen Jahren gab es in Italien den Babyboom? | etwa 1960 bis 1974 | etwa 1990 bis 2005 | etwa 1920 bis 1935 | etwa 2010 bis 2020
+> Höhepunkt war 1964 mit über einer Million Geburten. Heute sind diese Jahrgänge rund 51 bis 65 Jahre alt.
+Seit wann sterben in Italien jedes Jahr mehr Menschen, als geboren werden? | seit 2007 | seit 1964 | seit 2020 | erst ab 2050
+> Erstmals gab es 1993 einen Sterbeüberschuss, seit 2007 jedes Jahr.
+Warum blieb Italiens Einwohnerzahl 2025 fast gleich? | Die Zuwanderung glich den Sterbeüberschuss fast genau aus | Es wurden mehr Kinder geboren als 2024 | Niemand ist ausgewandert | Die Lebenserwartung ist gesunken
+> Rund 296.000 mehr Sterbefälle als Geburten, aber ein Wanderungssaldo von rund +296.000.
+Was misst der Altenquotient? | Menschen ab 65 je 100 Menschen von 15 bis 64 | den Anteil der Menschen über 100 | das Durchschnittsalter der Pensionisten | Kinder je 100 Erwachsene
+> Italien: 1960 rund 14, 2025 rund 39, 2050 laut Prognose rund 61.
+Was ist das Umlageverfahren? | Die Beiträge der Erwerbstätigen bezahlen die Pensionen von heute | Jeder spart seine eigene Pension an | Der Staat druckt Geld für Pensionen | Die Kinder zahlen die Pension ihrer Eltern direkt
+> Das System gerät unter Druck, wenn es weniger Erwerbstätige und mehr Pensionisten gibt.
+Wie heißt der Süden Italiens mit Sizilien und Sardinien? | Mezzogiorno | Padania | Toskana | Riviera
+> Dort gibt es weniger Jobs, deshalb ziehen viele junge Menschen in den Norden oder ins Ausland.
+Warum verstärkt die Abwanderung junger Menschen die Alterung im Süden? | Mit den Jungen fehlen auch die Eltern der nächsten Generation | Junge Menschen leben länger | Die Älteren ziehen in den Norden | Abwanderung senkt die Lebenserwartung
+> Zurück bleiben die Älteren, Schulen und Geschäfte schließen: Entvölkerung.
+Was ist eine Bevölkerungsprognose? | Eine Berechnung „Wenn …, dann …“ unter bestimmten Annahmen | eine sichere Vorhersage der Zukunft | eine Volkszählung | eine Karte der Einwohnerdichte
+> Eurostat rechnet mehrere Varianten, z. B. mit mehr oder ohne Zuwanderung.
+Welche Region Italiens hatte 2025 die niedrigste Kinderzahl pro Frau? | Sardinien (0,85) | Trentino-Südtirol | Lombardei | Kampanien
+> Trentino-Südtirol hatte mit rund 1,4 den höchsten Wert.
+Warum kann der Simulator den Altenquotienten 2050 nicht unter 45 drücken? | Die Menschen, die 2050 über 65 sind, leben schon heute | Der Simulator ist kaputt | Die Lebenserwartung sinkt bis 2050 | Zuwanderer werden nie älter
+> Mehr Kinder wirken erst nach rund 20 Jahren auf die Zahl der Erwerbstätigen.
+Was bedeutet Medianalter 49,1 Jahre? | Die Hälfte der Menschen ist älter als 49,1 Jahre | Alle Menschen sind 49,1 Jahre alt | So alt werden die Menschen im Schnitt | So alt sind Mütter bei der ersten Geburt
+> Italien hat das höchste Medianalter der EU, Österreich liegt bei 43,8 Jahren.
+Bevölkerungspyramide = Diagramm des Altersaufbaus: Männer links, Frauen rechts, Altersgruppen senkrecht
+Urnenform = Schmale Basis, breite Mitte: Die Bevölkerung altert und schrumpft ohne Zuwanderung
+Fertilitätsrate = Durchschnittliche Zahl der Kinder pro Frau
+Sterbeüberschuss = Es sterben mehr Menschen, als geboren werden
+Wanderungssaldo = Zuzüge minus Fortzüge
+Binnenwanderung = Umzüge innerhalb eines Landes, in Italien vor allem vom Süden in den Norden
+Altenquotient = Menschen ab 65 je 100 Menschen von 15 bis 64
+Entvölkerung = Ein Gebiet verliert dauerhaft Einwohner
+
+# Nachwachsende Rohstoffe · Stunde 1: Bauen mit nachwachsenden Rohstoffen
+Was sind nachwachsende Rohstoffe? | Land- und forstwirtschaftliche Rohstoffe, die nicht als Nahrung oder Futter dienen | Alle Rohstoffe, die man recyceln kann | Rohstoffe, die in weniger als einem Jahr wachsen | Erdöl und Erdgas aus neuen Quellen
+> Dazu zählen Holz, Hanf, Flachs, Schafwolle, Stärke und organische Reststoffe.
+Welcher nachwachsende Rohstoff ist mengenmäßig der wichtigste? | Holz | Hanf | Raps | Schafwolle
+> Holz ist Roh-, Bau-, Werkstoff und Energieträger zugleich.
+Wer prägte 1713 den Begriff Nachhaltigkeit? | Hans Carl von Carlowitz | Alexander von Humboldt | Carl von Linné | Justus von Liebig
+> Sein Leitsatz: nicht mehr Holz schlagen, als nachwächst. Schutz durch Nutzung.
+Wie viel Prozent der Fläche Österreichs sind Wald? | rund 48 % | rund 18 % | rund 75 % | rund 30 %
+> 47,9 %, rund 4 Mio. Hektar, und es werden täglich etwa 6 Hektar mehr.
+Wie viel des jährlichen Holzzuwachses wird in Österreich genutzt? | rund 97 % | mehr als 150 % | rund 20 % | gar nichts
+> Es wird weniger geerntet, als nachwächst; der Vorrat steigt.
+Wie viel von trockenem Holz ist ungefähr Kohlenstoff? | etwa die Hälfte | etwa ein Zehntel | fast alles | etwa ein Viertel
+> Daraus folgt: 1 m³ Fichte (rund 450 kg) enthält rund 225 kg Kohlenstoff.
+Wie viel CO₂ hat ein Kubikmeter trockenes Fichtenholz der Luft entzogen? | rund 0,8 t | rund 8 t | rund 80 kg | rund 0,08 t
+> 225 kg C · 44 : 12 ≈ 825 kg CO₂.
+Was bedeutet Kaskadennutzung? | Erst mehrfach stofflich nutzen, dann energetisch | Holz sofort verbrennen | Holz nur einmal verwenden | Holz in Wasserfällen transportieren
+> Beispiel: Balken, dann Möbel, dann Spanplatte, dann Wärme.
+Warum sollen Bauteile für die Kaskade trennbar sein? | Verklebte Verbundstoffe lassen sich kaum sortenrein weiterverwenden | Damit sie leichter brennen | Weil Kleber Kohlenstoff speichert | Damit sie mehr wiegen
+> Schrauben statt kleben hält Wege zur Wiederverwendung offen.
+Welche Holzbauweise ist die häufigste? | Holzrahmenbau | Holzskelettbau | Blockbau | Holzmassivbau
+> Raster aus Hölzern, mit Holzwerkstoffplatten beplankt, hoher Vorfertigungsgrad.
+Woran erkennt man einen Holzskelettbau? | Stützen und Unterzüge tragen, die Wände füllen nur aus | Wände aus Strohballen | Nur Betondecken | Alles aus Brettsperrholz
+> Das Tragwerk bleibt oft sichtbar, große Glasflächen sind möglich.
+Was gibt die Wärmeleitfähigkeit λ an? | Wie viel Wärme durch 1 m² einer 1 m dicken Schicht bei 1 K strömt | Wie viel Wärme 1 kg speichert | Wie schwer ein Kubikmeter ist | Wie stark Wasserdampf gebremst wird
+> Je kleiner λ, desto besser dämmt der Stoff.
+Welcher Dämmstoff hat laut FNR-Tabelle die kleinste Wärmeleitfähigkeit der NAWARO? | Schafwolle (0,036) | Strohballen (0,052) | Holzwolleplatten (0,090) | Schilfplatten (0,065)
+> EPS liegt mit 0,035 nur knapp darunter.
+Wie dick muss Flachs (λ = 0,039) sein, damit die Dämmschicht U = 0,20 erreicht? | 19,5 cm | 3,9 cm | 7,8 cm | 39 cm
+> d = λ : U = 0,039 : 0,20 = 0,195 m.
+Warum schützt Holzfaser im Sommer besser vor Hitze als Steinwolle? | Höhere Rohdichte und Wärmekapazität machen sie träge | Sie hat ein kleineres λ | Sie ist nicht brennbar | Sie reflektiert Sonnenlicht
+> Bei gleichem U-Wert speichert Holzfaser rund sechsmal so viel Wärme.
+Was bedeutet ein kleiner Diffusionswiderstand μ? | Wasserdampf kann durch, Feuchte kann austrocknen | Der Stoff ist wasserdicht | Der Stoff brennt schlecht | Der Stoff dämmt besonders gut
+> Diffusionsoffene Aufbauten sind z. B. bei Innendämmung wichtig.
+Welcher Naturdämmstoff kann Formaldehyd aus der Raumluft binden? | Schafwolle | Kork | Stroh | Seegras
+> Wolle bindet Raumluftschadstoffe und baut sie teilweise ab.
+Woraus besteht Zellulose-Dämmung? | aus aufgefasertem Altpapier | aus Baumwolle | aus Maisstärke | aus Holzwolle mit Zement
+> Sie wird mit Brand- und Schimmelschutz gemischt und eingeblasen.
+Wo wurde Brettsperrholz mitentwickelt? | an der TU Graz | in Oslo | in Tokio | an der Universität Hamburg
+> 1998 wurde es in Österreich erstmals zugelassen.
+Wie hoch ist das Holz-Hochhaus HoHo in Wien? | 84 m | 24 m | 184 m | 48 m
+> 24 Geschoße, rund drei Viertel aus Holz.
+Seit wann erlaubt die Wiener Bauordnung fünfgeschoßige Holzmischbauten? | 2001 | 1955 | 2020 | 1713
+> Vier Holzgeschoße auf einem mineralischen Sockelgeschoß.
+Nachwachsende Rohstoffe = land- und forstwirtschaftliche Rohstoffe, nicht für Nahrung oder Futter
+Kaskadennutzung = erst mehrfach stofflich, dann energetisch nutzen
+Wärmeleitfähigkeit = λ, je kleiner desto besser dämmt der Stoff
+Wärmekapazität = c, groß heißt guter sommerlicher Wärmeschutz
+Diffusionswiderstand = μ, klein heißt diffusionsoffen
+Holzrahmenbau = beplanktes Raster aus Hölzern, häufigste Holzbauweise
+
+# Nachwachsende Rohstoffe · Stunde 2: Innenraum und Kreislauf
+Welcher Holzboden schneidet in der Ökobilanz über 50 Jahre am besten ab? | Massivholzdielen | schwimmend verlegtes Mehrschichtparkett | Laminat | Furnierboden
+> Sie halten lange und lassen sich mehrfach abschleifen und neu behandeln.
+Wie viele Mehrschichtböden braucht man in 50 Jahren, wenn einer 10 Jahre hält? | 5 | 2 | 10 | 1
+> 50 Jahre : 10 Jahre = 5 Böden, gegenüber 1 Massivholzboden.
+Wie dick ist die Nutzschicht von Mehrschichtparkett üblicherweise? | rund 3 mm | rund 3 cm | rund 0,3 mm | rund 30 mm
+> Beim Abschleifen wird sie leicht durchgeschliffen.
+Wie viel Klebstoff braucht ein vollflächig verklebter Quadratmeter Boden ungefähr? | 0,8 kg | 8 kg | 0,035 kg | 80 g
+> Geschraubt sind es nur 0,035 kg Schrauben je m².
+Woraus besteht die Oberfläche von Laminat? | aus bedrucktem Papier mit Harz | aus 3 mm Eiche | aus Kork | aus Linoleum
+> Laminat sieht nur aus wie Holz.
+Welche Holzart sollte in Schulen nicht großflächig verlegt werden? | Kiefer, wegen Terpenen | Fichte | Tanne | Eiche, weil sie zu hart ist
+> Terpene können sensibilisierend wirken.
+Woraus besteht Linoleum hauptsächlich? | Leinöl, Harz, Kork- oder Holzmehl auf Jute | PVC und Weichmacher | Gummi aus Erdöl | Gips und Zellulose
+> Fast ganz aus nachwachsenden Rohstoffen.
+Welcher Bestandteil eines Anstrichs gibt den Farbton? | das Pigment | das Bindemittel | das Lösemittel | der Verdicker
+> Pigmente sind unlösliche Farbteilchen, z. B. Ocker.
+Wie viel Lösemittel enthalten lösemittelbasierte Lacke ungefähr? | rund 70 % | rund 7 % | unter 1 % | rund 100 %
+> Wasserlacke enthalten nur 0 bis 10 %.
+Was ist Kasein? | Milcheiweiß, ein Bindemittel für Wandfarben | ein Erdpigment | ein Lösemittel aus Kiefern | ein Kunstharz
+> Kaseinfarben sind deckend, lichtbeständig und emissionsarm.
+Was passiert mit einem oxidativ trocknenden Öl? | Es härtet mit dem Sauerstoff der Luft | Es härtet mit UV-Licht | Es verdunstet vollständig | Es bleibt immer flüssig
+> Leinöl und Holzöl sind solche Öle.
+Was bedeutet „biobasiert“? | aus nachwachsenden Rohstoffen hergestellt | biologisch abbaubar | im Biomüll entsorgbar | ohne Chemikalien hergestellt
+> Es sagt nichts darüber, ob der Kunststoff abgebaut wird.
+Welcher Kunststoff ist biobasiert, aber nicht abbaubar? | Bio-PE | PLA | PBAT | PE
+> Bio-PE ist chemisch dasselbe wie normales PE.
+Welcher Kunststoff ist aus Erdöl, aber biologisch abbaubar? | PBAT | Bio-PET | PLA | PE
+> Rohstoff und Abbaubarkeit sind zwei getrennte Eigenschaften.
+Was verlangt die Norm EN 13432 für „kompostierbar“? | 90 % Abbau in 6 Monaten in einer Industrieanlage | Abbau im Wald in 1 Jahr | 100 % aus Pflanzen | Abbau im Meer in 6 Wochen
+> Im Gartenkompost dauert es oft viel länger.
+Was passiert mit oxo-abbaubarem Kunststoff? | Er zerfällt zu Mikroplastik | Er wird zu Kompost | Er löst sich in Wasser auf | Er wird zu Erdöl
+> Darum ist er in der EU seit 2021 verboten.
+Warum lassen sich Ziegel aus heutigen Wänden kaum wiederverwenden? | Zementmörtel haftet zu fest | Ziegel halten nur 20 Jahre | Ziegel sind zu leicht | Ziegel lösen sich in Regen auf
+> Beim Lösen brechen sie und werden zu Schüttgut.
+Seit wann sammelt ganz Österreich Kunststoff- und Metallverpackungen gemeinsam in der Gelben Tonne? | seit 2025 | seit 1995 | seit 2010 | noch gar nicht
+> Seit 1. Jänner 2025 gibt es außerdem ein Einwegpfand auf Flaschen und Dosen.
+Welcher österreichische Hersteller entwickelt wiederverwendbare Ziegelwände? | Bauhütte Leitl-Werke | Swarovski | voestalpine | Red Bull
+> Punktuell verklebt, mit Lehm verputzt, später wieder vermauert.
+Wie viel Ackerfläche Österreichs tragen Ölfrüchte wie Raps und Lein? | rund 11 % | rund 50 % | unter 1 % | rund 90 %
+> Mehr als 152.000 Hektar; das Öl dient auch als Bindemittel für Farben.
+Was ist Downcycling? | Recycling mit Qualitätsverlust | Wiederverwendung ohne Veränderung | Verbrennung zur Energiegewinnung | Recycling in gleicher Qualität
+> Beispiel: Ziegelbruch im Straßenbau.
+Massivholzboden = durchgehend massives Holz, mehrfach renovierbar
+Lösemittel = verdunstet beim Trocknen, kann als VOC die Raumluft belasten
+Biobasiert = aus nachwachsenden Rohstoffen hergestellt
+Biologisch abbaubar = Mikroorganismen können es zersetzen
+Re-Use = Bauteil in seiner Form wiederverwenden
+Graue Energie = Energie, die in Herstellung und Transport eines Baustoffs steckt
+
 `;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const NS="http://www.w3.org/2000/svg";
@@ -778,8 +1268,9 @@ function parse(text){
 }
 
 /* ---------- Quellen (Beispiel + eigene) ---------- */
-let custom=store.get("kipppunkt-custom",[]);
-function sources(){return [{id:"demo",name:"Beispiel · Chemie",text:DEMO,fixed:true},...custom.map(c=>({...c,fixed:false}))]}
+const KNS=(()=>{if(false){let h=0;for(const ch of DEMO)h=(h*31+ch.charCodeAt(0))|0;return "|"+(h>>>0).toString(36)}return ""})();
+let custom=store.get("kipppunkt-custom"+KNS,[]);if(!Array.isArray(custom))custom=[];
+function sources(){return [{id:"demo",name:"Fragen aller Stunden",text:DEMO,fixed:true},...custom.map(c=>({...c,fixed:false}))]}
 function allSets(){
   const out=[];
   sources().forEach(src=>parse(src.text).sets.forEach((s,i)=>out.push({...s,key:src.id+":"+i,src})));
@@ -807,9 +1298,9 @@ function buildQuestions(sets){
 }
 
 /* ---------- Einstellungen ---------- */
-const cfg=Object.assign({mode:"duell",nA:"Links",nB:"Rechts",sel:["demo:0"],rounds:12,time:30,sound:true},store.get("kipppunkt-cfg",{}));
-const saveCfg=()=>store.set("kipppunkt-cfg",cfg);
-if(false){cfg.sel=["demo:0"]}
+const cfg=Object.assign({mode:"duell",nA:"Links",nB:"Rechts",sel:["demo:0"],rounds:12,time:30,sound:true},store.get("kipppunkt-cfg"+KNS,{}));
+const saveCfg=()=>store.set("kipppunkt-cfg"+KNS,cfg);
+if(false){cfg.sel=["demo:0"];saveCfg()}
 
 /* ---------- Ton ---------- */
 let ac=null;
@@ -934,12 +1425,53 @@ function Balance(svg,opts={}){
   }
   function rock(){gsap.fromTo(st,{a:-7},{a:7,duration:2.6,ease:"sine.inOut",yoyo:true,repeat:-1})}
   function setLabels(a,b){L.label.textContent=a;Rr.label.textContent=b}
-  /* Reaktionen */
-  function cheer(k){const f=figs[k];if(!f||f.detached)return;
-    gsap.timeline().to(f.A,{f:-115*f.face,b:115*f.face,duration:D(.18)},0).to(f.P,{y:-16,duration:D(.22),ease:"power2.out",yoyo:true,repeat:3},0)
-      .to(f.A,{f:0,b:0,duration:D(.3)},">")}
-  function sad(k){const f=figs[k];if(!f||f.detached)return;
-    gsap.timeline().to(f.H,{r:18*f.face,duration:D(.12),yoyo:true,repeat:5,ease:"sine.inOut"}).to(f.H,{r:14*f.face,duration:D(.2)}).to(f.P,{y:3,duration:D(.3)},"<").to([f.H,f.P],{r:0,y:0,duration:D(.4)},"+=.6")}
+  /* Reaktionen: lustige Animationen, zufällig gewählt */
+  function stopFx(f){if(f.rt){f.rt.kill();f.rt=null}if(f.fx){f.fx.forEach(e=>{gsap.killTweensOf(e);e.remove()});}f.fx=[];gsap.killTweensOf([f.P,f.A,f.L,f.H])}
+  function home(tl,f,d=.3){return tl.to(f.P,{x:0,y:0,r:0,sx:1,duration:D(d),ease:"power2.out"}).to(f.A,{f:0,b:0,duration:D(d)},"<").to(f.L,{f:0,b:0,duration:D(d)},"<").to(f.H,{r:0,duration:D(d)},"<")}
+  function say(f,txt,col){
+    const t=el("text",{x:0,y:-56,"text-anchor":"middle","font-size":11,"font-weight":850,fill:col||"var(--pc)",stroke:"var(--bg)","stroke-width":3.5,"paint-order":"stroke","font-family":"Inter Tight, Inter, sans-serif"},f.outer);
+    t.textContent=txt;f.fx.push(t);
+    gsap.timeline().fromTo(t,{scale:.3,opacity:0,transformOrigin:"50% 80%"},{scale:1,opacity:1,duration:D(.25),ease:"back.out(3)"}).to(t,{y:-8,opacity:0,duration:D(.45)},"+=.9").call(()=>t.remove());
+  }
+  function stars(f,dur){
+    const g=el("g",{transform:"translate(0 -50)"},f.pose);f.fx.push(g);const s=[];
+    for(let i=0;i<3;i++){const t=el("text",{"text-anchor":"middle","font-size":7,fill:"var(--p2)",stroke:"var(--bg)","stroke-width":1.4,"paint-order":"stroke"},g);t.textContent="✦";s.push(t)}
+    const o={a:0};gsap.to(o,{a:6.28*dur,duration:D(dur),ease:"none",onUpdate:()=>s.forEach((t,i)=>{const a=o.a+i*2.09;t.setAttribute("x",Math.cos(a)*10);t.setAttribute("y",Math.sin(a)*3.5)}),onComplete:()=>g.remove()});
+  }
+  function cloud(f,dur){
+    const g0=el("g",{transform:"translate(0 -60)"},f.outer);f.fx.push(g0);const g=el("g",{},g0);
+    const c=el("g",{},g);
+    [[-6,1,5.5],[0,-2,7],[6,1,5.5]].forEach(([x,y,r])=>el("circle",{cx:x,cy:y,r,fill:"var(--muted)"},c));
+    el("rect",{x:-11,y:0,width:22,height:6,rx:3,fill:"var(--muted)"},c);
+    const drops=[-6,0,6].map((x,i)=>{const d=el("line",{x1:x,y1:8,x2:x-1,y2:12,stroke:"var(--p2)","stroke-width":1.6,"stroke-linecap":"round"},g);
+      gsap.fromTo(d,{y:0,opacity:1},{y:9,opacity:0,duration:D(.45),repeat:Math.ceil(dur/.45),delay:D(i*.15),ease:"power1.in"});return d});
+    gsap.timeline().fromTo(g,{opacity:0,y:-6},{opacity:1,y:0,duration:D(.3)}).to(g,{opacity:0,duration:D(.35)},"+="+D(dur)).call(()=>{drops.forEach(d=>gsap.killTweensOf(d));g0.remove()});
+  }
+  const pick=(f,key,n)=>{let i=Math.floor(Math.random()*n);if(n>1&&i===f[key])i=(i+1)%n;f[key]=i;return i};
+  const GOOD=[
+    (f,F,tl)=>{say(f,"Juhu!");tl.to(f.A,{f:-115*F,b:115*F,duration:D(.18)},0).to(f.P,{y:-16,duration:D(.22),ease:"power2.out",yoyo:true,repeat:3},0)},
+    (f,F,tl)=>{say(f,"Yes!");tl.to(f.P,{y:3,duration:D(.15)}).to(f.L,{f:-25*F,b:25*F,duration:D(.15)},"<").to(f.A,{f:-150*F,b:150*F,duration:D(.15)},"<")
+      .to(f.L,{f:-60*F,b:-60*F,duration:D(.15)}).to(f.P,{y:-26,duration:D(.3),ease:"power2.out"},"<").to(f.P,{r:"+="+360*F,duration:D(.55),ease:"power1.inOut"},"<")
+      .to(f.P,{y:0,duration:D(.25),ease:"power2.in"},"-=.25").to(f.L,{f:0,b:0,duration:D(.15)},"<").to(f.P,{y:3,duration:D(.08),yoyo:true,repeat:1}).set(f.P,{r:0})},
+    (f,F,tl)=>{say(f,"♪ ♫");for(let i=0;i<4;i++){const s=i%2?1:-1;tl.to(f.P,{x:3*s,r:8*s,duration:D(.2),ease:"sine.inOut"}).to(f.A,{f:(s>0?-150:-30)*F,b:(s>0?30:150)*F,duration:D(.2)},"<").to(f.L,{f:(s>0?-20:0)*F,b:(s>0?0:20)*F,duration:D(.2)},"<").to(f.H,{r:10*s,duration:D(.2)},"<")}},
+    (f,F,tl)=>{say(f,"Stark!");tl.to(f.A,{f:-95*F,b:95*F,duration:D(.2)}).to(f.P,{y:2,duration:D(.2)},"<");for(let i=0;i<3;i++)tl.to(f.A,{f:-135*F,b:135*F,duration:D(.14),ease:"power2.out"}).to(f.P,{sx:1.12,duration:D(.14)},"<").to(f.A,{f:-95*F,b:95*F,duration:D(.14)}).to(f.P,{sx:1,duration:D(.14)},"<")},
+    (f,F,tl)=>{say(f,"Hopp!");for(let i=0;i<3;i++)tl.to(f.P,{y:-9,duration:D(.14),ease:"power2.out"}).to(f.L,{f:-28*F,b:28*F,duration:D(.14)},"<").to(f.A,{f:-155*F,b:155*F,duration:D(.14)},"<").to(f.P,{y:0,duration:D(.14),ease:"power2.in"}).to(f.L,{f:0,b:0,duration:D(.14)},"<").to(f.A,{f:0,b:0,duration:D(.14)},"<")},
+    (f,F,tl)=>{say(f,"Ta-da!");tl.to(f.A,{f:-90*F,b:90*F,duration:D(.15)});for(let i=0;i<4;i++)tl.to(f.P,{sx:i%2?1:-1,duration:D(.11),ease:"none"});tl.to(f.A,{f:-160*F,b:20*F,duration:D(.2),ease:"back.out(2)"}).to(f.L,{f:-30*F,duration:D(.2)},"<").to(f.H,{r:-12*F,duration:D(.2)},"<").to({}, {duration:D(.5)})},
+  ];
+  const BAD=[
+    (f,F,tl)=>{say(f,"Oh nein!","var(--bad)");tl.to(f.H,{r:18*F,duration:D(.12),yoyo:true,repeat:5,ease:"sine.inOut"}).to(f.H,{r:14*F,duration:D(.2)}).to(f.P,{y:3,duration:D(.3)},"<").to(f.A,{f:12*F,b:-12*F,duration:D(.3)},"<").to({}, {duration:D(.5)})},
+    (f,F,tl)=>{say(f,"Uff!","var(--bad)");tl.to(f.L,{f:-80*F,b:-60*F,duration:D(.15),ease:"power3.out"}).to(f.A,{f:-140*F,b:140*F,duration:D(.15)},"<").to(f.P,{r:-75*F,y:10,duration:D(.3),ease:"power2.in"},"<.05")
+      .call(()=>stars(f,1.1)).to(f.A,{f:-60*F,b:60*F,duration:D(.15)}).to({}, {duration:D(.8)}).to(f.P,{r:0,y:0,duration:D(.35),ease:"back.out(1.6)"}).to(f.L,{f:0,b:0,duration:D(.3)},"<").to(f.A,{f:0,b:0,duration:D(.3)},"<")},
+    (f,F,tl)=>{cloud(f,1.5);tl.to(f.H,{r:25*F,duration:D(.4)}).to(f.P,{y:3,r:6*F,duration:D(.4)},"<").to(f.A,{f:14*F,b:-14*F,duration:D(.4)},"<").to(f.P,{y:4,duration:D(.6),yoyo:true,repeat:1,ease:"sine.inOut"}).to({}, {duration:D(.2)})},
+    (f,F,tl)=>{say(f,"Argh!","var(--bad)");tl.to(f.A,{f:-122*F,duration:D(.18),ease:"power3.out"}).to(f.H,{r:20*F,duration:D(.18)},"<").to(f.P,{r:8*F,duration:D(.18)},"<").to(f.H,{r:12*F,duration:D(.12),yoyo:true,repeat:3}).to({}, {duration:D(.5)})},
+    (f,F,tl)=>{say(f,"Hoppla!","var(--bad)");tl.to(f.A,{f:"-=720",b:"-=720",duration:D(1.4),ease:"none"},0).to(f.P,{r:-22*F,x:-3*F,duration:D(.25),ease:"sine.inOut"},0).to(f.P,{r:18*F,x:3*F,duration:D(.3),ease:"sine.inOut"}).to(f.P,{r:-14*F,x:-2*F,duration:D(.3),ease:"sine.inOut"}).to(f.P,{r:8*F,x:1*F,duration:D(.3)}).to(f.L,{f:-35*F,duration:D(.15),yoyo:true,repeat:5},0).set(f.A,{f:0,b:0})},
+    (f,F,tl)=>{say(f,"Menno!","var(--bad)");tl.to(f.L,{f:-80*F,b:-72*F,duration:D(.25)}).to(f.P,{y:15,duration:D(.25),ease:"power2.in"},"<").to(f.H,{r:22*F,duration:D(.3)}).to(f.A,{f:-60*F,b:-40*F,duration:D(.3)},"<").to(f.L,{f:-70*F,duration:D(.15),yoyo:true,repeat:3}).to({}, {duration:D(.4)})},
+  ];
+  function react(k,list,key){const f=figs[k];if(!f||f.detached||f.inPan)return;stopFx(f);const tl=gsap.timeline();f.rt=tl;
+    if(RM){tl.to(f.P,{y:list===GOOD?-6:3,duration:.001});home(tl,f,.001);return}
+    list[pick(f,key,list.length)](f,f.face,tl);home(tl,f,.3);tl.call(()=>{f.rt=null})}
+  function cheer(k){react(k,GOOD,"lg")}
+  function sad(k){react(k,BAD,"lb")}
   function hop(k){const f=figs[k];if(!f||f.detached)return;gsap.to(f.P,{y:-6,duration:D(.12),yoyo:true,repeat:1,ease:"power2.out"})}
   function shrug(){for(const k in figs){const f=figs[k];gsap.to(f.A,{f:-60*f.face,b:60*f.face,duration:D(.3),yoyo:true,repeat:3})}}
   /* Finale Duell: Verlierer rutscht zum Gewinner, dann Kick oder Smack */
@@ -964,6 +1496,7 @@ function Balance(svg,opts={}){
     {name:"Kopfnuss",word:"BONK!"}];
   function finale(w,l,mv,hooks={}){
     const Wf=figs[w],Lf=figs[l],dir=Math.sign(Lf.d)||1,fw=Wf.face;
+    [Wf,Lf].forEach(f=>{stopFx(f);gsap.set(f.P,{x:0,y:0,r:0,sx:1});gsap.set([f.A,f.L],{f:0,b:0});gsap.set(f.H,{r:0})});
     gsap.killTweensOf(wob);gsap.to(wob,{w:0,duration:.2});
     gsap.killTweensOf(st);
     const tl=gsap.timeline();
@@ -1096,9 +1629,10 @@ segs("#seg-rounds","rounds");segs("#seg-time","time");renderModes();renderSetLis
 function show(id){["#scr-start","#scr-game","#scr-end","#scr-edit"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
 
 /* ---------- Spiel ---------- */
-const KEYS={A:["KeyA","KeyS","KeyD","KeyF"],B:["KeyJ","KeyK","KeyL","Semicolon"]};
-const LAB={A:["A","S","D","F"],B:["J","K","L","Ö"]};
-const JK={KeyQ:"A",KeyP:"B"};
+const KEYS={A:["KeyW","KeyE","KeyS","KeyD"],B:["KeyP","BracketLeft","Semicolon","Quote"]};
+const KEYCH={A:["w","e","s","d"],B:["p","ü","ö","ä"]};
+const LAB={A:["W","E","S","D"],B:["P","Ü","Ö","Ä"]};
+const JK={KeyQ:"A",BracketRight:"B",NumpadAdd:"B"};
 let G=null,bal=null;
 const nm=s=>(s==="A"?cfg.nA:cfg.nB).trim()||(s==="A"?"Links":"Rechts");
 
@@ -1108,7 +1642,7 @@ function panelHTML(s){
   <div class="score"><span class="n" id="sc${s}">0</span><span class="l" id="l${s}">${team?"eigene richtige Antworten":"Gewichte"}</span></div>
   <span class="state" id="st${s}" aria-live="polite">bereit</span>
   <div class="pads">${LAB[s].map((k,i)=>`<button class="pad" data-s="${s}" data-i="${i}" aria-label="Antwort ${i+1} für ${esc(nm(s))}">${k}</button>`).join("")}</div>
-  ${team?"":`<button class="joker" id="jk${s}" aria-pressed="false"><svg class="w" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="4" fill="var(--pc)"/><rect x="9" y="4" width="6" height="5" rx="2" fill="var(--pc)"/><text x="12" y="18.5" text-anchor="middle" font-size="10" font-weight="800" fill="var(--pi)" font-family="Inter Tight,Inter,sans-serif">×2</text></svg><span>Doppelgewicht <kbd>${s==="A"?"Q":"P"}</kbd><small>einmal pro Spiel, vor dem Antworten</small></span></button>`}`;
+  ${team?"":`<button class="joker" id="jk${s}" aria-pressed="false"><svg class="w" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="4" fill="var(--pc)"/><rect x="9" y="4" width="6" height="5" rx="2" fill="var(--pc)"/><text x="12" y="18.5" text-anchor="middle" font-size="10" font-weight="800" fill="var(--pi)" font-family="Inter Tight,Inter,sans-serif">×2</text></svg><span>Doppelgewicht <kbd>${s==="A"?"Q":"+"}</kbd><small>einmal pro Spiel, vor dem Antworten</small></span></button>`}`;
 }
 
 function startGame(){
@@ -1349,13 +1883,30 @@ function finish(tip){
 }
 
 /* ---------- Tastatur ---------- */
+/* Frage-Karte an den Platz anpassen (Handy), damit nichts gescrollt werden muss */
+(()=>{const card=document.querySelector("#scr-game .qcard");if(!card)return;let busy=false,raf=0;
+  const fit=()=>{raf=0;if(busy||card.offsetParent===null)return;busy=true;
+    const els=[...card.querySelectorAll(".qtext,.opt")];els.forEach(x=>{x.style.fontSize="";x.style.minHeight=""});
+    const bs=document.querySelector("#scr-game .balwrap svg");if(bs)bs.style.height="";
+    const over=()=>card.scrollHeight>card.clientHeight+1;
+    const shrink=min=>{let n=0;while(over()&&n<9){n++;let moved=false;els.forEach(x=>{const fs=parseFloat(getComputedStyle(x).fontSize),nf=Math.max(min,fs*.93);if(nf<fs-.1)moved=true;x.style.fontSize=nf+"px";if(x.classList.contains("opt"))x.style.minHeight="0"});if(!moved)break}};
+    shrink(13);
+    if(over()&&bs&&innerWidth<901){bs.style.height="52px";if(over())bs.style.height="36px"}
+    shrink(11.5);
+    busy=false};
+  let tm=0;const req=()=>{if(!raf)raf=requestAnimationFrame(fit);clearTimeout(tm);tm=setTimeout(fit,900)};
+  new MutationObserver(req).observe(card,{childList:true,subtree:true,characterData:true});
+  if(window.ResizeObserver)new ResizeObserver(req).observe(card);addEventListener("resize",req);
+})();
+if(matchMedia("(pointer:coarse)").matches){const l=document.querySelector("#scr-start .lead");if(l)l.textContent=l.textContent.replace("über eure Tastaturhälfte","über eure Tasten");document.querySelectorAll(".name .row").forEach(r=>{r.lastChild.textContent=r.lastChild.textContent.replace(" an der Tastatur","")})}
+if(!document.documentElement.lang)document.documentElement.lang="de";
 document.addEventListener("keydown",e=>{
   const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if($("#scr-game").hidden||!G)return;
   if(e.code==="Space"||e.code==="Enter"||e.code==="NumpadEnter"){if(G.phase==="reveal"){e.preventDefault();next()}return}
-  if(JK[e.code]){e.preventDefault();joker(JK[e.code]);return}
-  for(const s of ["A","B"]){const i=KEYS[s].indexOf(e.code);if(i>=0){e.preventDefault();if(e.repeat)return;
+  const k=(e.key||"").toLowerCase(),jk=JK[e.code]||(k==="q"?"A":k==="+"?"B":null);if(jk){e.preventDefault();joker(jk);return}
+  for(const s of ["A","B"]){let i=KEYCH[s].indexOf(k);if(i<0&&!/^[a-zäöüß+]$/.test(k))i=KEYS[s].indexOf(e.code);if(i>=0){e.preventDefault();if(e.repeat)return;
     const p=$(`.pad[data-s="${s}"][data-i="${i}"]`);if(p&&!p.disabled&&G.phase==="answer"){p.classList.add("hit");setTimeout(()=>p.classList.remove("hit"),160)}
     answer(s,i);return}}
 });
@@ -1389,7 +1940,7 @@ Produkt = Stoff, der bei einer Reaktion entsteht
 Katalysator = beschleunigt eine Reaktion und wird nicht verbraucht
 Koeffizient = Zahl vor einer Formel: Anzahl der Teilchen
 `;
-const saveCustom=()=>store.set("kipppunkt-custom",custom);
+const saveCustom=()=>store.set("kipppunkt-custom"+KNS,custom);
 function openEditor(){show("#scr-edit");renderSrcs();loadEd()}
 function renderSrcs(){
   const box=$("#srcs");box.innerHTML="";
