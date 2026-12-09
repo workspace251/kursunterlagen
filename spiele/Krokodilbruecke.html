@@ -518,7 +518,7 @@ const zOf=r=>P.H-r-.5;
 
 /* ---------- Szene ---------- */
 const svg=$("#scene");
-let L={},Z=null,figs={},boss=null,crocs=[],lurkers=[],BB=null,cellEls=new Map();
+let SHOP=null,L={},Z=null,figs={},boss=null,crocs=[],lurkers=[],BB=null,cellEls=new Map();
 function rnd(a,b){return a+Math.random()*(b-a)}
 function buildScene(){
   svg.textContent="";cellEls.clear();crocs.forEach(c=>c.tl&&c.tl.kill());crocs=[];lurkers.forEach(l=>l.tl&&l.tl.kill());lurkers=[];
@@ -547,6 +547,34 @@ function buildScene(){
   {const X=-2.3,Zz=H/2+.9,[x,y]=pr(X,0,Zz),u=upx(X,Zz);el("line",{x1:x,y1:y,x2:x,y2:y-u*1.3,class:"flagp","stroke-width":Math.max(2,u*.08)},L.deco);
     el("rect",{x:x-u*.75,y:y-u*1.75,width:u*1.5,height:u*.6,rx:u*.1,class:"sign"},L.deco);
     const t=el("text",{x,y:y-u*1.33,"font-size":u*.36,class:"signt"},L.deco);t.textContent="START"}
+  // Pausenseite: Haus mit Dönerladen und Supermarkt hinter dem rechten Ufer (Martin 9.12.)
+  {const xa=W+.55,xm=W+2.25,xb=W+6,Zf=H/2+1.15,Zb=Zf+1.3,Y1=1.75,Y2=3.1,F=(a)=>pts(a),q=(a,f,st,g)=>el("polygon",{points:F(a),fill:f,stroke:st||"none","stroke-width":st?1:0},g||L.deco);
+    const tx=(X,Y,t,sz,fill,w)=>{const [x,y]=pr(X,Y,Zf),u=upx(X,Zf,Y);const e=el("text",{x,y:y+u*sz*.36,"text-anchor":"middle","font-size":u*sz,"font-weight":w||850,fill,style:"font-family:var(--font-display);letter-spacing:.04em"},L.deco);e.textContent=t;return e};
+    const R=(x0,x1,y0,y1,f,st)=>q([[x0,y0,Zf],[x1,y0,Zf],[x1,y1,Zf],[x0,y1,Zf]],f,st);
+    q([[xa,0,Zf],[xa,0,Zb],[xa,Y2,Zb],[xa,Y2,Zf]],"#C9B89A","#A8977A");
+    q([[xa-.08,Y2,Zf-.1],[xb,Y2,Zf-.1],[xb,Y2,Zb],[xa-.08,Y2,Zb]],"#8C7B6B");
+    R(xa,xb,0,Y2,"#EDE2CC","#B9A887");R(xa-.08,xb,Y2-.12,Y2,"#B9A887");
+    for(let X=xa+.35;X<xb-.4;X+=.85){R(X,X+.5,Y1+.45,Y2-.3,"#BFD9E6","#8A7A62");R(X+.24,X+.26,Y1+.45,Y2-.3,"#8A7A62")}
+    // Dönerladen
+    R(xa+.1,xm-.08,Y1-.02,Y1+.36,"#B3261E");tx((xa+xm)/2-.04,Y1+.17,"DÖNER",.26,"#FFF4D6");
+    for(let i=0;i<6;i++){const a=xa+.1+i*(xm-xa-.18)/6,b=a+(xm-xa-.18)/6;q([[a,Y1-.04,Zf],[b,Y1-.04,Zf],[b,Y1-.42,Zf-.4],[a,Y1-.42,Zf-.4]],i%2?"#FFFFFF":"#D93A2B","#A8251B")}
+    R(xa+.15,xa+.95,.45,Y1-.5,"#CFE3EC","#7A6A52");
+    {const [x,y]=pr(xa+.55,.6,Zf),[,y2]=pr(xa+.55,Y1-.6,Zf),u=upx(xa+.55,Zf);
+      el("line",{x1:x,y1:y+u*.04,x2:x,y2:y2-u*.04,stroke:"#555","stroke-width":Math.max(1,u*.03)},L.deco);
+      el("path",{d:`M${x-u*.1} ${y2+u*.02} Q${x-u*.2} ${(y+y2)/2} ${x-u*.07} ${y-u*.02} L${x+u*.07} ${y-u*.02} Q${x+u*.2} ${(y+y2)/2} ${x+u*.1} ${y2+u*.02}Z`,fill:"#9A5A2C",stroke:"#6E3E1C","stroke-width":Math.max(.6,u*.015)},L.deco);
+      for(let j=1;j<5;j++){const yy=y2+(y-y2)*j/5;el("line",{x1:x-u*.12,y1:yy,x2:x+u*.12,y2:yy,stroke:"#C07A3E","stroke-width":Math.max(.6,u*.02)},L.deco)}}
+    R(xa+1.08,xm-.2,0,1.3,"#5A3A26","#3E2718");R(xa+1.12,xm-.24,.62,1.24,"#CFE3EC");
+    // Supermarkt (eigenes, schlichtes Schild)
+    R(xm+.08,xb-.1,Y1-.02,Y1+.36,"#1D5FA8");tx((xm+xb)/2,Y1+.17,"SUPERMARKT",.24,"#FFFFFF");
+    R(xm+.1,xb-.12,0,Y1-.12,"#CFE3EC","#6F7F8C");
+    for(let X=xm+.1;X<xb-.1;X+=.62)R(X,X+.03,0,Y1-.12,"#6F7F8C");
+    R(xm+.38,xm+1.22,0,1.3,"#A9CADA","#55636E");R(xm+.79,xm+.81,0,1.3,"#55636E");
+    {const [x,y]=pr(xm+.25,0,Zf-.55),u=upx(xm+.25,Zf-.55)*.42;
+      el("path",{d:`M${x-u*.6} ${y-u*.9} L${x-u*.45} ${y-u*.9} L${x-u*.3} ${y-u*.25} L${x+u*.55} ${y-u*.25} L${x+u*.65} ${y-u*.75} L${x-u*.4} ${y-u*.75}`,fill:"none",stroke:"#8A949C","stroke-width":Math.max(1,u*.07),"stroke-linejoin":"round"},L.deco);
+      [[-.2],[.45]].forEach(([d])=>el("circle",{cx:x+u*d,cy:y-u*.08,r:Math.max(1,u*.08),fill:"#55636E"},L.deco))}
+    // Weg vom Ufer zu den Türen
+    el("path",{d:"M"+[[W+.6,H/2-.35],[W+1.9,H/2-.35],[W+3.4,Zf-.5],[W+3.4,Zf],[W+1.6,Zf],[W+.6,H/2+.35]].map(([X,Zz])=>pr(X,0,Zz).map(v=>v.toFixed(1)).join(" ")).join(" L")+"Z",fill:"rgba(140,120,90,.28)"},L.bank);
+    SHOP={d:[xa+1.42,Zf-.32],m:[xm+.8,Zf-.32]}}
   // Planken-Felder
   [...Z.cells.values()].sort((a,b)=>a.r-b.r||Math.abs(b.c+.5-P.cx)-Math.abs(a.c+.5-P.cx)).forEach(cl=>{
     const g=el("g",{"data-k":cl.k},L.cells),sg=el("g",{},L.shadow);cellEls.set(cl.k,{g,sg});drawCell(cl)});
@@ -940,7 +968,13 @@ function movePlayer(){if(!G||G.pos==="R")return;const f=figs.p;if(f.walking){G.m
   G.pos=end?"R":best;
   walk(f,path,()=>{if(end){f.dir=1;placeFig(f,...goalPt(),1);arrive()}else if(G.moveAgain){G.moveAgain=false;movePlayer()}})}
 function arrive(){G.crossed=true;sfx.win();react(figs.p,GOOD);setTimeout(()=>react(figs.q,GOOD),150);toast("Geschafft! Ihr seid drüben.","ok");
-  stopTimer();setTimeout(()=>showEnd(),D(2.2)*1000)}
+  stopTimer();const g0=G;
+  // gemeinsam in die Pause: zum Döner oder zum Supermarkt
+  setTimeout(()=>{if(G!==g0||!SHOP)return;const [dx,dz]=SHOP[G.pz],q=figs.q,p=figs.p;if(q.bub)gsap.to(q.bub,{opacity:0,duration:.3});
+    stopFx(q);stopFx(p);say(q,G.pz==="d"?"Döner!":"Ab zum Penny!");G.atShop=true;try{localStorage.setItem("kb-pause",G.pz==="d"?"1":"0")}catch(e){}
+    walk(q,[[dx+.28,dz]],()=>{q.dir=-1;placeFig(q,q.X,q.Zw,-1)});setTimeout(()=>{if(G===g0)walk(p,[[dx-.28,dz]],()=>{placeFig(p,p.X,p.Zw,1)})},D(.25)*1000)},D(1.6)*1000);
+  setTimeout(()=>{if(G===g0)showEnd()},D(4.4)*1000)}
+function backFromShop(){if(!G||!G.atShop)return;G.atShop=false;const q=figs.q,p=figs.p;if(q.bub)gsap.to(q.bub,{opacity:1,duration:.3});walk(q,[friendPt()],()=>placeFig(q,...friendPt(),-1));walk(p,[goalPt()],()=>placeFig(p,...goalPt(),1))}
 
 /* ---------- Spielstand ---------- */
 let G=null,tm=null;
@@ -965,9 +999,22 @@ function newGame(same){
     const tg=el("g",{transform:"translate(13 6.6)"},cl);q.flagT=tg;
     const t=el("text",{x:0,y:2.2,"text-anchor":"middle","font-size":6.4,"font-weight":800,fill:"var(--p2)","letter-spacing":.3,style:"font-family:var(--font-display)"},tg);t.textContent="PAUSE";
     if(!RM)gsap.to(cl,{scaleX:.86,svgOrigin:"0 6",duration:.6,yoyo:true,repeat:-1,ease:"sine.inOut"})}
+  // Pause: abwechselnd Döner mit dem Kumpel oder Supermarkt (Martin 9.12.)
+  {let n=0;try{n=+localStorage.getItem("kb-pause")||0}catch(e){}G.pz=n%2?"m":"d";
+    const q=figs.q,bb=el("g",{class:"pzb",transform:"translate(-24 -16) scale(1.5)"},q.lab);
+    el("circle",{cx:-12,cy:6,r:1.6,fill:"#fff",stroke:"#9AA0A6","stroke-width":.7},bb);el("circle",{cx:-8,cy:1,r:2.4,fill:"#fff",stroke:"#9AA0A6","stroke-width":.7},bb);
+    el("ellipse",{cx:4,cy:-10,rx:13,ry:10,fill:"#fff",stroke:"#9AA0A6","stroke-width":.8},bb);
+    const ic=el("g",{transform:"translate(4 -10)"},bb);
+    if(G.pz==="d"){el("path",{d:"M-8 5 L8 5 L4 -6 Q0 -9 -4 -6Z",fill:"#E2B36A",stroke:"#9A6A2A","stroke-width":.8},ic);
+      el("path",{d:"M-5 1 Q-2 -2 0 1 Q3 -2 5 1",fill:"none",stroke:"#3E9B3A","stroke-width":1.6,"stroke-linecap":"round"},ic);
+      el("circle",{cx:-2,cy:3,r:1.3,fill:"#D9382B"},ic);el("circle",{cx:2.5,cy:3,r:1.3,fill:"#D9382B"},ic);el("path",{d:"M-3 -3.5 L3 -3.5",stroke:"#8A4E24","stroke-width":1.4},ic)}
+    else{el("path",{d:"M-9 -6 L-6 -6 L-3.5 3 L6 3 L8 -3.5 L-5 -3.5",fill:"none",stroke:"#1D5FA8","stroke-width":1.5,"stroke-linejoin":"round","stroke-linecap":"round"},ic);
+      el("circle",{cx:-2,cy:6,r:1.4,fill:"#1D5FA8"},ic);el("circle",{cx:5,cy:6,r:1.4,fill:"#1D5FA8"},ic)}
+    if(!RM)gsap.to(bb,{y:"-=2",duration:1.2,yoyo:true,repeat:-1,ease:"sine.inOut"});q.bub=bb}
   placeFig(figs.p,...startPt(),1);placeFig(figs.q,...friendPt(),-1);
   applyBrand();renderList();updHead();
   setTimeout(()=>wave(figs.q,"Komm rüber!"),D(.8)*1000);
+  setTimeout(()=>{if(G&&!G.crossed&&figs.q)say(figs.q,G.pz==="d"?"Dann holen wir uns einen Döner!":"Dann gehen wir zum Penny!")},D(2.6)*1000);
   if(!RM)gsap.from(L.cells.children,{opacity:0,duration:.4,stagger:{each:.01,from:"random"}});
   select(nextWord(),true);
   return true}
@@ -1193,7 +1240,7 @@ $("#b-new").onclick=()=>{$("#ov-end").hidden=true;newGame()};
 $("#b-again").onclick=()=>{$("#ov-end").hidden=true;newGame()};
 $("#b-same").onclick=()=>{$("#ov-end").hidden=true;newGame(true)};
 $("#b-tomenu").onclick=()=>{$("#ov-end").hidden=true;openMenu()};
-$("#b-rest").onclick=()=>{$("#ov-end").hidden=true;select(nextWord())};
+$("#b-rest").onclick=()=>{$("#ov-end").hidden=true;backFromShop();select(nextWord())};
 $("#b-check").onclick=check;$("#b-tip").onclick=()=>tip(false);$("#b-next").onclick=()=>step(1);$("#b-prev").onclick=()=>step(-1);
 $("#timer").onclick=togglePause;
 $("#inp").addEventListener("input",onInput);
