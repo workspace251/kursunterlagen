@@ -206,10 +206,13 @@ details.pick summary small{color:var(--muted);font-weight:500}
 .flag{display:inline-block;flex:none;width:1.5em;aspect-ratio:4/3;background-image:var(--flags);background-repeat:no-repeat;border-radius:3px;box-shadow:0 0 0 1px rgba(127,127,127,.35);vertical-align:-.12em}
 .ask h2 .flag{width:min(220px,60%);border-radius:8px;display:block;margin-top:6px;box-shadow:0 0 0 1px rgba(127,127,127,.35),0 6px 18px rgba(0,0,0,.12)}
 .ask h2 .flag.sm{width:1.3em;display:inline-block;margin:0 .3em 0 0;border-radius:4px;box-shadow:0 0 0 1px rgba(127,127,127,.35)}
-.opts.fl{grid-template-columns:1fr 1fr}
-.opt.flo{justify-content:center;padding:10px}
-.opt.flo .flag{width:100%;max-width:150px;border-radius:5px}
+.opts.fl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt.flo{position:relative;justify-content:center;padding:12px;min-width:0}
+.opt.flo kbd{position:absolute;left:6px;top:6px;z-index:1}
+.opt.flo .flag{width:100%;max-width:170px;border-radius:5px}
 #scr-result li .flag{margin-right:.4em}
+@media (max-height:520px){.opts.fl{gap:6px}.opt.flo{padding:6px;min-height:0}.opt.flo .flag{max-width:84px}.ask h2 .flag{width:min(120px,45%)}}
+@media (max-width:600px){.opt.flo .flag{max-width:110px}}
 #map .labels .lb-land{font-weight:700;letter-spacing:.02em}
 #map .labels .off{display:none}
 #map .fx text{font-weight:700;text-anchor:middle;stroke:var(--surface);fill-opacity:1}
@@ -500,7 +503,7 @@ let cfg={cats:["land","stadt"],mode:"zeigen",reg:"alle",len:10,sel:{},snd:true};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFGKEY)||"{}"));}catch(e){}
 cfg.cats=cfg.cats.filter(k=>ORDER.includes(k));
 const save=()=>{try{localStorage.setItem(CFGKEY,JSON.stringify(cfg));}catch(e){}};
-const REGS=[["alle","Ganz "+(D.titel||"Europa")],...(D.items.some(it=>it.at)?[["at","Österreich und Nachbarn"]]:[]),...(D.items.some(it=>it.eu)?[["eu","EU-Staaten"]]:[]),...D.regions];
+const REGS=[["alle",D.ganz||"Ganz "+(D.titel||"Europa")],...(D.items.some(it=>it.at)?[["at","Österreich und Nachbarn"]]:[]),...(D.items.some(it=>it.eu)?[["eu","EU-Staaten"]]:[]),...D.regions];
 if(!REGS.some(r=>r[0]===cfg.reg))cfg.reg="alle";
 const inReg=it=>cfg.reg==="alle"||(cfg.reg==="eu"?it.eu:cfg.reg==="at"?it.at:it.r.includes(cfg.reg));
 const isSel=it=>it.id in cfg.sel?cfg.sel[it.id]:!!it.core;
@@ -726,6 +729,7 @@ function next(){
   }else{
     $("#a-q").textContent=cfg.mode==="benennen"?CAT[it.k].q:CAT[it.k].qs;$("#a-name").textContent="?";
     if(it.k==="flagge"&&cfg.mode==="schreiben"){$("#a-name").innerHTML=flag(it.iso);goHome(.7);}else{focusOn(it);mark(it,"tgt");}
+    if(it.k==="flagge"&&cfg.mode==="benennen")$("#a-name").textContent=it.n;
     if(cfg.mode==="benennen")buildOpts(it);else{const w=$("#w-in");w.value="";w.disabled=false;$("#write").hidden=false;setTimeout(()=>{try{w.focus({preventScroll:true});}catch(e){}},T(.85)*1000+30);}
   }
   gsap.fromTo(["#ask","#a-tap","#opts","#write"],{opacity:0,y:8},{opacity:1,y:0,duration:T(.4),ease:"power2.out",stagger:.05});
@@ -779,6 +783,7 @@ function resolve(res,why,extra){
   if(res==="miss"){R.streak=0;if(!R.cur.rep){const pos=Math.min(R.q.length,R.i+4);R.q.splice(pos,0,{it,rep:true});}}
   else{R.streak++;R.best=Math.max(R.best,R.streak);}
   tone(res==="miss"?"bad":"ok");
+  if(it.k==="flagge"&&cfg.mode==="schreiben"){focusOn(it);mark(it,res==="miss"?"tgt":"ok");}
   $("#a-name").innerHTML=nameHTML(it);gsap.fromTo("#a-name",{opacity:0,y:6},{opacity:1,y:0,duration:T(.35)});
   $("#write").hidden=true;$("#a-tap").hidden=true;
   const head=res==="ok"?(R.streak>=3?`Richtig! ${R.streak} in Folge`:"Richtig!"):res==="two"?"Richtig im zweiten Versuch":"Leider falsch";
