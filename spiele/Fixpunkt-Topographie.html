@@ -203,6 +203,13 @@ details.pick summary small{color:var(--muted);font-weight:500}
 #map .labels .lb-fluss{fill:var(--river);font-style:italic;font-weight:600}
 #map .labels .lb-gebirge{fill:var(--mtn);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 #map .labels .lb-stadt{text-anchor:start;font-weight:500}
+.flag{display:inline-block;flex:none;width:1.5em;aspect-ratio:4/3;background-image:var(--flags);background-repeat:no-repeat;border-radius:3px;box-shadow:0 0 0 1px rgba(127,127,127,.35);vertical-align:-.12em}
+.ask h2 .flag{width:min(220px,60%);border-radius:8px;display:block;margin-top:6px;box-shadow:0 0 0 1px rgba(127,127,127,.35),0 6px 18px rgba(0,0,0,.12)}
+.ask h2 .flag.sm{width:1.3em;display:inline-block;margin:0 .3em 0 0;border-radius:4px;box-shadow:0 0 0 1px rgba(127,127,127,.35)}
+.opts.fl{grid-template-columns:1fr 1fr}
+.opt.flo{justify-content:center;padding:10px}
+.opt.flo .flag{width:100%;max-width:150px;border-radius:5px}
+#scr-result li .flag{margin-right:.4em}
 #map .labels .lb-land{font-weight:700;letter-spacing:.02em}
 #map .labels .off{display:none}
 #map .fx text{font-weight:700;text-anchor:middle;stroke:var(--surface);fill-opacity:1}
@@ -324,6 +331,10 @@ dialog b{color:var(--fg)}
       </div>
     </section>
     <section class="setup" aria-label="Runde einstellen">
+      <div class="fld" id="f-kont" hidden>
+        <div class="lab">Welcher Kontinent?</div>
+        <div class="chips" id="konts"></div>
+      </div>
       <div class="fld">
         <div class="lab">Was willst du üben? <small>mehrere möglich</small></div>
         <div class="cats" id="cats"></div>
@@ -337,7 +348,7 @@ dialog b{color:var(--fg)}
           <button class="mode" data-m="erkunden"><b>Erkunden</b><span>Karte frei entdecken, ohne Wertung</span></button>
         </div>
       </div>
-      <div class="fld">
+      <div class="fld" id="f-reg">
         <div class="lab">Wo?</div>
         <div class="chips" id="regs"></div>
       </div>
@@ -351,7 +362,7 @@ dialog b{color:var(--fg)}
   </div>
   <p class="src">Kartengrundlage: Natural Earth (naturalearthdata.com, gemeinfrei). Grenzen nach österreichischer Anerkennung: Kosovo als Staat, die Krim als Teil der Ukraine. Flächentreue Azimutalprojektion nach Lambert (Mittelpunkt 10° O, 52° N).</p>
  </div>
-</main>
+<!--lernzweck--><p class="lzh lzh-spiel" data-lernzweck>Nur für Lernzwecke (Schule) verwenden.</p><!--/lernzweck--></main>
 
 <!-- SPIEL -->
 <main id="scr-game" hidden>
@@ -403,7 +414,7 @@ dialog b{color:var(--fg)}
     </div>
     <div class="go"><button class="btn pri big" id="r-again">Fehler üben</button><button class="btn big" id="r-new">Neue Runde</button><button class="btn big" id="r-set">Einstellungen</button></div>
   </div>
-</main>
+<!--lernzweck--><p class="lzh lzh-spiel" data-lernzweck>Nur für Lernzwecke (Schule) verwenden.</p><!--/lernzweck--></main>
 
 <dialog id="dlg-info">
   <h3>Fixpunkt</h3>
@@ -458,7 +469,7 @@ for(const c of D.countries){const r=dec(c.p);const g={id:c.id,n:c.n,rings:r,bb:b
 for(const r of D.rivers){const rr=dec(r.p);G.fluss[r.id]={rings:rr,bb:bbox(rr),d:pd(rr,false),lp:r.lp,zb:r.bb,len:r.len};}
 for(const m of D.mountains){const rr=dec(m.p);G.gebirge[m.id]={rings:rr,bb:bbox(rr),d:pd(rr,true),lp:m.lp,zb:m.bb,area:m.area};}
 for(const c of D.capitals)G.stadt[c.id]={x:c.xy[0],y:c.xy[1],lp:c.xy,zb:[c.xy[0]-1,c.xy[1]-1,2,2]};
-const ITEMS=D.items, BYID={};ITEMS.forEach(it=>{BYID[it.id]=it;it.g=G[it.k][it.ref];});
+const ITEMS=D.items, BYID={};ITEMS.forEach(it=>{BYID[it.id]=it;it.g=G[it.k==="flagge"?"land":it.k][it.ref];});
 const CAPOF={};ITEMS.forEach(it=>{if(it.k==="stadt")CAPOF[it.land]=it;});
 const LANDOF={};ITEMS.forEach(it=>{if(it.k==="land")LANDOF[it.ref]=it;});
 const nameOf=code=>(LANDOF[code]?LANDOF[code].n:(BG[code]&&BG[code].n)||code);
@@ -475,15 +486,22 @@ const CAT={
   fluss:{t:"Fluss",pl:"Flüsse",q:"Welcher Fluss ist markiert?",qs:"Wie heißt dieser Fluss?",ic:'<path d="M3 7c3-2 5 2 8 0s5-2 7 0 3 1 3 1"/><path d="M3 12c3-2 5 2 8 0s5-2 7 0 3 1 3 1"/><path d="M3 17c3-2 5 2 8 0s5-2 7 0 3 1 3 1"/>'},
   gebirge:{t:"Gebirge",pl:"Gebirge",q:"Welches Gebirge ist markiert?",qs:"Wie heißt dieses Gebirge?",ic:'<path d="m2 20 7-12 4 6 3-4 6 10z"/><path d="m7.5 10.5 1.5 1.5 1.5-1.5"/>'},
 };
-const ORDER=["land","stadt","fluss","gebirge"];
+if(D.flags)CAT.flagge={t:"Flagge",pl:"Flaggen",q:"Welche Flagge gehört zu diesem Staat?",qs:"Zu welchem Staat gehört diese Flagge?",ic:'<path d="M5 21V3.5"/><path d="M5 4h13l-3 4.5 3 4.5H5"/>'};
+const FLI={};if(D.flags){D.flags.codes.forEach((c,i)=>FLI[c]=i);document.documentElement.style.setProperty("--flags",`url(${D.flags.img})`);}
+const flag=(iso,cls="")=>{if(!(iso in FLI))return"";const i=FLI[iso],c=D.flags.cols,r=D.flags.rows;return `<i class="flag ${cls}" role="img" aria-label="Flagge" style="background-size:${c*100}% ${r*100}%;background-position:${(i%c)/(c-1)*100}% ${r>1?Math.floor(i/c)/(r-1)*100:0}%"></i>`;};
+const nameHTML=it=>(it.k==="flagge"||it.k==="land")&&it.iso&&FLI[it.iso]!=null?flag(it.iso,"sm")+esc(it.n):esc(it.n);
+const ORDER=["land","stadt","flagge","fluss","gebirge"].filter(k=>D.items.some(it=>it.k===k));
+const TAPTXT=D.lh?"Tippe auf einen Staat oder eine Hauptstadt.":"Tippe auf einen Staat, eine Hauptstadt, einen Fluss oder ein Gebirge.";
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT[k].ic}</svg>`;
 
 /* ---------- Einstellungen ---------- */
-const CFGKEY="fixpunkt-europa";
+const CFGKEY=D.kont?"fixpunkt-welt-"+D.kont:"fixpunkt-europa"+(D.lh?"-lh":"");
 let cfg={cats:["land","stadt"],mode:"zeigen",reg:"alle",len:10,sel:{},snd:true};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFGKEY)||"{}"));}catch(e){}
+cfg.cats=cfg.cats.filter(k=>ORDER.includes(k));
 const save=()=>{try{localStorage.setItem(CFGKEY,JSON.stringify(cfg));}catch(e){}};
-const REGS=[["alle","Ganz Europa"],["at","Österreich und Nachbarn"],["eu","EU-Staaten"],...D.regions];
+const REGS=[["alle","Ganz "+(D.titel||"Europa")],...(D.items.some(it=>it.at)?[["at","Österreich und Nachbarn"]]:[]),...(D.items.some(it=>it.eu)?[["eu","EU-Staaten"]]:[]),...D.regions];
+if(!REGS.some(r=>r[0]===cfg.reg))cfg.reg="alle";
 const inReg=it=>cfg.reg==="alle"||(cfg.reg==="eu"?it.eu:cfg.reg==="at"?it.at:it.r.includes(cfg.reg));
 const isSel=it=>it.id in cfg.sel?cfg.sel[it.id]:!!it.core;
 const pool=()=>ITEMS.filter(it=>cfg.cats.includes(it.k)&&inReg(it)&&isSel(it));
@@ -522,6 +540,9 @@ function renderSetup(){
   $$("#modes .mode").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===cfg.mode);b.onclick=()=>{cfg.mode=b.dataset.m;save();renderSetup();};});
   $("#regs").innerHTML=REGS.map(([k,n])=>`<button class="chip" data-r="${k}" aria-pressed="${cfg.reg===k}">${esc(n)}</button>`).join("");
   $$("#regs .chip").forEach(b=>b.onclick=()=>{cfg.reg=b.dataset.r;save();renderSetup();});
+  $("#f-reg").hidden=REGS.length<2;
+  if(D.konts){$("#f-kont").hidden=false;$("#konts").innerHTML=D.konts.map(([k,n])=>`<button class="chip" data-kont="${k}" aria-pressed="${D.kont===k}">${esc(n)}</button>`).join("");
+    $$("#konts .chip").forEach(b=>b.onclick=()=>{const k=b.dataset.kont;if(k===D.kont)return;try{localStorage.setItem("fixpunkt-welt-kont",k);}catch(e){}try{history.replaceState(null,"","#"+k);}catch(e){location.hash=k;}location.reload();});}
   $$("#len button").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.v===cfg.len);b.onclick=()=>{cfg.len=+b.dataset.v;save();renderSetup();};});
   $("#f-len").hidden=cfg.mode==="erkunden";
   // Auswahl
@@ -649,7 +670,7 @@ function hitWhat(k,x,y,tol){
 let hovEl=null,hovRaf=0;
 function setHover(e){if(hovEl===e)return;if(hovEl)hovEl.classList.remove("hov");hovEl=e;if(e)e.classList.add("hov");}
 function hoverAt(cx,cy){if(hovRaf)return;hovRaf=requestAnimationFrame(()=>{hovRaf=0;
-  let k=null;if(R&&R.phase==="ask"&&cfg.mode==="zeigen")k=R.cur.it.k;else if(EX)k="land";
+  let k=null;if(R&&R.phase==="ask"&&cfg.mode==="zeigen")k=R.cur.it.k;else if(EX)k="land";if(k==="flagge")k="land";
   if(!k||k==="stadt"){setHover(null);return;}
   const[x,y]=toMap(cx,cy);const tol=8*kpp();
   if(k==="land"){for(const id in BG){const g=BG[id];if(inbb(g.bb,x,y)&&pip(g.rings,x,y)){setHover(LANDOF[id]?g.el:null);return;}}setHover(null);return;}
@@ -661,7 +682,7 @@ function mark(it,cls){const g=it.g;let e;
   if(it.k==="stadt"){e=el("g",{},Lg.fx);const ring=el("circle",{cx:g.x,cy:g.y,"data-r":18,r:18*kpp(),class:"ring "+cls},e);el("circle",{cx:g.x,cy:g.y,"data-r":7,r:7*kpp(),class:"pt "+cls},e);
     if(!RM)gsap.fromTo(ring,{opacity:1,scale:.4,transformOrigin:"center",transformBox:"fill-box"},{opacity:.0,scale:1.6,duration:1.4,repeat:-1,ease:"power2.out"});}
   else if(it.k==="fluss"){e=el("path",{d:g.d,class:"hl line "+cls},Lg.fx);if(!RM)gsap.fromTo(e,{opacity:0,strokeWidth:14},{opacity:1,strokeWidth:6,duration:.6,ease:"power2.out"});}
-  else{e=el("path",{d:g.d,class:"hl "+it.k+" "+cls,"fill-rule":"evenodd"},Lg.fx);if(!RM)gsap.fromTo(e,{opacity:0},{opacity:1,duration:.35,ease:"power2.out"});
+  else{e=el("path",{d:g.d,class:"hl "+(it.k==="flagge"?"land":it.k)+" "+cls,"fill-rule":"evenodd"},Lg.fx);if(!RM)gsap.fromTo(e,{opacity:0},{opacity:1,duration:.35,ease:"power2.out"});
     if(it.g.area<3000){const c=el("circle",{cx:g.lp[0],cy:g.lp[1],"data-r":16,r:16*kpp(),class:"ring "+cls},Lg.fx);if(!RM)gsap.fromTo(c,{opacity:1,scale:.4,transformOrigin:"center",transformBox:"fill-box"},{opacity:0,scale:1.6,duration:1.4,repeat:-1,ease:"power2.out"});}}
   return e;}
 function tapDot(x,y,cls){const c=el("circle",{cx:x,cy:y,"data-r":6,r:6*kpp(),class:"pt "+cls},Lg.fx);const r=el("circle",{cx:x,cy:y,"data-r":6,r:6*kpp(),class:"ring "+cls},Lg.fx);
@@ -700,17 +721,18 @@ function next(){
   $("#fb").hidden=true;$("#nextrow").hidden=true;$("#opts").hidden=true;$("#write").hidden=true;$("#a-tap").hidden=true;
   if(cfg.mode==="zeigen"){
     $("#a-q").textContent="Zeige auf der Karte:";$("#a-name").textContent=it.n;$("#a-tap").hidden=false;
+    if(it.k==="flagge"){$("#a-q").textContent="Zeige den Staat mit dieser Flagge:";$("#a-name").innerHTML=flag(it.iso);}
     goHome(.7);
   }else{
     $("#a-q").textContent=cfg.mode==="benennen"?CAT[it.k].q:CAT[it.k].qs;$("#a-name").textContent="?";
-    focusOn(it);mark(it,"tgt");
+    if(it.k==="flagge"&&cfg.mode==="schreiben"){$("#a-name").innerHTML=flag(it.iso);goHome(.7);}else{focusOn(it);mark(it,"tgt");}
     if(cfg.mode==="benennen")buildOpts(it);else{const w=$("#w-in");w.value="";w.disabled=false;$("#write").hidden=false;setTimeout(()=>{try{w.focus({preventScroll:true});}catch(e){}},T(.85)*1000+30);}
   }
   gsap.fromTo(["#ask","#a-tap","#opts","#write"],{opacity:0,y:8},{opacity:1,y:0,duration:T(.4),ease:"power2.out",stagger:.05});
 }
 function focusOn(it,extra){const z=it.g.zb;let r;
   if(it.k==="stadt")r=[z[0]-420,z[1]-330,840,660];
-  else if(it.k==="land"){const m=Math.max(z[2],z[3]);const p=Math.max(260,m*.45);r=[z[0]-p,z[1]-p,z[2]+2*p,z[3]+2*p];}
+  else if(it.k==="land"||it.k==="flagge"){const m=Math.max(z[2],z[3]);const p=Math.max(260,m*.45);r=[z[0]-p,z[1]-p,z[2]+2*p,z[3]+2*p];}
   else{const p=Math.max(180,Math.max(z[2],z[3])*.25);r=[z[0]-p,z[1]-p,z[2]+2*p,z[3]+2*p];}
   if(extra){const x0=Math.min(r[0],extra[0]-80),y0=Math.min(r[1],extra[1]-80),x1=Math.max(r[0]+r[2],extra[0]+80),y1=Math.max(r[1]+r[3],extra[1]+80);r=[x0,y0,x1-x0,y1-y0];}
   goView(fit(r,0),.85);}
@@ -719,12 +741,13 @@ function buildOpts(it){
   const near=same.map(o=>[o,Math.hypot(o.g.lp[0]-it.g.lp[0],o.g.lp[1]-it.g.lp[1])]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(a=>a[0]);
   const pick=shuffle(near.slice()).slice(0,2);const rest=shuffle(same.filter(o=>!pick.includes(o)));pick.push(rest[0]);
   const opts=shuffle([it,...pick]);
-  const box=$("#opts");box.innerHTML=opts.map((o,i)=>`<button class="opt" data-id="${o.id}"><kbd>${i+1}</kbd><span>${esc(o.n)}</span></button>`).join("");box.hidden=false;
+  const box=$("#opts");const fl=it.k==="flagge";box.classList.toggle("fl",fl);
+  box.innerHTML=opts.map((o,i)=>fl?`<button class="opt flo" data-id="${o.id}" aria-label="Flagge ${i+1}"><kbd>${i+1}</kbd>${flag(o.iso)}</button>`:`<button class="opt" data-id="${o.id}"><kbd>${i+1}</kbd><span>${esc(o.n)}</span></button>`).join("");box.hidden=false;
   $$("#opts .opt").forEach(b=>b.onclick=()=>answerOpt(b));}
 function answerOpt(b){if(R.phase!=="ask")return;const it=R.cur.it;const ok=b.dataset.id===it.id;
   $$("#opts .opt").forEach(x=>{x.disabled=true;if(x.dataset.id===it.id)x.classList.add("ok");});
   if(!ok)b.classList.add("bad");
-  resolve(ok?"ok":"miss",ok?null:`Du hast „${BYID[b.dataset.id].n}“ gewählt.`);}
+  resolve(ok?"ok":"miss",ok?null:it.k==="flagge"?`Du hast die Flagge von ${BYID[b.dataset.id].n} gewählt.`:`Du hast „${BYID[b.dataset.id].n}“ gewählt.`);}
 $("#write").addEventListener("submit",e=>{e.preventDefault();if(!R||R.phase!=="ask")return;const v=$("#w-in").value.trim();if(!v)return;checkWrite(v);});
 const norm=s=>s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z ]+/g," ").replace(/^(die|der|das) /,"").replace(/\s+/g," ").trim();
 function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
@@ -746,7 +769,7 @@ function fbShow(cls,t,f,m,w){$("#fb-w").textContent=w||"";$("#fb-w").hidden=!w;c
   $("#fb-f").textContent=f;$("#fb-m").textContent=m||"";$("#fb-m").hidden=!m;
   gsap.fromTo(fb,{opacity:0,y:8},{opacity:1,y:0,duration:T(.35),ease:"power2.out"});}
 function info(it){
-  if(it.k==="land"){const nb=(D.nb[it.ref]||[]).map(nameOf);const cap=CAPOF[it.ref];
+  if(it.k==="land"||it.k==="flagge"){const nb=(D.nb[it.ref]||[]).map(nameOf);const cap=CAPOF[it.ref];
     return (cap?`Hauptstadt: ${cap.n}. `:"")+(nb.length?`Nachbarstaaten (${nb.length}): ${nb.join(", ")}.`:"Keine Landgrenzen zu anderen Staaten.");}
   if(it.k==="stadt")return `Hauptstadt von ${nameOf(it.land)}.`;
   return "";}
@@ -756,7 +779,7 @@ function resolve(res,why,extra){
   if(res==="miss"){R.streak=0;if(!R.cur.rep){const pos=Math.min(R.q.length,R.i+4);R.q.splice(pos,0,{it,rep:true});}}
   else{R.streak++;R.best=Math.max(R.best,R.streak);}
   tone(res==="miss"?"bad":"ok");
-  $("#a-name").textContent=it.n;gsap.fromTo("#a-name",{opacity:0,y:6},{opacity:1,y:0,duration:T(.35)});
+  $("#a-name").innerHTML=nameHTML(it);gsap.fromTo("#a-name",{opacity:0,y:6},{opacity:1,y:0,duration:T(.35)});
   $("#write").hidden=true;$("#a-tap").hidden=true;
   const head=res==="ok"?(R.streak>=3?`Richtig! ${R.streak} in Folge`:"Richtig!"):res==="two"?"Richtig im zweiten Versuch":"Leider falsch";
   fbShow(res==="miss"?"bad":"ok",head,it.f,info(it),[extra,why].filter(Boolean).join(" "));
@@ -774,10 +797,10 @@ function onTap(cx,cy,ptype){const[x,y]=toMap(cx,cy);const tol=(ptype==="touch"?2
   const okTol=it.k==="stadt"?Math.max(tol*1.6,30):it.k==="fluss"?tol*1.4:tol;
   fxClear();
   if(d<=okTol){tapDot(x,y,"ok");mark(it,"ok");return resolve(R.tries?"two":"ok");}
-  const h=hitWhat(it.k,x,y,tol);
+  const h=hitWhat(it.k==="flagge"?"land":it.k,x,y,tol);
   let what=h.it?`Das ist ${it.k==="stadt"?"in der Nähe von ":""}${h.it.n}.`:h.bg?`Das ist ${h.bg}.`:h.sea?"Hier ist Meer.":it.k==="fluss"?"Hier ist kein Fluss aus der Liste.":it.k==="gebirge"?"Hier ist kein Gebirge aus der Liste.":"";
   if(it.k==="stadt")what=`Du liegst ${km(d)} daneben.`+(h.it&&h.it!==it?` Am nächsten liegt ${h.it.n}.`:"");
-  if(h.it&&h.it!==it&&it.k!=="stadt")mark(h.it,"bad");
+  if(h.it&&h.it!==it&&h.it.ref!==it.ref&&it.k!=="stadt")mark(h.it,"bad");
   tapDot(x,y,"bad");
   if(!R.tries){R.tries=1;tone("bad");const[tx,ty]=nearestPoint(it,x,y);
     fbShow("try","Noch ein Versuch",`Tipp: weiter im ${dirTo(x,y,tx,ty)}.`,"",what);
@@ -802,7 +825,7 @@ $("#b-end").onclick=()=>{if(EX){show("start");return;}if(R&&Object.keys(R.res).l
 /* Ergebnis */
 function finish(){if(!R)return;const s=score();const n=Object.keys(R.res).length||1;const pct=Math.round((s.ok+s.two*.5)/n*100);
   show("result");
-  const rows=k=>{const l=Object.entries(R.res).filter(([,v])=>v===k).map(([id])=>BYID[id]);return l.length?l.map(it=>`<li>${esc(it.n)} <span>${CAT[it.k].t}</span></li>`).join(""):'<li class="none">–</li>';};
+  const rows=k=>{const l=Object.entries(R.res).filter(([,v])=>v===k).map(([id])=>BYID[id]);return l.length?l.map(it=>`<li>${nameHTML(it)} <span>${CAT[it.k].t}</span></li>`).join(""):'<li class="none">–</li>';};
   $("#r-ok").innerHTML=rows("ok");$("#r-two").innerHTML=rows("two");$("#r-miss").innerHTML=rows("miss");
   $("#r-eb").textContent=({zeigen:"Zeigen",benennen:"Benennen",schreiben:"Schreiben"})[cfg.mode]+" · "+cfg.cats.map(k=>CAT[k].pl).join(", ");
   $("#r-h").textContent=pct>=90?"Ausgezeichnet!":pct>=70?"Sehr gut!":pct>=50?"Gut gemacht!":"Dranbleiben lohnt sich!";
@@ -815,13 +838,13 @@ $("#r-again").onclick=()=>{const l=Object.entries(R.res).filter(([,v])=>v!=="ok"
 $("#r-new").onclick=()=>startRound(null);$("#r-set").onclick=()=>show("start");
 
 /* ---------- Erkunden ---------- */
-const LAY={stadt:true,fluss:true,gebirge:true,namen:false};
+const LAY={stadt:true,fluss:ORDER.includes("fluss"),gebirge:ORDER.includes("gebirge"),namen:false};
 function layUI(){svg.classList.toggle("l-stadt",LAY.stadt);svg.classList.toggle("l-gebirge",LAY.gebirge);svg.classList.toggle("l-nofluss",!LAY.fluss);svg.classList.toggle("l-namen",LAY.namen);
-  $("#laychips").innerHTML=[["stadt","Hauptstädte"],["fluss","Flüsse"],["gebirge","Gebirge"],["namen","Namen einblenden"]].map(([k,n])=>`<button class="chip" data-l="${k}" aria-pressed="${LAY[k]}">${n}</button>`).join("");
+  $("#laychips").innerHTML=[["stadt","Hauptstädte"],["fluss","Flüsse"],["gebirge","Gebirge"],["namen","Namen einblenden"]].filter(([k])=>k==="namen"||ORDER.includes(k)).map(([k,n])=>`<button class="chip" data-l="${k}" aria-pressed="${LAY[k]}">${n}</button>`).join("");
   $$("#laychips .chip").forEach(b=>b.onclick=()=>{LAY[b.dataset.l]=!LAY[b.dataset.l];layUI();});scaleDep();}
 function startExplore(){R=null;EX=true;show("game");svg.dataset.mode="erkunden";svg.dataset.phase="";svg.dataset.k="";fxClear();toast(null);
   $("#prog").hidden=false;$("#p-count").textContent="Erkunden";$("#p-score").textContent="";gsap.set("#p-bar",{width:"0%"});$("#b-end").title="Zur Startseite";
-  $("#a-tag").className="tag";$("#a-tag").innerHTML=icon("land")+"Europa";$("#a-q").textContent="Tippe auf einen Staat, eine Hauptstadt, einen Fluss oder ein Gebirge.";$("#a-name").textContent="Karte erkunden";
+  $("#a-tag").className="tag";$("#a-tag").innerHTML=icon("land")+esc(D.titel||"Europa");$("#a-q").textContent=TAPTXT;$("#a-name").textContent="Karte erkunden";
   $("#opts").hidden=true;$("#write").hidden=true;$("#fb").hidden=true;$("#nextrow").hidden=true;$("#a-tap").hidden=false;$("#lay").hidden=false;
   layUI();requestAnimationFrame(()=>{resize();goView(fit(D.home,0),0);});}
 function exploreTap(x,y,tol){fxClear();let it=null;
@@ -829,17 +852,18 @@ function exploreTap(x,y,tol){fxClear();let it=null;
   if(!it&&LAY.fluss){const h=hitWhat("fluss",x,y,tol*.8);if(h.it)it=h.it;}
   if(!it&&LAY.gebirge){const h=hitWhat("gebirge",x,y,tol);if(h.it)it=h.it;}
   let bg=null;if(!it){const h=hitWhat("land",x,y,tol);if(h.it)it=h.it;else bg=h.bg||(h.sea?"Meer":null);}
-  if(!it){$("#a-tag").innerHTML=icon("land")+"Europa";$("#a-name").textContent=bg||"Karte erkunden";$("#a-q").textContent=bg&&bg!=="Meer"?"Gehört nicht zur Auswahl.":"Tippe auf einen Staat, eine Hauptstadt, einen Fluss oder ein Gebirge.";$("#fb").hidden=true;return;}
+  if(!it){$("#a-tag").innerHTML=icon("land")+esc(D.titel||"Europa");$("#a-name").textContent=bg||"Karte erkunden";$("#a-q").textContent=bg&&bg!=="Meer"?"Gehört nicht zur Auswahl.":TAPTXT;$("#fb").hidden=true;return;}
   mark(it,"tgt");tone("tap");
-  $("#a-tag").innerHTML=icon(it.k)+CAT[it.k].t;$("#a-q").textContent="";$("#a-name").textContent=it.n;
+  $("#a-tag").innerHTML=icon(it.k)+CAT[it.k].t;$("#a-q").textContent="";$("#a-name").innerHTML=nameHTML(it);
   fbShow("",it.alt.length?"Auch: "+it.alt.slice(0,3).join(", "):CAT[it.k].t,it.f,info(it));$("#fb-t").innerHTML=esc(it.alt.length?"Auch: "+it.alt.slice(0,3).join(", "):CAT[it.k].t);
   gsap.fromTo("#a-name",{opacity:0,y:6},{opacity:1,y:0,duration:T(.3)});}
 
+if(D.konts){$(".hero .eyebrow").textContent="Topographie · "+D.titel;svg.setAttribute("aria-label","Karte von "+D.titel);$("#mini").setAttribute("aria-label","Karte von "+D.titel);}
 window.FIXPUNKT={items:ITEMS,view:VP,dist};
 renderSetup();
 gsap.from([".hero > *",".setup"],{opacity:0,y:16,duration:T(.6),ease:"power2.out",stagger:.06});
 })();
-</script>
+</script><style id="lernzweck-css">.lzh{display:block;box-sizing:border-box;clear:both;margin:56px auto 28px;padding:14px 20px 0;max-width:760px;border-top:1px solid var(--line,rgba(127,127,127,.28));color:var(--muted,#6e6e73);font:500 12.5px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;text-align:center}.lzh-seite{margin-bottom:96px}.lzh-fuss{margin:10px 0 0;padding:0 0 84px;border:0;max-width:none;text-align:inherit}.lzh.lzh-folie{position:absolute;left:0;right:0;bottom:12px;margin:0;padding:0;border:0;max-width:none;font-size:14px!important;line-height:1.3!important;opacity:.75;pointer-events:none;z-index:1}.lzh-spiel{margin:12px auto 0;padding:0;border:0;font-size:12px;opacity:.85}.lzh-ov{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom,0px));margin:0;padding:0 12px;border:0;max-width:none;font-size:11.5px;opacity:.85;pointer-events:none}@media print{.lzh{color:#555;break-inside:avoid}.lzh-seite{margin:22px auto 0}.lzh-fuss{padding:0}.lzh-folie{position:absolute}}</style>
 
 </body>
 </html>
