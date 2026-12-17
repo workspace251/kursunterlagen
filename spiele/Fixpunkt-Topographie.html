@@ -743,7 +743,7 @@ function focusOn(it,extra){const z=it.g.zb;let r;
 function buildOpts(it){
   const same=ITEMS.filter(o=>o.k===it.k&&o!==it&&o.n!==it.n);
   const near=same.map(o=>[o,Math.hypot(o.g.lp[0]-it.g.lp[0],o.g.lp[1]-it.g.lp[1])]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(a=>a[0]);
-  const pick=shuffle(near.slice()).slice(0,2);const rest=shuffle(same.filter(o=>!pick.includes(o)));pick.push(rest[0]);
+  const pick=shuffle(near.slice()).slice(0,2);const rest=shuffle(same.filter(o=>!pick.includes(o)));if(rest[0])pick.push(rest[0]);
   const opts=shuffle([it,...pick]);
   const box=$("#opts");const fl=it.k==="flagge";box.classList.toggle("fl",fl);
   box.innerHTML=opts.map((o,i)=>fl?`<button class="opt flo" data-id="${o.id}" aria-label="Flagge ${i+1}"><kbd>${i+1}</kbd>${flag(o.iso)}</button>`:`<button class="opt" data-id="${o.id}"><kbd>${i+1}</kbd><span>${esc(o.n)}</span></button>`).join("");box.hidden=false;
